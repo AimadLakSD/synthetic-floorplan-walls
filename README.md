@@ -4,16 +4,15 @@ A wall segmenter for floor plans that was trained **only on drawings made by a p
 pretrained weights. This repository holds the drawing generator, the training code, the weights, the scoring,
 and a controlled comparison with the same network trained on real, hand-labelled plans.
 
-The question behind it: how many labelled real plans is the generator worth? The controlled answer so far
-(same network, same training, only the data changed; one seed each):
+The question behind it: how many labelled real plans is the generator worth? The controlled answer (same
+network, same training, only the data changed; two seeds for the generated-only model, one per real-data size):
 
 - **On CubiCasa5K and CVC-FP, 50,000 generated sheets are worth about 20 to 50 real plans.** The network trained
   on 10 real CubiCasa5K plans scores below the generated-only model; trained on 50, it scores above it.
 - **On WAFFLE, plans collected from the internet, the generated-only model is ahead of every real-data run**:
-  10, 50, 200 and 1,000 plans.
-
-The run on all 4,200 real plans and a second synthetic seed are still training; this page will be updated with
-them.
+  10, 50, 200, 1,000 and all 4,199 plans.
+- **Real data levels off.** Going from 1,000 to all 4,199 real plans adds 0.6 points on CubiCasa5K and about
+  1 point on CVC-FP.
 
 ![A U.S. Army standard design floor plan with predicted walls tinted red and door and window openings tinted blue](examples/us_army_standard_design_walls.jpg)
 <sub>A U.S. Army Corps of Engineers standard design floor plan (US federal work, rendered at 300 dpi), read by the
@@ -48,45 +47,46 @@ Three models, one scoring pipeline:
 
 - **Generated sheets only**: this repository's model (run 2), trained 8 hours on one T4 on 49,791 generated
   sheets.
-- **Same network, 1,000 real plans**: the controlled arm R-1000. The same U-Net, training loop, augmentation,
-  reading and scoring, trained 6 hours on one T4 on 1,000 plans from the CubiCasa5K training split, labelled by
-  the dataset's own loader. Seed 1. Scored on its final weights, as the generated-only model is.
+- **Same network, all real plans**: the controlled arm R-all. The same U-Net, training loop, augmentation,
+  reading and scoring, trained 8 hours on one T4 (the same budget as the generated-only model) on all 4,199
+  usable plans of the CubiCasa5K training split, labelled by the dataset's own loader. Seed 1. Scored on its
+  final weights, as the generated-only model is.
 - **Public CubiCasa model**: the pretrained model from the
   [CubiCasa5K repository](https://github.com/CubiCasa/CubiCasa5k), a different, larger network trained by its
   authors on all 4,200 training plans. I used its raw segmentation with their four-rotation averaging and no
   polygon post-processing.
 
-| Test set | Metric | Generated sheets only | Same network, 1,000 real plans | Public CubiCasa model |
+| Test set | Metric | Generated sheets only (seed 0) | Same network, all 4,199 real plans | Public CubiCasa model |
 |---|---|---|---|---|
-| CubiCasa5K test, 400 plans (home set of both real-data models) | wall IoU, pooled | 71.4 | **81.3** | 74.4 (its paper reports 73.0) |
-| Same, scored at the original image size | wall IoU, pooled | 69.4 | **78.6** | 72.3 |
-| CVC-FP, 122 plans, ink pixels only | Jaccard, mean per plan | 87.6 | **91.4** | 85.1 (86.1 with its openings cut out) |
-| CVC-FP, all pixels | wall IoU, mean / pooled | 82.9 / 84.0 | **85.0 / 84.4** | 62.2 / 58.3 (72.9 / 65.5 with its openings cut out) |
-| WAFFLE, 110 plans collected from the internet | wall IoU, pooled | **67.9** | 59.3 | 49.9 (the WAFFLE paper reports 48.8) |
-| Same | wall IoU, mean per image | **59.4** | 46.9 | 43.4 |
+| CubiCasa5K test, 400 plans (home set of both real-data models) | wall IoU, pooled | 71.4 | **81.9** | 74.4 (its paper reports 73.0) |
+| Same, scored at the original image size | wall IoU, pooled | 69.4 | **79.1** | 72.3 |
+| CVC-FP, 122 plans, ink pixels only | Jaccard, mean per plan | 87.6 | **92.5** | 85.1 (86.1 with its openings cut out) |
+| CVC-FP, all pixels | wall IoU, mean / pooled | 82.9 / 84.0 | **85.6 / 83.6** | 62.2 / 58.3 (72.9 / 65.5 with its openings cut out) |
+| WAFFLE, 110 plans collected from the internet | wall IoU, pooled | **67.9** | 59.9 | 49.9 (the WAFFLE paper reports 48.8) |
+| Same | wall IoU, mean per image | **59.4** | 49.3 | 43.4 |
 
-![Bar chart of the three models on five scores: the 1,000-real-plan model is highest on CubiCasa5K and CVC-FP, the generated-only model is highest on both WAFFLE scores](examples/scores_by_test_set.png)
-<sub>The table above as bars. Compare the blue and orange bars: same network and loop, only the training data
-differs. The grey bar is a different network and is there for scale. It does not show run-to-run spread (one
-seed each) or the different training times (8 h against 6 h).</sub>
+![Bar chart of the three models on five scores: the all-real-plans model is highest on CubiCasa5K and CVC-FP, the generated-only model is highest on both WAFFLE scores](examples/scores_by_test_set.png)
+<sub>The table above as bars (the blue bar is the mean of the two generated-only seeds). Compare the blue and
+orange bars: same network, loop and 8-hour budget, only the training data differs. The grey bar is a different
+network and is there for scale. It does not show run-to-run spread of the real-data arm (one seed).</sub>
 
 Read it this way:
 
-- **Real plans win at home.** On the CubiCasa5K test split, the same network trained on 1,000 of its real
-  training plans scores 81.3 against 71.4 for the generated-only model.
-- **Real plans also win on CVC-FP**, a set neither model trained on: 91.4 against 87.6 on ink pixels, 85.0
-  against 82.9 on all pixels (pooled, 84.4 against 84.0, nearly level).
-- **Generated sheets win on WAFFLE**: 67.9 against 59.3 pooled, 59.4 against 46.9 per image.
+- **Real plans win at home.** On the CubiCasa5K test split, the same network trained on all its real training
+  plans scores 81.9 against 71.4 for the generated-only model.
+- **Real plans also win on CVC-FP**, a set neither model trained on: 92.5 against 87.6 on ink pixels, 85.6
+  against 82.9 on all pixels per plan (pooled, 83.6 against 84.0: level).
+- **Generated sheets win on WAFFLE**: 67.9 against 59.9 pooled, 59.4 against 49.3 per image.
 - **The earlier lead on CVC-FP was against the public model, not against real data.** Before this arm, the
   generated-only model led the public CubiCasa model on CVC-FP and WAFFLE. That comparison mixed a change of
-  data with a change of network. With the network held fixed and 1,000 real plans, only the WAFFLE lead survives.
+  data with a change of network. With the network and budget held fixed, only the WAFFLE lead survives.
 - The scoring reproduces the public model's published figure to within 1.4 points (74.4 against 73.0), and its
   WAFFLE figure to within 1.1 (49.9 against 48.8).
 
 ### How many real plans the generator is worth
 
-The same network, trained on 10, 50, 200 and 1,000 real CubiCasa5K training plans (budgets fixed in advance:
-1, 1.5, 3 and 6 hours), against the generated-only model:
+The same network, trained on 10, 50, 200, 1,000 and all 4,199 real CubiCasa5K training plans (budgets fixed in
+advance: 1, 1.5, 3, 6 and 8 hours), against the generated-only model:
 
 | Real plans | CubiCasa5K test | CVC-FP, ink pixels | CVC-FP, all pixels | WAFFLE, pooled |
 |---|---|---|---|---|
@@ -94,13 +94,14 @@ The same network, trained on 10, 50, 200 and 1,000 real CubiCasa5K training plan
 | 50 | 74.7 | 90.7 | 82.9 | 61.8 |
 | 200 | 78.6 | 91.8 | 85.0 | 67.1 |
 | 1,000 | 81.3 | 91.4 | 85.0 | 59.3 |
+| 4,199 (all) | 81.9 | 92.5 | 85.6 | 59.9 |
 | Generated sheets only, mean of 2 seeds (seed 0, seed 1) | 71.1 (71.4, 70.8) | 87.4 (87.6, 87.1) | 82.4 (82.9, 82.0) | **67.9** (67.9, 67.9) |
 
 ![Four small charts, one per test set: score against the number of real training plans on a log scale, with the generated-only model as a dashed line](examples/real_data_curve.png)
 <sub>Score against the number of real training plans, one panel per test set; the dashed line is the
 generated-only model. Read where the orange line crosses it: between 10 and 50 plans on CubiCasa5K and CVC-FP;
-never on WAFFLE, where 200 plans come within 0.8 and 1,000 plans drop back (59.3). One seed per point, so a dip
-like that one may be run-to-run spread; the 4,200-plan point is added by `scripts/make_figures.py` when it lands.</sub>
+never on WAFFLE, where 200 plans come within 0.8 and more plans drop back (59.3 at 1,000, 59.9 at 4,199). One
+seed per real-data point; the band around the dashed line is the spread of the two generated-only seeds.</sub>
 
 Every number above, with per-plan detail, is in `results/` (`arm_R<k>_s1.json` and `arm_R<k>_s1_waffle.json`
 for the real-data arms).
@@ -108,10 +109,11 @@ for the real-data arms).
 ### What this does not check
 
 - **Seeds.** The generated-only model was trained twice (seeds 0 and 1: within 1 point of each other on every
-  score). Each real-data arm was trained once so far. Run-to-run spread
-  is unknown until the other seeds finish.
-- **Budgets differ.** The generated-only model trained for 8 hours (23,566 steps), the 1,000-plan arm for 6
-  hours (18,659 steps), as fixed in advance for each arm. Neither budget was tuned.
+  score). Each real-data arm was trained once so far, so its
+  run-to-run spread is unknown; the two generated-only seeds suggest about 1 point.
+- **Budgets.** The generated-only model and the all-plans arm both trained for 8 hours (23,566 and 25,426
+  steps). Smaller real-data arms had shorter budgets (1 to 6 hours), fixed in advance by size. No budget was
+  tuned.
 - **Two label conversions on CubiCasa5K.** The generated-only model's CubiCasa score comes from the training
   notebook's own label conversion; the arm's from the dataset's official loader. The two label sets agree at
   99.5 IoU on the test split (`results/run2_official_labels.json`). The original-size row uses the official
@@ -235,14 +237,11 @@ openings. 3: several window panes split between wall and opening. One sheet read
 drawn by `scripts/make_prediction_zooms.py` from `predict.py`'s overlay. It does not show how often either
 mistake happens elsewhere.</sub>
 
-- **The controlled experiment is running** (`train/arm.py`, `kaggle/make_arm_kernel.py`): the same network, loop,
-  augmentation, reading and scoring for every arm, with only the training data changed. Arms: synthetic only;
-  real only on 10, 50, 200, 1,000 and all 4,200 CubiCasa training plans; half synthetic and half real; synthetic
-  first, then fine-tuned on 10, 50 or 200 real plans. Three seeds each, budgets fixed in advance (1 to 8 hours).
-  It answers "how many labelled real plans is the generator worth", on CubiCasa and on drawings neither side
-  trained on. The first arm (1,000 real plans, seed 1) is in the results above. The 10, 50, 200 and 4,200-plan
-  arms and a second synthetic seed are running, and will be added here when they finish, whichever way they
-  come out.
+- **The controlled experiment, part 1 is done** (`train/arm.py`, `kaggle/make_arm_kernel.py`): generated-only
+  (two seeds) and real-only on 10, 50, 200, 1,000 and all 4,199 CubiCasa training plans (one seed each), all
+  in the results above. Still to run: seeds 2 and 3 of the real-data arms; half generated and half real; and
+  generated first, then fine-tuned on 10, 50 or 200 real plans. They will be added here whichever way they come
+  out.
 - After that: remove one part of the generator at a time (clutter, style variety, scan damage) to see what
   carries the result, and a 2,000 / 10,000 / 50,000 sheet curve.
 

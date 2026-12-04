@@ -3,7 +3,7 @@
     python scripts/make_figures.py
 
 Writes:
-  examples/scores_by_test_set.png   synthetic only vs 1,000 real plans (same network) vs the public CubiCasa model
+  examples/scores_by_test_set.png   synthetic only vs all real plans (same network, same 8 h) vs the public model
   examples/real_data_curve.png      score against the number of real training plans, one panel per test set,
                                     with the synthetic-only model as a dashed line
 
@@ -101,7 +101,7 @@ def mean(xs: list[float]) -> float:
 def bar_chart(syn: dict, real: dict | None, pub: dict, n_real_seeds: int) -> None:
     series = [("Generated sheets only (this repo, 8 h)", syn, SYN)]
     if real:
-        series.append((f"Same network, 1,000 real CubiCasa plans (6 h, {n_real_seeds} seed{'s' * (n_real_seeds > 1)})",
+        series.append((f"Same network, all {REAL_N:,} real CubiCasa plans (8 h, {n_real_seeds} seed{'s' * (n_real_seeds > 1)})",
                        real, REAL))
     series.append(("Public CubiCasa5K model (other network, 4,200 real plans)", pub, PUB))
     if real:
@@ -110,7 +110,7 @@ def bar_chart(syn: dict, real: dict | None, pub: dict, n_real_seeds: int) -> Non
             groups.setdefault(g, []).append(syn[key] > real[key])
         won = [g for g, v in groups.items() if all(v)]
         lost = [g for g, v in groups.items() if not any(v)]
-        title = (f"1,000 real plans win on {' and '.join(lost) or 'no set'},\n"
+        title = (f"All real plans win on {' and '.join(lost) or 'no set'},\n"
                  f"generated sheets win on {' and '.join(won) or 'no set'}")
     else:
         title = "Generated sheets against the public CubiCasa model"
@@ -217,12 +217,14 @@ def main() -> int:
         print(f"  {f.name}: arm {a['arm']}, {a['plans']} real plans, seed {a['seed']}, {a['weights']}, "
               f"WAFFLE {'yes' if 'waffle' in a else 'not yet'}")
         (syn_runs if a["arm"] == "S" else real_arms).append(a)
-    r1000 = [a for a in real_arms if a["plans"] == 1000]
+    global REAL_N
+    r1000 = [a for a in real_arms if a["plans"] >= 4000] or [a for a in real_arms if a["plans"] == 1000]
+    REAL_N = r1000[0]["plans"] if r1000 else 0
     real = None
     if r1000:
         real = {k: mean([a[k] for a in r1000 if k in a]) for k, _, _ in METRICS if any(k in a for a in r1000)}
         if len(real) < len(METRICS):
-            print("1,000-plan arm lacks WAFFLE scores: bar chart drawn without it")
+            print("the real-data arm lacks WAFFLE scores: bar chart drawn without it")
             real = None
     EX.mkdir(exist_ok=True)
     bar_chart(syn, real, pub, len(r1000))
