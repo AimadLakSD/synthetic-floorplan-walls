@@ -1,0 +1,18 @@
+{
+ "pages_train": 49791,
+ "pages_held": 200,
+ "args": {
+  "data": "/tmp/walls/walls_*.tar",
+  "out": "/kaggle/working",
+  "hours": 8.0,
+  "pages": 5,
+  "k": 3,
+  "lr": 0.001,
+  "workers": 4,
+  "eval": "cubicasa,cvc",
+  "smoke": ""
+ },
+ "steps": 23566,
+ "train_hours": 8.0,
+ "held_synthetic_wall_iou": 0.8356
+}
