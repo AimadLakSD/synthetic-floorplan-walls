@@ -94,7 +94,7 @@ The same network, trained on 10, 50, 200 and 1,000 real CubiCasa5K training plan
 | 50 | 74.7 | 90.7 | 82.9 | 61.8 |
 | 200 | 78.6 | 91.8 | 85.0 | 67.1 |
 | 1,000 | 81.3 | 91.4 | 85.0 | 59.3 |
-| Generated sheets only | 71.4 | 87.6 | 82.9 | **67.9** |
+| Generated sheets only, mean of 2 seeds (seed 0, seed 1) | 71.1 (71.4, 70.8) | 87.4 (87.6, 87.1) | 82.4 (82.9, 82.0) | **67.9** (67.9, 67.9) |
 
 ![Four small charts, one per test set: score against the number of real training plans on a log scale, with the generated-only model as a dashed line](examples/real_data_curve.png)
 <sub>Score against the number of real training plans, one panel per test set; the dashed line is the
@@ -107,7 +107,8 @@ for the real-data arms).
 
 ### What this does not check
 
-- **One seed per arm.** The generated-only model and each real-data arm were trained once. Run-to-run spread
+- **Seeds.** The generated-only model was trained twice (seeds 0 and 1: within 1 point of each other on every
+  score). Each real-data arm was trained once so far. Run-to-run spread
   is unknown until the other seeds finish.
 - **Budgets differ.** The generated-only model trained for 8 hours (23,566 steps), the 1,000-plan arm for 6
   hours (18,659 steps), as fixed in advance for each arm. Neither budget was tuned.
