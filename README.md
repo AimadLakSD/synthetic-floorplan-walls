@@ -1,16 +1,25 @@
 # Synthetic floor-plan walls
 
 A wall segmenter for floor plans that was trained **only on drawings made by a program**: no real drawing, no
-pretrained weights. This repository holds the drawing generator, the training code, the weights and the scoring
-that compares the result with a public model trained on 4,200 real plans.
+pretrained weights. This repository holds the drawing generator, the training code, the weights, the scoring,
+and a controlled comparison with the same network trained on real, hand-labelled plans.
 
-The question behind it: how close can drawn data alone get to a model trained on real, hand-labelled plans?
+The question behind it: how many labelled real plans is the generator worth? The controlled answer so far
+(same network, same training, only the data changed; one seed each):
+
+- **On CubiCasa5K and CVC-FP, 50,000 generated sheets are worth about 20 to 50 real plans.** The network trained
+  on 10 real CubiCasa5K plans scores below the generated-only model; trained on 50, it scores above it.
+- **On WAFFLE, plans collected from the internet, the generated-only model is ahead of every real-data run**:
+  10, 50, 200 and 1,000 plans.
+
+The run on all 4,200 real plans and a second synthetic seed are still training; this page will be updated with
+them.
 
 ![A U.S. Army standard design floor plan with predicted walls tinted red and door and window openings tinted blue](examples/us_army_standard_design_walls.jpg)
 <sub>A U.S. Army Corps of Engineers standard design floor plan (US federal work, rendered at 300 dpi), read by the
 synthetic-only model: walls in red, door and window openings in blue. It never saw a real drawing in training.
-Mistakes you can see: the heavy dashed line across the middle is read as a wall with openings, and the glazed
-front beside it is marked in broken pieces.</sub>
+Mistakes you can see: the heavy dashed line across the middle is read as a wall with openings, and some window
+runs are marked in broken pieces (zoomed under "Limits").</sub>
 
 ## What it does
 
@@ -26,43 +35,97 @@ front beside it is marked in broken pieces.</sub>
 <sub>Three generated sheets (left) and their labels (right): wall red, window blue, door green, column purple,
 railing yellow. Seeds 300008, 300011 and 300020; the full-size files are in `examples/`.</sub>
 
+![Twelve crops of generated sheets, each in a different drawing look](examples/generator_variety.jpg)
+<sub>Twelve generated sheets, one crop each, in different drawing looks: wall styles from solid black to single
+line, colour and grey plots, a services sheet with the plan faded underneath, an inverted print, paper tone,
+skew and blur. Each crop is the window with the most wall in it, picked from the sheet's own label. Built with
+`build.py` (seeds 500000 to 500047) and `scripts/make_generator_grid.py`. It shows the range of looks, not how
+often each is drawn, and not how well the model reads them.</sub>
+
 ## Results
 
-Both models go through the same scoring code. "Public CubiCasa model" is the pretrained model from the
-[CubiCasa5K repository](https://github.com/CubiCasa/CubiCasa5k), trained by its authors on 4,200 real plans; I used
-its raw segmentation with their four-rotation averaging and no polygon post-processing.
+Three models, one scoring pipeline:
 
-| Test set | Metric | This model (synthetic only) | Public CubiCasa model (4,200 real plans) |
-|---|---|---|---|
-| CubiCasa5K test, 400 plans (its home set) | wall IoU, pooled | 71.5 | **74.4** (its paper reports 73.0) |
-| Same, scored at the original image size | wall IoU, pooled | 69.4 | **72.3** |
-| CVC-FP, 122 plans, ink pixels only | Jaccard, mean per plan | **87.6** | 85.1 (86.1 with its openings cut out) |
-| CVC-FP, all pixels | wall IoU, mean / pooled | **82.9 / 84.0** | 62.2 / 58.3 (72.9 / 65.5 with its openings cut out) |
-| WAFFLE, 110 plans collected from the internet | wall IoU, pooled | **67.9** | 49.9 (the WAFFLE paper reports 48.8) |
+- **Generated sheets only**: this repository's model (run 2), trained 8 hours on one T4 on 49,791 generated
+  sheets.
+- **Same network, 1,000 real plans**: the controlled arm R-1000. The same U-Net, training loop, augmentation,
+  reading and scoring, trained 6 hours on one T4 on 1,000 plans from the CubiCasa5K training split, labelled by
+  the dataset's own loader. Seed 1. Scored on its final weights, as the generated-only model is.
+- **Public CubiCasa model**: the pretrained model from the
+  [CubiCasa5K repository](https://github.com/CubiCasa/CubiCasa5k), a different, larger network trained by its
+  authors on all 4,200 training plans. I used its raw segmentation with their four-rotation averaging and no
+  polygon post-processing.
+
+| Test set | Metric | Generated sheets only | Same network, 1,000 real plans | Public CubiCasa model |
+|---|---|---|---|---|
+| CubiCasa5K test, 400 plans (home set of both real-data models) | wall IoU, pooled | 71.4 | **81.3** | 74.4 (its paper reports 73.0) |
+| Same, scored at the original image size | wall IoU, pooled | 69.4 | **78.6** | 72.3 |
+| CVC-FP, 122 plans, ink pixels only | Jaccard, mean per plan | 87.6 | **91.4** | 85.1 (86.1 with its openings cut out) |
+| CVC-FP, all pixels | wall IoU, mean / pooled | 82.9 / 84.0 | **85.0 / 84.4** | 62.2 / 58.3 (72.9 / 65.5 with its openings cut out) |
+| WAFFLE, 110 plans collected from the internet | wall IoU, pooled | **67.9** | 59.3 | 49.9 (the WAFFLE paper reports 48.8) |
+| Same | wall IoU, mean per image | **59.4** | 46.9 | 43.4 |
+
+![Bar chart of the three models on five scores: the 1,000-real-plan model is highest on CubiCasa5K and CVC-FP, the generated-only model is highest on both WAFFLE scores](examples/scores_by_test_set.png)
+<sub>The table above as bars. Compare the blue and orange bars: same network and loop, only the training data
+differs. The grey bar is a different network and is there for scale. It does not show run-to-run spread (one
+seed each) or the different training times (8 h against 6 h).</sub>
 
 Read it this way:
 
-- **On CubiCasa's own test set the real-data model is ahead by about 3 points.**
-- **On the two sets neither model trained on, the synthetic-only model is ahead.** On CVC-FP, walls stop at doors
-  and windows while the CubiCasa model's wall class runs through them, so the fairer figure for it is the one
-  "with its openings cut out" (72.9).
+- **Real plans win at home.** On the CubiCasa5K test split, the same network trained on 1,000 of its real
+  training plans scores 81.3 against 71.4 for the generated-only model.
+- **Real plans also win on CVC-FP**, a set neither model trained on: 91.4 against 87.6 on ink pixels, 85.0
+  against 82.9 on all pixels (pooled, 84.4 against 84.0, nearly level).
+- **Generated sheets win on WAFFLE**: 67.9 against 59.3 pooled, 59.4 against 46.9 per image.
+- **The earlier lead on CVC-FP was against the public model, not against real data.** Before this arm, the
+  generated-only model led the public CubiCasa model on CVC-FP and WAFFLE. That comparison mixed a change of
+  data with a change of network. With the network held fixed and 1,000 real plans, only the WAFFLE lead survives.
 - The scoring reproduces the public model's published figure to within 1.4 points (74.4 against 73.0), and its
   WAFFLE figure to within 1.1 (49.9 against 48.8).
 
-Every number above, with per-plan detail, is in `results/`.
+### How many real plans the generator is worth
+
+The same network, trained on 10, 50, 200 and 1,000 real CubiCasa5K training plans (budgets fixed in advance:
+1, 1.5, 3 and 6 hours), against the generated-only model:
+
+| Real plans | CubiCasa5K test | CVC-FP, ink pixels | CVC-FP, all pixels | WAFFLE, pooled |
+|---|---|---|---|---|
+| 10 | 66.8 | 86.0 | 74.1 | 46.0 |
+| 50 | 74.7 | 90.7 | 82.9 | 61.8 |
+| 200 | 78.6 | 91.8 | 85.0 | 67.1 |
+| 1,000 | 81.3 | 91.4 | 85.0 | 59.3 |
+| Generated sheets only | 71.4 | 87.6 | 82.9 | **67.9** |
+
+![Four small charts, one per test set: score against the number of real training plans on a log scale, with the generated-only model as a dashed line](examples/real_data_curve.png)
+<sub>Score against the number of real training plans, one panel per test set; the dashed line is the
+generated-only model. Read where the orange line crosses it: between 10 and 50 plans on CubiCasa5K and CVC-FP;
+never on WAFFLE, where 200 plans come within 0.8 and 1,000 plans drop back (59.3). One seed per point, so a dip
+like that one may be run-to-run spread; the 4,200-plan point is added by `scripts/make_figures.py` when it lands.</sub>
+
+Every number above, with per-plan detail, is in `results/` (`arm_R<k>_s1.json` and `arm_R<k>_s1_waffle.json`
+for the real-data arms).
 
 ### What this does not check
 
-- **One training run.** The synthetic model was trained once (8 hours on one T4). Run-to-run spread is unknown
-  until the seeds below finish.
-- **Not the same network or compute.** The public model is a larger multi-task network with pretrained weights
-  and its own training schedule. The controlled comparison (same network, same budget, only the data changed) is
-  the experiment described under "What is next".
+- **One seed per arm.** The generated-only model and each real-data arm were trained once. Run-to-run spread
+  is unknown until the other seeds finish.
+- **Budgets differ.** The generated-only model trained for 8 hours (23,566 steps), the 1,000-plan arm for 6
+  hours (18,659 steps), as fixed in advance for each arm. Neither budget was tuned.
+- **Two label conversions on CubiCasa5K.** The generated-only model's CubiCasa score comes from the training
+  notebook's own label conversion; the arm's from the dataset's official loader. The two label sets agree at
+  99.5 IoU on the test split (`results/run2_official_labels.json`). The original-size row uses the official
+  labels for all three models.
+- **Why WAFFLE goes the other way.** "Least like CubiCasa" is a judgement by eye (churches, castles, houses and
+  stations from Wikimedia Commons, in many drawing styles), not a measured distance. One seed per side cannot rule out run-to-run spread as
+  part of the gap.
+- **The public model is a different network.** It is a larger multi-task network with pretrained weights and its
+  own training schedule, so it is a reference, not part of the controlled comparison.
 - **The public model was fed shrunken images** where a page would not fit in memory: 49 of the 400 CubiCasa test
   plans and 113 of the 122 CVC-FP plans were reduced to 4 megapixels for its forward pass. That costs it on thin
   walls.
-- **The CubiCasa test split was scored twice by me**, and I have seen three of its pictures. The first training
-  run had a bug (below), so the protocol was run again. No setting was chosen from a test score.
+- **The CubiCasa test split is scored by every arm**, and I have seen three of its pictures. The first training
+  run had a bug (below), so the protocol was run again. No setting or weight was chosen from a test score: every
+  arm is scored on its final weights.
 - **Construction-document sheets.** The three benchmarks are mostly marketing-style plans. The generator is aimed
   at denser production sheets, and I know of no public benchmark with wall labels for those. I checked a private
   set of production drawings; it cannot be shown and is not reported here.
@@ -95,6 +158,9 @@ python predict.py weights/walls_synthetic_run2.pt your_plan.png --out out/
 
 # draw 20 sheets with their labels
 python build.py sheets --n 20 --seed0 0 --workers 4 --thumbs
+
+# redraw the two charts from the result files (needs matplotlib)
+python scripts/make_figures.py
 ```
 
 `predict.py` writes `<name>_walls.png`, `<name>_openings.png` and `<name>_overlay.jpg`. On a large construction
@@ -149,21 +215,33 @@ pixels, and I add an all-pixel IoU. WAFFLE uses its wall masks, pooled over the 
 - **What shaped the generator:** I designed it by looking at 40 plans from the CubiCasa5K training split and at a
   private set of production drawings. None of those drawings, or anything traced from them, is in the generator
   or its output.
-- **Example pictures:** the generated sheets are this repository's own output. The real sheet at the top is a
-  U.S. Army Corps of Engineers standard design, a US federal work.
+- **Example pictures:** the generated sheets and the twelve-look grid are this repository's own output. The real
+  sheet at the top, and the zooms under "Limits", are a U.S. Army Corps of Engineers standard design, a US federal
+  work. The two charts are drawn from `results/` by `scripts/make_figures.py`. No picture from CubiCasa5K, CVC-FP
+  or WAFFLE is shown.
 
 ## Limits and what is next
 
 - The model marks wall-like things on any drawing, including sections and details. It does not know whether a
   page is a floor plan.
-- On the one real construction sheet shown above, its mistakes are a heavy dashed line and a glazed front. I
+- On the one real construction sheet shown above, its mistakes are a heavy dashed line and some window runs. I
   have not measured how common those are.
+
+![Three zooms of the U.S. Army plan with the model's walls: toilets and kitchen traced correctly, a heavy dashed line read as a wall, a run of windows split between wall and opening](examples/prediction_zooms.jpg)
+<sub>Zooms at the sheet's full resolution (3,427 x 4,642 px), with a map of where each sits. 1: walls and door
+openings traced, the thin toilet partitions not marked. 2: a heavy dashed line read as a wall, its gaps as
+openings. 3: several window panes split between wall and opening. One sheet read once, the settings as scored;
+drawn by `scripts/make_prediction_zooms.py` from `predict.py`'s overlay. It does not show how often either
+mistake happens elsewhere.</sub>
+
 - **The controlled experiment is running** (`train/arm.py`, `kaggle/make_arm_kernel.py`): the same network, loop,
   augmentation, reading and scoring for every arm, with only the training data changed. Arms: synthetic only;
   real only on 10, 50, 200, 1,000 and all 4,200 CubiCasa training plans; half synthetic and half real; synthetic
   first, then fine-tuned on 10, 50 or 200 real plans. Three seeds each, budgets fixed in advance (1 to 8 hours).
   It answers "how many labelled real plans is the generator worth", on CubiCasa and on drawings neither side
-  trained on. Results will be added here when the seeds finish, whichever way they come out.
+  trained on. The first arm (1,000 real plans, seed 1) is in the results above. The 10, 50, 200 and 4,200-plan
+  arms and a second synthetic seed are running, and will be added here when they finish, whichever way they
+  come out.
 - After that: remove one part of the generator at a time (clutter, style variety, scan damage) to see what
   carries the result, and a 2,000 / 10,000 / 50,000 sheet curve.
 
