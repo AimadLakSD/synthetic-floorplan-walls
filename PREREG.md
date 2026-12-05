@@ -110,3 +110,7 @@ commit. (Exploratory status: on CVC-FP ink pixels C1 currently fails by 0.3 poin
   doors and windows, and some light partitions carry no label, so recall is reported next to IoU and precision is a
   lower bound. Code: `train/prep_mlstruct.py`, scorer `train/extra_eval.py` (set `mlstruct`).
 - *Floor Plan CIS:* scored on all 500 plans (the dataset's own splits are reported as well).
+
+**Erratum, 5 Dec 2026.** The clock times written inside A1 ("about 16:00 UTC") and A2 ("about 19:00 UTC") are wrong. The
+commit times are the record: A1 at 15:13 UTC (commit 18bf71c), A2 at 17:00 UTC (commit a02de0a). Both still precede the
+results they concern.
