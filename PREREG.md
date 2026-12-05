@@ -99,3 +99,14 @@ S's mean (87.4) is just below R-10's (87.7), on all pixels it lies between R-10 
 seeing, C1 is judged on BOTH CVC-FP metrics (ink pixels, mean per plan; all pixels, mean per plan), and on CubiCasa5K
 test: failing any one of the three counts as failing C1. The analysis script and its summary are added in the same
 commit. (Exploratory status: on CVC-FP ink pixels C1 currently fails by 0.3 points.)
+
+**A2, 5 Dec 2026, about 19:00 UTC, before any model was scored on MLSTRUCT-FP or on R3D.**
+- *R3D is dropped:* its labels and images are no longer downloadable (every published link returns 404); it is
+  replaced by nothing.
+- *MLSTRUCT-FP protocol:* full-size floors are 6,000-9,500 px wide, too large to score every model at full size, so
+  the evaluation set is fixed now as every 4th floor by floor id among floors with an image (239 floors), each
+  resampled to 50 px per metre (a 20 cm wall is 10 px), walls only. The mapping from the dataset's metre coordinates
+  to pixels follows its official loader and was checked by number on 12 floors and by eye on one. Labels stop at
+  doors and windows, and some light partitions carry no label, so recall is reported next to IoU and precision is a
+  lower bound. Code: `train/prep_mlstruct.py`, scorer `train/extra_eval.py` (set `mlstruct`).
+- *Floor Plan CIS:* scored on all 500 plans (the dataset's own splits are reported as well).
