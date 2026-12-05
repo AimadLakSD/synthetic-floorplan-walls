@@ -93,4 +93,9 @@ Round 3 (not started):
 
 ## Amendments
 
-(none yet)
+**A1, 5 Dec 2026, about 16:00 UTC, before any confirmatory result was read.** C1 named "CVC-FP" without saying which
+of its two metrics. Running `analysis/stats.py` on the exploratory runs showed that the choice matters: on ink pixels
+S's mean (87.4) is just below R-10's (87.7), on all pixels it lies between R-10 and R-200. To avoid choosing after
+seeing, C1 is judged on BOTH CVC-FP metrics (ink pixels, mean per plan; all pixels, mean per plan), and on CubiCasa5K
+test: failing any one of the three counts as failing C1. The analysis script and its summary are added in the same
+commit. (Exploratory status: on CVC-FP ink pixels C1 currently fails by 0.3 points.)
