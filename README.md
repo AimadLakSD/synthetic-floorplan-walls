@@ -7,8 +7,9 @@ and a controlled comparison with the same network trained on real, hand-labelled
 The question behind it: how many labelled real plans is the generator worth? The controlled answer (same
 network, same training, only the data changed; two seeds for the generated-only model, one per real-data size):
 
-- **On CubiCasa5K and CVC-FP, 50,000 generated sheets are worth about 20 to 50 real plans.** The network trained
-  on 10 real CubiCasa5K plans scores below the generated-only model; trained on 50, it scores above it.
+- **On CubiCasa5K and CVC-FP, 50,000 generated sheets are worth about 10 to 50 real plans.** Trained on 10 real
+  CubiCasa5K plans, the network lands below or level with the generated-only model depending on which 10 plans it
+  gets; trained on 50, it scores above it.
 - **On WAFFLE, plans collected from the internet, the generated-only model is ahead of every real-data run**:
   10, 50, 200, 1,000 and all 4,199 plans.
 - **Real data levels off.** Going from 1,000 to all 4,199 real plans adds 0.6 points on CubiCasa5K and about
@@ -88,20 +89,25 @@ Read it this way:
 The same network, trained on 10, 50, 200, 1,000 and all 4,199 real CubiCasa5K training plans (budgets fixed in
 advance: 1, 1.5, 3, 6 and 8 hours), against the generated-only model:
 
+Mean of the seeds run so far, with seed 1 and seed 2 in brackets.
+
 | Real plans | CubiCasa5K test | CVC-FP, ink pixels | CVC-FP, all pixels | WAFFLE, pooled |
 |---|---|---|---|---|
-| 10 | 66.8 | 86.0 | 74.1 | 46.0 |
-| 50 | 74.7 | 90.7 | 82.9 | 61.8 |
-| 200 | 78.6 | 91.8 | 85.0 | 67.1 |
-| 1,000 | 81.3 | 91.4 | 85.0 | 59.3 |
-| 4,199 (all) | 81.9 | 92.5 | 85.6 | 59.9 |
+| 10 | 69.0 (66.8, 71.1) | 87.8 (86.0, 89.5) | 78.5 (74.1, 82.8) | 44.6 (46.0, 43.1) |
+| 50 | 74.8 (74.7, 74.8) | 90.7 (90.7, 90.7) | 82.4 (82.9, 81.8) | 58.4 (61.8, 54.9) |
+| 200 | 79.0 (78.6, 79.4) | 91.1 (91.8, 90.3) | 83.9 (85.0, 82.7) | 56.5 (67.1, 45.9) |
+| 1,000 (seed 1) | 81.3 | 91.4 | 85.0 | 59.3 |
+| 4,199, all (seed 1) | 81.9 | 92.5 | 85.6 | 59.9 |
 | Generated sheets only, mean of 2 seeds (seed 0, seed 1) | 71.1 (71.4, 70.8) | 87.4 (87.6, 87.1) | 82.4 (82.9, 82.0) | **67.9** (67.9, 67.9) |
 
 ![Four small charts, one per test set: score against the number of real training plans on a log scale, with the generated-only model as a dashed line](examples/real_data_curve.png)
 <sub>Score against the number of real training plans, one panel per test set; the dashed line is the
 generated-only model. Read where the orange line crosses it: between 10 and 50 plans on CubiCasa5K and CVC-FP;
-never on WAFFLE, where 200 plans come within 0.8 and more plans drop back (59.3 at 1,000, 59.9 at 4,199). One
-seed per real-data point; the band around the dashed line is the spread of the two generated-only seeds.</sub>
+never on WAFFLE. Large dots are the mean of the seeds run so far, small dots single seeds; the band around the
+dashed line is the spread of the two generated-only seeds.</sub>
+
+On WAFFLE the real-data runs are also unstable from seed to seed: with 200 real plans one seed scored 67.1 and the
+other 45.9. The two generated-only seeds scored 67.9 and 67.9.
 
 Every number above, with per-plan detail, is in `results/` (`arm_R<k>_s1.json` and `arm_R<k>_s1_waffle.json`
 for the real-data arms).
