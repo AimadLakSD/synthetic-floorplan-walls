@@ -9,6 +9,8 @@ Reported: wall = model wall body against red; also wall+doors+windows against re
 confusion matrix over the 110 images AND as the mean over images (the WAFFLE paper does not say which it uses;
 its CubiCasa-model wall row is precision 0.737, recall 0.590, IoU 0.488).
 TEST set: pictures are not looked at; predictions are saved for later re-scoring.
+Per image, per_image[i].counts holds the raw tp / fp / fn / gt pixel counts of every variant (exact bootstrap).
+Any checkpoint of ours is accepted (train_walls.load_model: from-scratch UNet or the ResNet-34 encoder variant).
 This does not check: that our image scale matches what each plan was drawn at (sizes range 136 to 3600 px).
 """
 import argparse, glob, json, os, sys
@@ -27,6 +29,12 @@ def prf(c):
     return {"iou": tp / max(tp + fp + fn, 1), "precision": p, "recall": r, "f1": 2 * p * r / max(p + r, 1e-9)}
 
 
+def counts(c):
+    """tw._cnt output -> {tp, fp, fn, gt} as integers (gt = tp + fn), for an exact bootstrap over test images."""
+    tp, fp, fn = (int(round(float(x))) for x in c)
+    return {"tp": tp, "fp": fp, "fn": fn, "gt": tp + fn}
+
+
 def read(f, flag):
     return cv2.imdecode(np.fromfile(f, np.uint8), flag)
 
@@ -41,8 +49,7 @@ def main():
         import baseline_cc5k
         model = baseline_cc5k.load(a.weights, a.cc5k, dev); ck = {}
     else:
-        ck = torch.load(a.weights, map_location="cpu")
-        model = tw.UNet(tuple(ck.get("widths", (32, 64, 128, 256, 384, 512)))); model.load_state_dict(ck["ema"]); model.eval().to(dev)
+        model = tw.load_model(a.weights, dev); ck = model.meta          # any arch; old checkpoints = the UNet
     shrunk = 0
     out = Path(a.out); (out / "pred").mkdir(parents=True, exist_ok=True)
     ims = sorted(glob.glob(os.path.join(a.data, "pngs", "*.png")))
@@ -85,7 +92,8 @@ def main():
             c = {"wall": tw._cnt(p[0] >= 0.5, wall), "wall_open": tw._cnt((p[0] + p[1]) >= 0.5, wall | door | win)}
         for k in pool:
             pool[k] += c[k]
-        per.append({"i": i, "name": stem, "size": [im.shape[1], im.shape[0]], "gt_wall_share": float(wall.mean()), **{k: prf(v) for k, v in c.items()}})
+        per.append({"i": i, "name": stem, "size": [im.shape[1], im.shape[0]], "gt_wall_share": float(wall.mean()), **{k: prf(v) for k, v in c.items()},
+                    "counts": {k: counts(v) for k, v in c.items()}})
     if not per:
         sys.exit("zero images scored: stop")
     res = {"weights": str(a.weights), "model": "cubicasa5k_public" if a.cc5k else "ours", "step": ck.get("step"), "images": len(per), "masks_resized": resized,

@@ -8,7 +8,20 @@ block, schedules, notes, north arrow, scale bar, hand marks. Then a plan may be 
 cropped so a plan runs off the edge, and the sheet is degraded. Label maps follow every geometric step.
 Scale: pixels per metre drawn log-uniformly in 20-170 (a 300 dpi scan at 1:200 is 59 px/m, at 1:100 118 px/m),
 capped so the sheet's long side stays under MAX_SIDE.
+
+Ablations (pre-registered, `ablate=` a list of ABLATIONS names; none = generator v4 exactly, byte for byte):
+    no-clutter  nothing from clutter.py reaches the sheet (floors, furniture, stairs, dimensions, grids, text, tags,
+                layers, services, title blocks, schedules, hand marks...): clutter is drawn on a shadow canvas that
+                shares the real label map and is thrown away. Walls, openings, columns, railings stay; kind map all 0.
+    one-look    walls and openings drawn in render.one_look (solid black poche) on every sheet kind; the page's own
+                look is still picked and its walls drawn on a throw-away canvas, so the random stream does not move.
+    no-damage   degrade.py is skipped: the sheet is the clean render (meta degrade = ["clean"]).
+    plan-only   every sheet is a "plan" sheet (the sheet draw is still made, then overridden).
+Each switch keeps the random draws of v4 where it can, so the other ingredients stay as close as possible:
+no-clutter and one-look leave the label map identical to v4's for the same seed; plan-only changes everything after
+the sheet draw (a plan sheet draws different things).
 """
+import copy
 import math
 
 import cv2
@@ -23,6 +36,27 @@ import render
 
 MAX_SIDE = 3400
 MIN_SIDE = 900
+ABLATIONS = ("no-clutter", "one-look", "no-damage", "plan-only")
+
+
+def _shadow(cv):
+    """no-clutter: a canvas for clutter that never reaches the sheet. Its own picture and lookalike map; the label map
+    is the real one (shared), so clutter's placement tests see the walls and draw the same random numbers as in v4."""
+    sh = render.Canvas(cv.H, cv.W)
+    sh.lab = cv.lab
+    return sh
+
+
+def _walls(cv, sh, pl, st, t, rng, ablate):
+    """Walls and openings into cv; sh is the canvas clutter draws on (cv itself unless no-clutter)."""
+    if "one-look" in ablate:
+        side = copy.deepcopy(rng)                        # the one look draws from a copy: the main stream moves as in v4
+        render.draw_walls(render.Canvas(cv.H, cv.W), pl, st, t, rng)    # the page's own look, thrown away
+        render.draw_walls(cv, pl, render.one_look(st), t, side)
+    else:
+        render.draw_walls(cv, pl, st, t, rng)
+    if sh is not cv:                                     # what draw_walls does to the lookalike map, on the shadow
+        sh.kind[np.isin(cv.lab, (1, 2, 3, 4, 5))] = 0
 
 
 def _extent(pl, margin):
@@ -51,12 +85,14 @@ def _rotate(cv, ang):
 LEVELS = {"bare": (0.07, (0.0, 0.0)), "simple": (0.20, (0.2, 0.45)), "medium": (0.33, (0.6, 1.0)), "dense": (0.27, (1.1, 1.6)), "extreme": (0.13, (1.8, 2.6))}
 
 
-def _draw_plan(pl, st, ppm, margin, rng, hand, mode="plan", cx=1.0):
+def _draw_plan(pl, st, ppm, margin, rng, hand, mode="plan", cx=1.0, ablate=()):
+    """-> (cv, sh): the plan's canvas and the canvas its clutter went on (the same one unless no-clutter)."""
     x0, y0, x1, y1 = _extent(pl, margin)
     W, H = int(math.ceil((x1 - x0) * ppm)), int(math.ceil((y1 - y0) * ppm))
     cv = render.Canvas(H, W)
+    sh = _shadow(cv) if "no-clutter" in ablate else cv
     t = render.T(ppm, -x0 * ppm, -y0 * ppm)
-    ctx = clutter.Ctx(cv, pl, st, t, rng, hand)
+    ctx = clutter.Ctx(sh, pl, st, t, rng, hand)
     ctx.cx = cx
     lk = st["look"]
     clutter.floors(ctx)                                  # ceilings / tints always; hatches scale with cx inside
@@ -65,20 +101,20 @@ def _draw_plan(pl, st, ppm, margin, rng, hand, mode="plan", cx=1.0):
     if rng.random() < min(1.0, cx * 1.6):
         clutter.furnish(ctx)
     clutter.parking(ctx)
-    render.draw_walls(cv, pl, st, t, rng)
+    _walls(cv, sh, pl, st, t, rng, ablate)
     if cx <= 0:                                          # a bare sheet: at most a grid or a few room names
         q = rng.random()
         if q < 0.3:
             clutter.grid(ctx, both=rng.random() < 0.5)
         elif q < 0.5:
             clutter.room_text(ctx)
-        return cv
+        return cv, sh
     if mode == "plan":
         if rng.random() < min(1.0, cx * 1.5):
             clutter.annotate(ctx)
         if rng.random() < 0.6 * min(1.0, cx):
             clutter.layers(ctx, density=float(rng.uniform(0.3, 0.8)) * cx)
-        return cv
+        return cv, sh
     if rng.random() < 0.85 * min(1.0, cx * 2):
         clutter.grid(ctx, both=rng.random() < 0.7)
     if rng.random() < 0.6 * min(1.0, cx * 1.5):
@@ -100,7 +136,7 @@ def _draw_plan(pl, st, ppm, margin, rng, hand, mode="plan", cx=1.0):
         clutter.services(ctx)
     elif cx >= 1.8 and rng.random() < 0.6:               # extreme: another discipline's runs over the full-strength plan
         clutter.services(ctx, fade=False)
-    return cv
+    return cv, sh
 
 
 # v2: aimed at production construction sheets rather than marketing plans: production sheets first, crisp renders at real print scales, an apartment building as the main subject.
@@ -112,10 +148,16 @@ CD_KINDS = (["building", "multiunit", "apartment", "office", "carpark", "house"]
 CD_MAX = (4600, 3260)
 
 
-def make_page(rng, look=None, kind=None, level=None, sheet=None):
+def make_page(rng, look=None, kind=None, level=None, sheet=None, ablate=()):
+    ablate = tuple(sorted(set(ablate or ())))
+    bad = [a for a in ablate if a not in ABLATIONS]
+    if bad:
+        raise ValueError(f"unknown ablation {bad}, known: {ABLATIONS}")
     meta = {}
     names = list(SHEETS)
     mode = sheet or names[int(rng.choice(len(names), p=list(SHEETS.values())))]
+    if "plan-only" in ablate:
+        mode = "plan"                                    # the draw above is still made
     meta["sheet"] = mode
     lv = list(LEVELS)
     level_name = lv[int(rng.choice(len(lv), p=[LEVELS[k][0] for k in lv]))]
@@ -142,6 +184,8 @@ def make_page(rng, look=None, kind=None, level=None, sheet=None):
         look = look or PLAN_LOOKS[int(rng.choice(len(PLAN_LOOKS)))]
     st = render.pick_look(rng, look)
     meta["look"] = st["look"]
+    if "one-look" in ablate:
+        meta["look"], meta["look_v4"] = render.ONE_LOOK, st["look"]
     # real print scales: 1:50 / 1:100 / 1:200 at 100-200 dpi -> px per metre = dpi / 0.0254 / scale
     dpi = float(rng.uniform(100, 200))
     scale = float(rng.choice([50, 100, 100, 100, 200, 200])) if mode != "plan" else float(rng.choice([50, 100, 100]))
@@ -199,14 +243,20 @@ def make_page(rng, look=None, kind=None, level=None, sheet=None):
                 t_ext_px=round(first.t_ext * ppm, 1), t_int_px=round(first.t_int * ppm, 1))
     hand = clutter.Hand(rng, ppm, cad=mode != "plan")
     canv = []
+    shads = []
     rots = []
     for p in plans:
-        cv = _draw_plan(p, sts[len(canv) % len(sts)], ppm, margin, rng, hand, mode, cx)
+        cv, sh = _draw_plan(p, sts[len(canv) % len(sts)], ppm, margin, rng, hand, mode, cx, ablate)
         if rng.random() < 0.12:
             ang = float(rng.choice([90, 180, 270])) if rng.random() < 0.35 else float(rng.uniform(-50, 50))
-            cv = _rotate(cv, ang)
+            if sh is cv:
+                cv = sh = _rotate(cv, ang)
+            else:
+                cv, sh = _rotate(cv, ang), _rotate(sh, ang)
+                sh.lab = cv.lab                          # same values; share the array again
             rots.append(round(ang, 1))
         canv.append(cv)
+        shads.append(sh)
     meta["rotations"] = rots
     gap = int(rng.integers(0, 60))
     if row:
@@ -231,23 +281,28 @@ def make_page(rng, look=None, kind=None, level=None, sheet=None):
         py0 = int(m + rng.uniform(0, max(SH - 2 * m - H, 0)))
         x, y = px0, py0
         pad = 0
-    for c in canv:
+    psh = _shadow(page) if "no-clutter" in ablate else page          # the sheet clutter goes on
+    for c, sh in zip(canv, shads):
         ox, oy = (x, py0 + int(rng.integers(0, H - c.H + 1))) if row else (px0 + int(rng.integers(0, W - c.W + 1)), y)
         page.img[oy:oy + c.H, ox:ox + c.W] = c.img
         page.lab[oy:oy + c.H, ox:ox + c.W] = c.lab
         page.kind[oy:oy + c.H, ox:ox + c.W] = c.kind
+        if psh is not page:
+            psh.img[oy:oy + c.H, ox:ox + c.W] = sh.img
+            psh.kind[oy:oy + c.H, ox:ox + c.W] = sh.kind
         if row:
             x += c.W + gap
         else:
             y += c.H + gap
     if mode == "plan":
         if cx > 0 or rng.random() < 0.3:
-            clutter.sheet(page, rng, hand, (px0, py0, px0 + W, py0 + H))
+            clutter.sheet(psh, rng, hand, (px0, py0, px0 + W, py0 + H))
     else:
-        clutter.cd_sheet(page, rng, hand, (px0, py0, px0 + W, py0 + H), first, strip, cx)
+        clutter.cd_sheet(psh, rng, hand, (px0, py0, px0 + W, py0 + H), first, strip, cx)
     if rng.random() < (0.12 if mode == "plan" else 0.04) * min(1.0, cx):
-        clutter.hand_marks(page, rng, hand)
-        meta["hand_marks"] = True
+        clutter.hand_marks(psh, rng, hand)
+        if psh is page:
+            meta["hand_marks"] = True
     img, lab, kind = page.img, page.lab, page.kind
     if rng.random() < 0.07:                                  # a plan running off the sheet
         Hh, Ww = lab.shape
@@ -256,7 +311,10 @@ def make_page(rng, look=None, kind=None, level=None, sheet=None):
         sl = (slice(cy, cy + int(Hh * fy)), slice(cx, cx + int(Ww * fx)))
         img, lab, kind = img[sl].copy(), lab[sl].copy(), kind[sl].copy()
         meta["cropped"] = True
-    img, (lab, kind), ops = degrade.degrade(img, [lab, kind], rng, level, production=True)
+    if "no-damage" in ablate:                                # the clean render: no paper, skew, blur, noise or JPEG pass
+        ops = ["clean"]
+    else:
+        img, (lab, kind), ops = degrade.degrade(img, [lab, kind], rng, level, production=True)
     meta["degrade"] = ops
     meta["size"] = [int(img.shape[1]), int(img.shape[0])]
     cnt = np.bincount(lab.ravel(), minlength=9)
@@ -264,4 +322,6 @@ def make_page(rng, look=None, kind=None, level=None, sheet=None):
     meta["wall_share"] = round(float(np.isin(lab, (1, 2, 3, 4, 5)).mean()), 4)
     kc = np.bincount(kind.ravel(), minlength=21)
     meta["lookalikes"] = {clutter.KIND[i]: int(kc[i]) for i in range(1, 21) if kc[i]}
+    if ablate:                                               # v4 pages carry no such key
+        meta["ablate"] = list(ablate)
     return img, lab, kind, meta

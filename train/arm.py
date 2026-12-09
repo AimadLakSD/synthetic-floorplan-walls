@@ -1,4 +1,4 @@
-"""One arm of the controlled experiment (see the README). The network, the training loop (train_walls.fit),
+"""One arm of the controlled experiment (see the README and PREREG.md). The network, the training loop (train_walls.fit),
 the augmentation, the inference (scales 1.0 and 0.5 averaged, mirror, threshold 0.5) and the scoring are the same for
 every arm; only the training DATA changes.
 
@@ -17,8 +17,23 @@ Scores per set of weights (nothing is chosen on them):
   CubiCasa5K test (400): official labels, wall IoU pooled on the F1_scaled grid weighted to F1_original area (the
     protocol of the 71.5 / 74.4 numbers); the same with predictions resized to F1_original; walls with openings cut.
   CVC-FP (122): ink-only per-image Jaccard, all-pixel IoU / precision / recall / F1, walls alone and openings as wall.
-This does not check: WAFFLE (scored separately from the saved weights with waffle_eval.py); run-to-run variation
+This does not check: WAFFLE, Floor Plan CIS and MLSTRUCT-FP (scored separately from the saved weights); run-to-run variation
 beyond the seeds; that 8 h is the best budget for any arm (it is the same for all).
+
+Round 3 options (PREREG.md):
+    python arm.py --arm S --seed 1 --hours 8 --syn ... --syn-limit 2000 --out OUT          # volume: first 2,000 sheets
+    python arm.py --arm R --k 200 --seed 1 --hours 3 --encoder resnet34-imagenet --out OUT   # pretrained encoder
+  --syn-limit N (arm S only): train on the first N sheets of the training part of the index (seeds ascending; the
+    held-out tail is cut first, exactly as without the option), so N = 2,000 is inside N = 10,000. results.json
+    records syn_limit and syn_pages_used (and the first / last seed used).
+  --encoder resnet34-imagenet: train_walls.ResNet34UNet, the same decoder on torchvision's ResNet-34 with ImageNet
+    weights. Optimiser, schedule, augmentation, crops, budgets and scoring are the same as every other arm; the only
+    difference is the encoder. The ImageNet weights are DOWNLOADED AT RUN TIME (torchvision, download.pytorch.org):
+    on Kaggle this needs the notebook's internet, which make_arm_kernel.py enables. With --init (FT) nothing is
+    downloaded and the --init weights must be of the same arch. results.json records encoder and params.
+Per-image counts (for an exact bootstrap over test images): cubicasa_test.per_plan_counts (one entry per scored
+plan, same order as per_plan: raw tp / fp / fn / gt pixels per metric variant, plus the weight the pooled sums use)
+and cvc_fp.per_plan[i].counts. Existing keys and numbers are unchanged.
 """
 import argparse, glob, json, multiprocessing, os, re, shutil, sys, time, zipfile
 import cv2
@@ -107,10 +122,15 @@ def val_scorer(root, names, dev):
     return f
 
 
+counts = rescore.counts                                       # tw._cnt -> {tp, fp, fn, gt} integers
+
+
 def score_cubicasa(model, dev, root, names):
+    """per_plan_counts: raw (unweighted) pixel counts per plan; the pooled scaled_grid / openings_cut_scaled sums are
+    counts x weight (F1_original area / F1_scaled area), original_grid_bilinear sums the counts as they are."""
     from PIL import Image
     tot = {k: np.zeros(3) for k in ("scaled_grid", "original_grid_bilinear", "openings_cut_scaled")}
-    per, fails = [], []
+    per, fails, per_counts = [], [], []
     for n in names:
         d = os.path.join(root, n.strip("/"))
         img = cv2.imread(os.path.join(d, "F1_scaled.png"))
@@ -126,14 +146,18 @@ def score_cubicasa(model, dev, root, names):
         c = tw._cnt((p[0] + p[1]) >= A[1], g)
         wgt = (wo * ho) / float(W * H)
         tot["scaled_grid"] += c * wgt
-        tot["openings_cut_scaled"] += tw._cnt(p[0] >= A[1], g & ~op) * wgt
+        cc = tw._cnt(p[0] >= A[1], g & ~op)
+        tot["openings_cut_scaled"] += cc * wgt
         gu = cv2.resize(g.astype(np.uint8), (wo, ho), interpolation=cv2.INTER_NEAREST) > 0
-        tot["original_grid_bilinear"] += tw._cnt(cv2.resize(p[0] + p[1], (wo, ho), interpolation=cv2.INTER_LINEAR) >= A[1], gu)
+        co = tw._cnt(cv2.resize(p[0] + p[1], (wo, ho), interpolation=cv2.INTER_LINEAR) >= A[1], gu)
+        tot["original_grid_bilinear"] += co
         per.append([n, tw._iou(c)])
+        per_counts.append({"plan": n, "weight": wgt, "scaled_grid": counts(c), "original_grid_bilinear": counts(co),
+                           "openings_cut_scaled": counts(cc)})
     if not per:
         raise RuntimeError("zero CubiCasa plans scored")
     return {"plans": len(per), "n_failures": len(fails), "failures": fails[:20], **{k: rescore.prf(v) for k, v in tot.items()},
-            "mean_per_plan_iou": float(np.mean([x for _, x in per])), "per_plan": per}
+            "mean_per_plan_iou": float(np.mean([x for _, x in per])), "per_plan": per, "per_plan_counts": per_counts}
 
 
 def score_cvc(model, dev, root, limit=0):
@@ -159,7 +183,7 @@ def score_cvc(model, dev, root, limit=0):
         c = {"ink_wall": tw._cnt(w & ink, g & ink), "all_wall": tw._cnt(w, g), "all_wall_open": tw._cnt(wo_, g)}
         for k in keys:
             pool[k] += c[k]
-        per.append({"plan": stem, **{k: rescore.prf(v) for k, v in c.items()}})
+        per.append({"plan": stem, **{k: rescore.prf(v) for k, v in c.items()}, "counts": {k: counts(v) for k, v in c.items()}})
     if not per:
         raise RuntimeError("zero CVC-FP plans scored")
     mean = {k: {m: float(np.mean([r[k][m] for r in per])) for m in ("iou", "precision", "recall", "f1")} for k in keys}
@@ -195,9 +219,15 @@ def main():
     ap.add_argument("--conv-workers", type=int, default=4)
     ap.add_argument("--tmp", default="/tmp/bench")
     ap.add_argument("--smoke", default="")       # local code test "cubicasa_root|cvc_root": tiny model, 12 steps, TRAIN plans stand in for val and test
+    ap.add_argument("--syn-limit", type=int, default=0)                 # arm S: first N training sheets only (0 = all)
+    ap.add_argument("--encoder", default="unet", choices=tw.ARCHS)
     a = ap.parse_args()
     if a.arm in ("S", "M") and not a.syn:
         sys.exit("arm S and M need --syn")
+    if a.syn_limit and a.arm != "S":
+        sys.exit("--syn-limit is for arm S only")
+    if a.syn_limit < 0:
+        sys.exit("--syn-limit must be positive")
     if a.arm == "FT" and not a.init:
         sys.exit("arm FT needs --init")
     if a.arm in ("S", "M") and a.plans and not (a.smoke and a.arm == "M"):
@@ -219,7 +249,7 @@ def main():
     print({k: len(v) for k, v in lists.items()}, f"benchmarks ready in {time.time() - t00:.0f} s; device {dev}", flush=True)
     _H = rescore.official_house()
     os.environ["CC5K_NO_PIP"] = "1"
-    res = {"arm": a.arm, "k": a.plans, "seed": a.seed, "smoke": bool(a.smoke)}
+    res = {"arm": a.arm, "k": a.plans, "seed": a.seed, "smoke": bool(a.smoke), "encoder": a.encoder}
 
     real = None
     if a.arm in ("R", "M", "FT"):
@@ -242,6 +272,13 @@ def main():
             sys.exit("too few synthetic pages: stop")
         held = index[-200:] if len(index) > 2000 else index[-4:]
         syn = index[:-len(held)]
+        res["syn_pages_available"] = len(syn)
+        if a.syn_limit:
+            if len(syn) < a.syn_limit:
+                sys.exit(f"--syn-limit {a.syn_limit} but only {len(syn)} training sheets: stop")
+            syn = syn[:a.syn_limit]                                      # the index is sorted by seed: the first N seeds
+        res.update(syn_limit=a.syn_limit or None, syn_pages_used=len(syn), syn_seed_first=syn[0][0], syn_seed_last=syn[-1][0])
+        print("synthetic pages in training:", len(syn), "| limit", a.syn_limit or "none", "| seeds", syn[0][0], "to", syn[-1][0], flush=True)
     snapshot = None
     if a.arm != "S":
         vsub = sorted(lists["val"])[::10] if not a.smoke else lists["val"][:2]
@@ -250,6 +287,7 @@ def main():
     train, train2 = (syn, real) if a.arm == "M" else ((syn, None) if a.arm == "S" else (real, None))
     ema, best_state, info = tw.fit(a, dev, train, held, train2, snapshot)
     res["train"] = info
+    res["params"] = info["params"]
     json.dump(res, open(os.path.join(a.out, "results.json"), "w"), indent=1)
 
     def score(model, tag):
@@ -260,7 +298,7 @@ def main():
             t0 = time.time()
             try:
                 out[name] = fn()
-                print(tag, name, f"{time.time() - t0:.0f} s", json.dumps({k: v for k, v in out[name].items() if k not in ("per_plan", "failures")}), flush=True)
+                print(tag, name, f"{time.time() - t0:.0f} s", json.dumps({k: v for k, v in out[name].items() if k not in ("per_plan", "failures", "per_plan_counts")}), flush=True)
             except Exception as e:
                 out[name + "_error"] = repr(e)
                 print(tag, name, "failed:", repr(e), flush=True)

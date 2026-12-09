@@ -3,4 +3,5 @@ opencv-python
 shapely>=2
 pillow>=10.1
 torch>=2.2
+torchvision   # only for the ResNet-34 encoder arms (train/arm.py --encoder resnet34-imagenet)
 matplotlib    # only for scripts/make_figures.py and make_prediction_zooms.py

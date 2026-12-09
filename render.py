@@ -345,6 +345,23 @@ def pick_look(rng, look=None):
     return st
 
 
+ONE_LOOK = "poche_black"
+
+
+def one_look(st):
+    """The `one-look` ablation (page.ABLATIONS): the plainest solid look, poche_black at its darkest. Every wall class
+    is filled pure black (no outline, hatch, layers, ladder ticks, posts, renovation colours, sketch wobble or
+    misregistration); openings, columns and blade walls get one fixed drawing (two-line windows, full-arc line doors,
+    black columns). Draws nothing from the random stream. Keys that only clutter reads (ceiling, room tint, dashed
+    furniture) are kept from the page's own look, so the lookalikes stay as they were."""
+    k = (0, 0, 0)
+    one = dict(st)
+    one.update({c: WS("fill", k) for c in ("ext", "party", "bearing", "int")})
+    one.update(look=ONE_LOOK, ink=k, win="two", arc="full", leaf="line", col="fill", sketch=False, posts=False, reno=None,
+               door_col=None, blade="black", misreg=0.0)
+    return one
+
+
 def wobble(pts, rng, amp):
     """A hand-drawn line: resample and push each point sideways by smooth noise."""
     pts = np.asarray(pts, float)

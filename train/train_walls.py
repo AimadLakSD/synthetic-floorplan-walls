@@ -9,7 +9,9 @@ a wall, 4 column, 5 railing; curtain walls, low/site walls and walls to be demol
 Each step: 5 pages x 3 crops of 512 px. A crop is cut at a random scale (0.3x to 2.5x, so walls of about 1 to 60 px),
 70% of the time centred on a wall pixel, turned and flipped, then given the damage real scans have (grey, blur, lost
 resolution, 1-bit, noise, JPEG, ink spread, paper tone, rare inversion). Loss: cross-entropy + Dice on wall-with-openings.
-Model: a residual U-Net from scratch (28.9 M weights). AdamW, cosine over the time budget, AMP, weight EMA.
+Model: a residual U-Net from scratch (about 17 M weights). AdamW, cosine over the time budget, AMP, weight EMA.
+Round 3 (arm.py --encoder resnet34-imagenet): the same decoder on an ImageNet-pretrained ResNet-34 encoder
+(ResNet34UNet; everything else unchanged). Checkpoints carry 'arch'; load any of them with load_model(path, dev).
 
 Scoring protocol, fixed before the run (README "The test it is aimed at"):
   CubiCasa5K, official test split (400): wall IoU, counts pooled over plans at F1_original size. Wall = wall polygons
@@ -222,6 +224,79 @@ class UNet(nn.Module):
         return self.head(x)
 
 
+class ResNet34UNet(nn.Module):
+    """The pretrained-encoder variant (PREREG Round 3): the UNet above with its encoder levels 1/2 .. 1/32 replaced by
+    torchvision's ResNet-34 (stem 64 @1/2, layer1 64 @1/4, layer2 128 @1/8, layer3 256 @1/16, layer4 512 @1/32).
+    The full-resolution level is the UNet's own first level (Block(3, 32), Block(32, 32), from scratch: ResNet has no
+    stride-1 feature), and the decoder is the UNet's decoder with the same widths (384, 256, 128, 64, 32) and the same
+    1x1 head to NC classes. Input is what norm() makes (uint8 / 127.5 - 1); forward() turns it into ImageNet's
+    normalisation itself, so predict(), fit() and every scorer are unchanged.
+    pretrained=True downloads the ImageNet weights (torchvision IMAGENET1K_V1) at construction time -- on Kaggle that
+    needs the notebook's internet (enabled by make_arm_kernel.py). load_model() builds it with pretrained=False."""
+
+    def __init__(self, widths=(32, 64, 128, 256, 384, 512), nc=NC, pretrained=True):
+        super().__init__()
+        import torchvision
+        r = torchvision.models.resnet34(weights=torchvision.models.ResNet34_Weights.IMAGENET1K_V1 if pretrained else None)
+        self.stem = nn.Sequential(r.conv1, r.bn1, r.relu)
+        self.pool, self.layers = r.maxpool, nn.ModuleList([r.layer1, r.layer2, r.layer3, r.layer4])
+        self.full = nn.Sequential(Block(3, widths[0]), Block(widths[0], widths[0]))
+        enc = (widths[0], 64, 64, 128, 256, 512)                 # channels of the 6 skip levels, full res to 1/32
+        self.dec = nn.ModuleList()
+        i = enc[-1]
+        for w, sk in zip(reversed(widths[:-1]), reversed(enc[:-1])):
+            self.dec.append(nn.Sequential(Block(i + sk, w), Block(w, w)))
+            i = w
+        self.head = nn.Conv2d(i, nc, 1)
+        self.register_buffer("mean", torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1), persistent=False)
+        self.register_buffer("std", torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1), persistent=False)
+
+    def forward(self, x):
+        skips = [self.full(x)]
+        # norm() gives (BGR as cv2 reads it) in [-1, 1]; torchvision's weights expect RGB in [0, 1], ImageNet-normalised
+        z = ((x.flip(1) + 1) * 0.5 - self.mean) / self.std
+        z = self.stem(z)
+        skips.append(z)
+        z = self.pool(z)
+        for layer in self.layers:
+            z = layer(z)
+            skips.append(z)
+        x = skips.pop()
+        for d in self.dec:
+            sk = skips.pop()
+            x = F.interpolate(x, size=sk.shape[-2:], mode="bilinear", align_corners=False)
+            x = d(torch.cat([x, sk], 1))
+        return self.head(x)
+
+
+ARCHS = ("unet", "resnet34-imagenet")
+
+
+def make_model(arch="unet", widths=(32, 64, 128, 256, 384, 512), pretrained=True):
+    """arch: 'unet' (the from-scratch residual U-Net) or 'resnet34-imagenet' (ResNet34UNet)."""
+    if arch == "unet":
+        return UNet(tuple(widths))
+    if arch == "resnet34-imagenet":
+        return ResNet34UNet(tuple(widths), pretrained=pretrained)
+    raise ValueError(f"unknown arch {arch!r} (known: {ARCHS})")
+
+
+def load_model(path, dev):
+    """Rebuild the right network from any checkpoint this code has written, load its weights, -> model (eval, on dev).
+    Checkpoints without 'arch' (everything before Round 3) are the UNet with ck['widths'] (default: the full widths).
+    A half-precision state dict (the released weights) is cast to float32 before loading. A bare state dict (no 'ema'
+    key) is accepted too (its arch read from the key names). The other checkpoint fields are kept as model.meta (e.g. model.meta.get('step'))."""
+    ck = torch.load(path, map_location="cpu")
+    sd = ck["ema"] if isinstance(ck, dict) and "ema" in ck else ck
+    meta = {k: v for k, v in ck.items() if k != "ema"} if sd is not ck else {}
+    sd = {k: (v.float() if torch.is_tensor(v) and v.is_floating_point() else v) for k, v in sd.items()}
+    arch = meta.get("arch") or ("resnet34-imagenet" if any(k.startswith("layers.") for k in sd) else "unet")
+    model = make_model(arch, tuple(meta.get("widths") or (32, 64, 128, 256, 384, 512)), pretrained=False)
+    model.load_state_dict(sd)
+    model.meta = meta
+    return model.eval().to(dev)
+
+
 def loss_fn(logits, y):
     # fp32 on purpose: on fp16 logits the pixel count (millions) overflows half precision, the loss reads NaN and its
     # gradient is zero -- run 1 (3 Dec) trained on the dice term alone because of this.
@@ -424,17 +499,25 @@ def fit(a, dev, train, held=None, train2=None, snapshot=None):
         np.random.seed(seed)
         torch.manual_seed(seed)
     size = 256 if a.smoke else S
-    widths = (8, 16, 24, 32) if a.smoke else (32, 64, 128, 256, 384, 512)
-    model = UNet(widths).to(dev).to(memory_format=torch.channels_last)
-    ema = UNet(widths).to(dev).to(memory_format=torch.channels_last)
+    arch = getattr(a, "encoder", None) or "unet"
+    # the ResNet-34 encoder is fixed, so its smoke model keeps the full decoder widths too
+    widths = (8, 16, 24, 32) if a.smoke and arch == "unet" else (32, 64, 128, 256, 384, 512)
     init = getattr(a, "init", "") or ""
+    model = make_model(arch, widths, pretrained=not init).to(dev).to(memory_format=torch.channels_last)
+    ema = make_model(arch, widths, pretrained=False).to(dev).to(memory_format=torch.channels_last)
     if init:
-        ck = torch.load(init, map_location="cpu")
-        print("start from", init, "| step", ck.get("step"), "|", model.load_state_dict(ck["ema"]), flush=True)
+        rng_state = torch.get_rng_state()                       # building m0 draws random weights: keep the stream as before
+        m0 = load_model(init, torch.device("cpu"))
+        torch.set_rng_state(rng_state)
+        if m0.meta.get("arch", "unet") != arch:
+            sys.exit(f"--init weights are {m0.meta.get('arch', 'unet')!r}, this run is {arch!r}: stop")
+        print("start from", init, "| step", m0.meta.get("step"), "|", model.load_state_dict(m0.state_dict()), flush=True)
+        del m0
     ema.load_state_dict(model.state_dict())
     for p in ema.parameters():
         p.requires_grad_(False)
-    print(f"{sum(p.numel() for p in model.parameters()) / 1e6:.1f} M weights", flush=True)
+    n_params = sum(p.numel() for p in model.parameters())
+    print(f"{n_params / 1e6:.1f} M weights | arch {arch}", flush=True)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)
     scaler = torch.cuda.amp.GradScaler(enabled=dev.type == "cuda")
     ds = Pages(train, a.k, size, seed=seed, index2=train2, mix=getattr(a, "mix", 0.0) or 0.0)
@@ -445,7 +528,9 @@ def fit(a, dev, train, held=None, train2=None, snapshot=None):
     log = open(os.path.join(a.out, "log.jsonl"), "a")
     t0, step, last_ck, last_hv, run, nbad, paused = time.time(), 0, time.time(), time.time(), None, 0, 0.0
     info = {"pages_train": len(train), "pages_train2": len(train2) if train2 else 0, "pages_held": len(held) if held else 0,
-            "args": {k: v for k, v in vars(a).items() if isinstance(v, (int, float, str, bool, type(None)))}}
+            "args": {k: v for k, v in vars(a).items() if isinstance(v, (int, float, str, bool, type(None)))},
+            "arch": arch, "params": n_params}
+    meta = {"widths": list(widths), "seed": seed, "arch": arch, "params": n_params}
     curve, best, best_state, next_snap = [], -1.0, None, budget / 8
 
     def held_iou():
@@ -518,7 +603,7 @@ def fit(a, dev, train, held=None, train2=None, snapshot=None):
             snap(el)
             next_snap += budget / 8
         if time.time() - last_ck > 1800:
-            torch.save({"ema": ema.state_dict(), "step": step}, os.path.join(a.out, "walls_ckpt.pt"))
+            torch.save({"ema": ema.state_dict(), "step": step, **meta}, os.path.join(a.out, "walls_ckpt.pt"))
             last_ck = time.time()
     el = time.time() - t0 - paused
     if snapshot:
@@ -526,9 +611,9 @@ def fit(a, dev, train, held=None, train2=None, snapshot=None):
     info.update(steps=step, train_hours=round(el / 3600, 2), held_synthetic_wall_iou=held_iou(), loss_end=None if run is None else round(run, 4),
                 bad_batches=nbad, snapshots=curve, best_snapshot=None if not curve else ("last" if best_state is None else "earlier"),
                 gpu=torch.cuda.get_device_name(0) if dev.type == "cuda" else str(dev))
-    torch.save({"ema": ema.state_dict(), "step": step, "widths": list(widths), "seed": seed}, os.path.join(a.out, "walls_final.pt"))
+    torch.save({"ema": ema.state_dict(), "step": step, **meta}, os.path.join(a.out, "walls_final.pt"))
     if best_state is not None:
-        torch.save({"ema": best_state, "step": step, "widths": list(widths), "seed": seed, "note": "best snapshot on validation"}, os.path.join(a.out, "walls_best.pt"))
+        torch.save({"ema": best_state, "step": step, **meta, "note": "best snapshot on validation"}, os.path.join(a.out, "walls_best.pt"))
     json.dump(info, open(os.path.join(a.out, "train_info.json"), "w"), indent=1)
     print("trained:", json.dumps(info), flush=True)
     return ema, best_state, info

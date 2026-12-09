@@ -11,6 +11,9 @@ Before those are quoted next to published numbers:
   2. CVC-FP, 122 plans: the notebook's ink-only per-image Jaccard again, plus all-pixel recall / F1 / IoU
      (pooled and mean per image), walls only and walls with openings counted as wall.
 Predictions are saved (probability x 255 PNGs) so later re-scoring needs no GPU.
+Per plan, row["counts"] holds the raw tp / fp / fn / gt pixel counts of every variant (an exact bootstrap over test
+images can rebuild each pooled number from them; "ours" pools counts x counts.weight_ours, the rest as they are).
+Any checkpoint is accepted (train_walls.load_model: from-scratch UNet or the ResNet-34 encoder variant).
 This does not check: that published papers used exactly these conventions (stated per number in the write-up),
 or run-to-run variation (one training run).
 """
@@ -27,6 +30,12 @@ def prf(c):
     tp, fp, fn = c
     p, r = tp / max(tp + fp, 1), tp / max(tp + fn, 1)
     return {"iou": float(tp / max(tp + fp + fn, 1)), "precision": float(p), "recall": float(r), "f1": float(2 * p * r / max(p + r, 1e-9))}
+
+
+def counts(c):
+    """tw._cnt output -> {tp, fp, fn, gt} as integers (gt = tp + fn), for an exact bootstrap over test images."""
+    tp, fp, fn = (int(round(float(x))) for x in c)
+    return {"tp": tp, "fp": fp, "fn": fn, "gt": tp + fn}
 
 
 def official_house():
@@ -89,6 +98,7 @@ def cubicasa(model, dev, out, tmp):
             except Exception as e:
                 fails.append((n, repr(e)[:120]))
         row = {"plan": n}
+        cnt = {"weight_ours": (wo * ho) / float(W * H)}                   # raw per-plan counts (ours: x weight to pool)
         for k, (scales, th) in cfg.items():
             p = tw.predict(model, img, scales, dev)
             if k == "A":
@@ -98,14 +108,18 @@ def cubicasa(model, dev, out, tmp):
             c = tw._cnt((p[0] + p[1]) >= th, g_ours)
             ours[k] += c * (wo * ho) / float(W * H)
             row[k + "_ours"] = tw._iou(c)
+            cnt[k + "_ours"] = counts(c)
             if g_off is not None:
                 pu = cv2.resize(p[0] + p[1], (wo, ho), interpolation=cv2.INTER_LINEAR) >= th
                 c2 = tw._cnt(pu, g_off)
                 off[k] += c2; row[k + "_official"] = tw._iou(c2)
                 pw = cv2.resize(p[0], (wo, ho), interpolation=cv2.INTER_LINEAR) >= th
-                off_cut[k] += tw._cnt(pw, g_off & ~g_off_open)
+                c3 = tw._cnt(pw, g_off & ~g_off_open)
+                off_cut[k] += c3
+                cnt[k + "_official"], cnt[k + "_official_openings_cut"] = counts(c2), counts(c3)
         if g_off is not None:
             agree += tw._cnt(cv2.resize(g_ours.astype(np.uint8), (wo, ho), interpolation=cv2.INTER_NEAREST) > 0, g_off)
+        row["counts"] = cnt
         per.append(row)
     res.update(plans_scored=len(per), plans_with_official_gt=sum("A_official" in r for r in per), failures=fails[:40], n_failures=len(fails),
                ours={k: prf(v) for k, v in ours.items()}, official={k: prf(v) for k, v in off.items()},
@@ -147,7 +161,7 @@ def cvc(model, dev, out, tmp):
         c = {"ink_wall": tw._cnt(w & ink, g & ink), "all_wall": tw._cnt(w, g), "all_wall_open": tw._cnt(wo_, g)}
         for k in pool:
             pool[k] += c[k]
-        per.append({"plan": stem, "gt_wall_share": float(g.mean()), **{k: prf(v) for k, v in c.items()}})
+        per.append({"plan": stem, "gt_wall_share": float(g.mean()), **{k: prf(v) for k, v in c.items()}, "counts": {k: counts(v) for k, v in c.items()}})
     if not per:
         raise RuntimeError("zero CVC-FP plans scored")
     mean = {k: {m: float(np.mean([r[k][m] for r in per])) for m in ("iou", "precision", "recall", "f1")} for k in pool}
@@ -159,11 +173,11 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    ck = torch.load(a.weights, map_location="cpu")
-    model = tw.UNet(tuple(ck.get("widths", (32, 64, 128, 256, 384, 512)))); model.load_state_dict(ck["ema"]); model.eval().to(dev)
-    print("device", dev, "| step", ck.get("step"), flush=True)
+    model = tw.load_model(a.weights, dev)                             # any arch; old checkpoints = the UNet
+    ck = model.meta
+    print("device", dev, "| step", ck.get("step"), "| arch", ck.get("arch", "unet"), flush=True)
     tmp = "/tmp/bench"; os.makedirs(tmp, exist_ok=True)
-    res = {"weights_step": ck.get("step"), "device": str(dev)}
+    res = {"weights_step": ck.get("step"), "device": str(dev), "arch": ck.get("arch", "unet")}
     for name, fn in (("cubicasa_test", cubicasa), ("cvc_fp", cvc)):
         if name.split("_")[0] not in a.only:
             continue

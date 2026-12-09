@@ -1,0 +1,4520 @@
+{
+ "arm": "R",
+ "k": 200,
+ "seed": 2,
+ "smoke": false,
+ "real_plans_asked": 200,
+ "real_plans_used": 200,
+ "real_plan_failures": {},
+ "real_plans": [
+  "/colorful/10062/",
+  "/colorful/10709/",
+  "/colorful/11196/",
+  "/colorful/1553/",
+  "/colorful/3133/",
+  "/colorful/3722/",
+  "/colorful/7506/",
+  "/colorful/7672/",
+  "/colorful/9045/",
+  "/colorful/9192/",
+  "/colorful/9766/",
+  "/colorful/9893/",
+  "/high_quality/10413/",
+  "/high_quality/10441/",
+  "/high_quality/10676/",
+  "/high_quality/107/",
+  "/high_quality/1081/",
+  "/high_quality/11362/",
+  "/high_quality/11685/",
+  "/high_quality/12269/",
+  "/high_quality/12291/",
+  "/high_quality/12653/",
+  "/high_quality/13090/",
+  "/high_quality/13325/",
+  "/high_quality/13435/",
+  "/high_quality/13671/",
+  "/high_quality/13715/",
+  "/high_quality/14775/",
+  "/high_quality/148/",
+  "/high_quality/1651/",
+  "/high_quality/1655/",
+  "/high_quality/1742/",
+  "/high_quality/20038/",
+  "/high_quality/2026/",
+  "/high_quality/2111/",
+  "/high_quality/2197/",
+  "/high_quality/3097/",
+  "/high_quality/3167/",
+  "/high_quality/3653/",
+  "/high_quality/4817/",
+  "/high_quality/5801/",
+  "/high_quality/6683/",
+  "/high_quality/677/",
+  "/high_quality/8622/",
+  "/high_quality/8644/",
+  "/high_quality/910/",
+  "/high_quality/9456/",
+  "/high_quality_architectural/10059/",
+  "/high_quality_architectural/10080/",
+  "/high_quality_architectural/10160/",
+  "/high_quality_architectural/10161/",
+  "/high_quality_architectural/10162/",
+  "/high_quality_architectural/10290/",
+  "/high_quality_architectural/10301/",
+  "/high_quality_architectural/10330/",
+  "/high_quality_architectural/10345/",
+  "/high_quality_architectural/10368/",
+  "/high_quality_architectural/10557/",
+  "/high_quality_architectural/10572/",
+  "/high_quality_architectural/1059/",
+  "/high_quality_architectural/10697/",
+  "/high_quality_architectural/10699/",
+  "/high_quality_architectural/10752/",
+  "/high_quality_architectural/10755/",
+  "/high_quality_architectural/10756/",
+  "/high_quality_architectural/1109/",
+  "/high_quality_architectural/11121/",
+  "/high_quality_architectural/11182/",
+  "/high_quality_architectural/11280/",
+  "/high_quality_architectural/11404/",
+  "/high_quality_architectural/11411/",
+  "/high_quality_architectural/11511/",
+  "/high_quality_architectural/11526/",
+  "/high_quality_architectural/11530/",
+  "/high_quality_architectural/11554/",
+  "/high_quality_architectural/11606/",
+  "/high_quality_architectural/11643/",
+  "/high_quality_architectural/11674/",
+  "/high_quality_architectural/11693/",
+  "/high_quality_architectural/11723/",
+  "/high_quality_architectural/11740/",
+  "/high_quality_architectural/11746/",
+  "/high_quality_architectural/11811/",
+  "/high_quality_architectural/11925/",
+  "/high_quality_architectural/11926/",
+  "/high_quality_architectural/11953/",
+  "/high_quality_architectural/1197/",
+  "/high_quality_architectural/12036/",
+  "/high_quality_architectural/12048/",
+  "/high_quality_architectural/12101/",
+  "/high_quality_architectural/12146/",
+  "/high_quality_architectural/12187/",
+  "/high_quality_architectural/12489/",
+  "/high_quality_architectural/12583/",
+  "/high_quality_architectural/12727/",
+  "/high_quality_architectural/12757/",
+  "/high_quality_architectural/13009/",
+  "/high_quality_architectural/13012/",
+  "/high_quality_architectural/13161/",
+  "/high_quality_architectural/13167/",
+  "/high_quality_architectural/13171/",
+  "/high_quality_architectural/13451/",
+  "/high_quality_architectural/13578/",
+  "/high_quality_architectural/13612/",
+  "/high_quality_architectural/13620/",
+  "/high_quality_architectural/13737/",
+  "/high_quality_architectural/13766/",
+  "/high_quality_architectural/13795/",
+  "/high_quality_architectural/1402/",
+  "/high_quality_architectural/14038/",
+  "/high_quality_architectural/14129/",
+  "/high_quality_architectural/14131/",
+  "/high_quality_architectural/14293/",
+  "/high_quality_architectural/14310/",
+  "/high_quality_architectural/14313/",
+  "/high_quality_architectural/1438/",
+  "/high_quality_architectural/14405/",
+  "/high_quality_architectural/14408/",
+  "/high_quality_architectural/14426/",
+  "/high_quality_architectural/14503/",
+  "/high_quality_architectural/14522/",
+  "/high_quality_architectural/1455/",
+  "/high_quality_architectural/14877/",
+  "/high_quality_architectural/1581/",
+  "/high_quality_architectural/1727/",
+  "/high_quality_architectural/1787/",
+  "/high_quality_architectural/180/",
+  "/high_quality_architectural/1803/",
+  "/high_quality_architectural/1834/",
+  "/high_quality_architectural/1876/",
+  "/high_quality_architectural/2078/",
+  "/high_quality_architectural/2091/",
+  "/high_quality_architectural/2123/",
+  "/high_quality_architectural/2164/",
+  "/high_quality_architectural/241/",
+  "/high_quality_architectural/2577/",
+  "/high_quality_architectural/283/",
+  "/high_quality_architectural/285/",
+  "/high_quality_architectural/3001/",
+  "/high_quality_architectural/312/",
+  "/high_quality_architectural/3204/",
+  "/high_quality_architectural/3215/",
+  "/high_quality_architectural/3218/",
+  "/high_quality_architectural/334/",
+  "/high_quality_architectural/4739/",
+  "/high_quality_architectural/4825/",
+  "/high_quality_architectural/4855/",
+  "/high_quality_architectural/4873/",
+  "/high_quality_architectural/4879/",
+  "/high_quality_architectural/4912/",
+  "/high_quality_architectural/4947/",
+  "/high_quality_architectural/511/",
+  "/high_quality_architectural/5115/",
+  "/high_quality_architectural/5119/",
+  "/high_quality_architectural/5124/",
+  "/high_quality_architectural/5580/",
+  "/high_quality_architectural/5700/",
+  "/high_quality_architectural/5901/",
+  "/high_quality_architectural/5903/",
+  "/high_quality_architectural/5991/",
+  "/high_quality_architectural/6013/",
+  "/high_quality_architectural/6062/",
+  "/high_quality_architectural/6083/",
+  "/high_quality_architectural/6234/",
+  "/high_quality_architectural/6266/",
+  "/high_quality_architectural/6279/",
+  "/high_quality_architectural/6363/",
+  "/high_quality_architectural/6424/",
+  "/high_quality_architectural/6522/",
+  "/high_quality_architectural/6641/",
+  "/high_quality_architectural/7014/",
+  "/high_quality_architectural/7710/",
+  "/high_quality_architectural/7757/",
+  "/high_quality_architectural/7766/",
+  "/high_quality_architectural/7870/",
+  "/high_quality_architectural/8228/",
+  "/high_quality_architectural/8252/",
+  "/high_quality_architectural/8308/",
+  "/high_quality_architectural/8407/",
+  "/high_quality_architectural/8421/",
+  "/high_quality_architectural/8422/",
+  "/high_quality_architectural/8465/",
+  "/high_quality_architectural/8591/",
+  "/high_quality_architectural/8713/",
+  "/high_quality_architectural/8717/",
+  "/high_quality_architectural/8773/",
+  "/high_quality_architectural/8808/",
+  "/high_quality_architectural/9050/",
+  "/high_quality_architectural/9064/",
+  "/high_quality_architectural/9070/",
+  "/high_quality_architectural/9072/",
+  "/high_quality_architectural/9121/",
+  "/high_quality_architectural/9154/",
+  "/high_quality_architectural/9269/",
+  "/high_quality_architectural/9304/",
+  "/high_quality_architectural/9350/",
+  "/high_quality_architectural/9381/",
+  "/high_quality_architectural/9629/",
+  "/high_quality_architectural/98/",
+  "/high_quality_architectural/9822/"
+ ],
+ "val_snapshot_plans": 40,
+ "train": {
+  "pages_train": 200,
+  "pages_train2": 0,
+  "pages_held": 0,
+  "args": {
+   "arm": "R",
+   "plans": 200,
+   "seed": 2,
+   "hours": 8.0,
+   "out": "/kaggle/working/R200_s2",
+   "syn": "",
+   "init": "",
+   "lr": 0.001,
+   "mix": 0.0,
+   "pages": 5,
+   "crops": 3,
+   "workers": 4,
+   "conv_workers": 4,
+   "tmp": "/tmp/bench",
+   "smoke": "",
+   "k": 3
+  },
+  "steps": 25350,
+  "train_hours": 8.0,
+  "held_synthetic_wall_iou": null,
+  "loss_end": 0.167,
+  "bad_batches": 0,
+  "snapshots": [
+   {
+    "step": 3148,
+    "hours": 1.0,
+    "score": 0.667
+   },
+   {
+    "step": 6308,
+    "hours": 2.0,
+    "score": 0.7512
+   },
+   {
+    "step": 9488,
+    "hours": 3.0,
+    "score": 0.759
+   },
+   {
+    "step": 12663,
+    "hours": 4.0,
+    "score": 0.7757
+   },
+   {
+    "step": 15835,
+    "hours": 5.0,
+    "score": 0.7864
+   },
+   {
+    "step": 19011,
+    "hours": 6.0,
+    "score": 0.7854
+   },
+   {
+    "step": 22184,
+    "hours": 7.0,
+    "score": 0.7882
+   },
+   {
+    "step": 25350,
+    "hours": 8.0,
+    "score": 0.7895
+   }
+  ],
+  "best_snapshot": "last",
+  "gpu": "Tesla T4"
+ },
+ "last_weights": {
+  "cubicasa_test": {
+   "plans": 400,
+   "n_failures": 0,
+   "failures": [],
+   "scaled_grid": {
+    "iou": 0.8170861345681767,
+    "precision": 0.8930263525041995,
+    "recall": 0.9057368868742258,
+    "f1": 0.8993367116989796
+   },
+   "original_grid_bilinear": {
+    "iou": 0.7900625990786938,
+    "precision": 0.875695433619318,
+    "recall": 0.8898594708293162,
+    "f1": 0.8827206372395267
+   },
+   "openings_cut_scaled": {
+    "iou": 0.8015741813940357,
+    "precision": 0.8834691438770077,
+    "recall": 0.8963434967820851,
+    "f1": 0.8898597567309581
+   },
+   "mean_per_plan_iou": 0.8097350075638906,
+   "per_plan": [
+    [
+     "/high_quality_architectural/1191/",
+     0.8338593649706165
+    ],
+    [
+     "/high_quality_architectural/2536/",
+     0.7262496088304743
+    ],
+    [
+     "/high_quality_architectural/2530/",
+     0.7213816208736185
+    ],
+    [
+     "/high_quality_architectural/2504/",
+     0.8796379248158792
+    ],
+    [
+     "/high_quality_architectural/2207/",
+     0.7608371259097171
+    ],
+    [
+     "/high_quality_architectural/22/",
+     0.8204681436680114
+    ],
+    [
+     "/high_quality_architectural/2090/",
+     0.914495178898717
+    ],
+    [
+     "/high_quality_architectural/2085/",
+     0.8620523320005574
+    ],
+    [
+     "/high_quality_architectural/2014/",
+     0.8111660464601641
+    ],
+    [
+     "/high_quality_architectural/2011/",
+     0.8663480416806958
+    ],
+    [
+     "/high_quality_architectural/1982/",
+     0.7003339694656489
+    ],
+    [
+     "/high_quality_architectural/1944/",
+     0.784517405552464
+    ],
+    [
+     "/high_quality_architectural/2539/",
+     0.874978607422432
+    ],
+    [
+     "/high_quality_architectural/123/",
+     0.8269620667102682
+    ],
+    [
+     "/high_quality_architectural/6457/",
+     0.7719984931594954
+    ],
+    [
+     "/high_quality_architectural/4812/",
+     0.8010005444017355
+    ],
+    [
+     "/high_quality_architectural/1754/",
+     0.8011627382937492
+    ],
+    [
+     "/high_quality_architectural/6066/",
+     0.7780498276023988
+    ],
+    [
+     "/high_quality_architectural/4845/",
+     0.7591322429471463
+    ],
+    [
+     "/high_quality_architectural/875/",
+     0.8972244554190115
+    ],
+    [
+     "/high_quality_architectural/7974/",
+     0.7345582851890456
+    ],
+    [
+     "/high_quality_architectural/9488/",
+     0.764632037292272
+    ],
+    [
+     "/high_quality_architectural/9093/",
+     0.9154990359651137
+    ],
+    [
+     "/high_quality_architectural/8269/",
+     0.7943978658536586
+    ],
+    [
+     "/high_quality_architectural/6187/",
+     0.7518956062555007
+    ],
+    [
+     "/high_quality_architectural/900/",
+     0.7549258626646618
+    ],
+    [
+     "/high_quality_architectural/5642/",
+     0.550781618476608
+    ],
+    [
+     "/high_quality_architectural/6378/",
+     0.7157281136000101
+    ],
+    [
+     "/high_quality_architectural/8138/",
+     0.7314743523784856
+    ],
+    [
+     "/high_quality_architectural/1235/",
+     0.6983897263319413
+    ],
+    [
+     "/high_quality_architectural/4014/",
+     0.747633305727209
+    ],
+    [
+     "/high_quality_architectural/366/",
+     0.79663544433571
+    ],
+    [
+     "/high_quality_architectural/3802/",
+     0.8092739260319876
+    ],
+    [
+     "/high_quality_architectural/1701/",
+     0.833209183332734
+    ],
+    [
+     "/high_quality_architectural/6483/",
+     0.8563637150648563
+    ],
+    [
+     "/high_quality_architectural/207/",
+     0.9181670900990464
+    ],
+    [
+     "/high_quality_architectural/5023/",
+     0.6158685160020617
+    ],
+    [
+     "/high_quality_architectural/9185/",
+     0.7069957078749748
+    ],
+    [
+     "/high_quality_architectural/6704/",
+     0.8353171905643718
+    ],
+    [
+     "/high_quality_architectural/6094/",
+     0.7141382734113713
+    ],
+    [
+     "/high_quality_architectural/84/",
+     0.6754348174991341
+    ],
+    [
+     "/high_quality_architectural/2031/",
+     0.884660222470491
+    ],
+    [
+     "/high_quality_architectural/32/",
+     0.780530545976626
+    ],
+    [
+     "/high_quality_architectural/9223/",
+     0.7175934607605449
+    ],
+    [
+     "/high_quality_architectural/3038/",
+     0.7814810504199107
+    ],
+    [
+     "/high_quality_architectural/1285/",
+     0.8673977349560514
+    ],
+    [
+     "/high_quality_architectural/1284/",
+     0.754647307073955
+    ],
+    [
+     "/high_quality_architectural/6269/",
+     0.7523636766618644
+    ],
+    [
+     "/high_quality_architectural/7647/",
+     0.8398391639968177
+    ],
+    [
+     "/high_quality_architectural/4068/",
+     0.7654790001491529
+    ],
+    [
+     "/high_quality_architectural/435/",
+     0.5448370602152179
+    ],
+    [
+     "/high_quality_architectural/6697/",
+     0.8666714331676975
+    ],
+    [
+     "/high_quality_architectural/5135/",
+     0.6990709310568581
+    ],
+    [
+     "/high_quality_architectural/9274/",
+     0.7792618407462015
+    ],
+    [
+     "/high_quality_architectural/8372/",
+     0.778434117184546
+    ],
+    [
+     "/high_quality_architectural/5570/",
+     0.8242202223398624
+    ],
+    [
+     "/high_quality_architectural/1339/",
+     0.7501599202118513
+    ],
+    [
+     "/high_quality_architectural/4847/",
+     0.8951849335610192
+    ],
+    [
+     "/high_quality_architectural/1293/",
+     0.9027855783658723
+    ],
+    [
+     "/high_quality_architectural/2510/",
+     0.7364496607523183
+    ],
+    [
+     "/high_quality_architectural/1444/",
+     0.7608215050535952
+    ],
+    [
+     "/high_quality_architectural/1551/",
+     0.563587835413359
+    ],
+    [
+     "/high_quality_architectural/1590/",
+     0.7401991664280487
+    ],
+    [
+     "/high_quality_architectural/20028/",
+     0.6654757011414298
+    ],
+    [
+     "/high_quality_architectural/1599/",
+     0.8376898182723426
+    ],
+    [
+     "/high_quality_architectural/1601/",
+     0.746031746031746
+    ],
+    [
+     "/high_quality_architectural/1636/",
+     0.8857813597545195
+    ],
+    [
+     "/high_quality_architectural/165/",
+     0.8472228197736953
+    ],
+    [
+     "/high_quality_architectural/1669/",
+     0.6278042478712026
+    ],
+    [
+     "/high_quality_architectural/7760/",
+     0.7531513936940839
+    ],
+    [
+     "/high_quality_architectural/52/",
+     0.6282089230934826
+    ],
+    [
+     "/high_quality_architectural/2035/",
+     0.8856045827527481
+    ],
+    [
+     "/high_quality_architectural/521/",
+     0.8160198918333188
+    ],
+    [
+     "/high_quality_architectural/6596/",
+     0.8123507878402038
+    ],
+    [
+     "/high_quality_architectural/9976/",
+     0.7708915532317678
+    ],
+    [
+     "/high_quality_architectural/9727/",
+     0.7803326338334037
+    ],
+    [
+     "/high_quality_architectural/3517/",
+     0.8320316216473356
+    ],
+    [
+     "/high_quality_architectural/6152/",
+     0.7494133422728797
+    ],
+    [
+     "/high_quality_architectural/479/",
+     0.7418730114815327
+    ],
+    [
+     "/high_quality_architectural/7696/",
+     0.9435876667797686
+    ],
+    [
+     "/high_quality_architectural/3527/",
+     0.6375523667527533
+    ],
+    [
+     "/high_quality_architectural/6166/",
+     0.7470450565071586
+    ],
+    [
+     "/high_quality_architectural/1683/",
+     0.759030590404689
+    ],
+    [
+     "/high_quality_architectural/6123/",
+     0.853059529219851
+    ],
+    [
+     "/high_quality_architectural/9228/",
+     0.7795415562139404
+    ],
+    [
+     "/high_quality_architectural/5956/",
+     0.7800536807883263
+    ],
+    [
+     "/high_quality_architectural/172/",
+     0.8613838656145667
+    ],
+    [
+     "/high_quality_architectural/7858/",
+     0.865636552305597
+    ],
+    [
+     "/high_quality_architectural/7809/",
+     0.7777492032293322
+    ],
+    [
+     "/high_quality_architectural/1845/",
+     0.5630747540773495
+    ],
+    [
+     "/high_quality_architectural/8726/",
+     0.7217072540533557
+    ],
+    [
+     "/high_quality_architectural/7894/",
+     0.7716207381799244
+    ],
+    [
+     "/high_quality_architectural/1242/",
+     0.8397362075790837
+    ],
+    [
+     "/high_quality_architectural/9880/",
+     0.771793636593031
+    ],
+    [
+     "/high_quality_architectural/2053/",
+     0.8555660250370171
+    ],
+    [
+     "/high_quality_architectural/9489/",
+     0.7402179296681526
+    ],
+    [
+     "/high_quality_architectural/8189/",
+     0.6933976962443819
+    ],
+    [
+     "/high_quality_architectural/8281/",
+     0.7763644391314926
+    ],
+    [
+     "/high_quality_architectural/6467/",
+     0.859253526576846
+    ],
+    [
+     "/high_quality_architectural/9422/",
+     0.7810825850236223
+    ],
+    [
+     "/high_quality_architectural/239/",
+     0.7093053178039584
+    ],
+    [
+     "/high_quality_architectural/4928/",
+     0.8076796956977964
+    ],
+    [
+     "/high_quality_architectural/1788/",
+     0.7606473165572697
+    ],
+    [
+     "/high_quality_architectural/6452/",
+     0.8847672012795492
+    ],
+    [
+     "/high_quality_architectural/141/",
+     0.8137818524012838
+    ],
+    [
+     "/high_quality_architectural/6053/",
+     0.8637326029454028
+    ],
+    [
+     "/high_quality_architectural/3984/",
+     0.6952598669193631
+    ],
+    [
+     "/high_quality_architectural/6428/",
+     0.8260786803917661
+    ],
+    [
+     "/high_quality_architectural/3781/",
+     0.8518710880277001
+    ],
+    [
+     "/high_quality_architectural/774/",
+     0.8201393523143178
+    ],
+    [
+     "/high_quality_architectural/6017/",
+     0.7966748700449856
+    ],
+    [
+     "/high_quality_architectural/145/",
+     0.8322584055825756
+    ],
+    [
+     "/high_quality_architectural/6606/",
+     0.8596569545917533
+    ],
+    [
+     "/high_quality_architectural/3580/",
+     0.79669770181599
+    ],
+    [
+     "/high_quality_architectural/9886/",
+     0.8755342159434071
+    ],
+    [
+     "/high_quality_architectural/4594/",
+     0.7249959551665076
+    ],
+    [
+     "/high_quality_architectural/5018/",
+     0.7909595208341591
+    ],
+    [
+     "/high_quality_architectural/7980/",
+     0.803286830392675
+    ],
+    [
+     "/high_quality_architectural/4911/",
+     0.8600520994164549
+    ],
+    [
+     "/high_quality_architectural/1767/",
+     0.8270866015043643
+    ],
+    [
+     "/high_quality_architectural/1966/",
+     0.886068946535471
+    ],
+    [
+     "/high_quality_architectural/4553/",
+     0.7757228942202729
+    ],
+    [
+     "/high_quality_architectural/789/",
+     0.8803577845079822
+    ],
+    [
+     "/high_quality_architectural/8304/",
+     0.7027734793476967
+    ],
+    [
+     "/high_quality_architectural/6259/",
+     0.7901124613178353
+    ],
+    [
+     "/high_quality_architectural/9453/",
+     0.8028384930737162
+    ],
+    [
+     "/high_quality_architectural/4707/",
+     0.6160712238418934
+    ],
+    [
+     "/high_quality_architectural/392/",
+     0.6100721026220692
+    ],
+    [
+     "/high_quality_architectural/4535/",
+     0.7987116468026845
+    ],
+    [
+     "/high_quality_architectural/1778/",
+     0.9144413219374238
+    ],
+    [
+     "/high_quality_architectural/481/",
+     0.7942260030812512
+    ],
+    [
+     "/high_quality_architectural/1652/",
+     0.6666086264364957
+    ],
+    [
+     "/high_quality_architectural/6316/",
+     0.8282687329641883
+    ],
+    [
+     "/high_quality_architectural/6726/",
+     0.8439681369910654
+    ],
+    [
+     "/high_quality_architectural/8208/",
+     0.8457608015028177
+    ],
+    [
+     "/high_quality_architectural/6549/",
+     0.8631349167316117
+    ],
+    [
+     "/high_quality_architectural/9577/",
+     0.8700940378440575
+    ],
+    [
+     "/high_quality_architectural/1814/",
+     0.7800262396878713
+    ],
+    [
+     "/high_quality_architectural/7639/",
+     0.6018110722370859
+    ],
+    [
+     "/high_quality_architectural/6144/",
+     0.7790707445985094
+    ],
+    [
+     "/high_quality_architectural/1856/",
+     0.9135947732656252
+    ],
+    [
+     "/high_quality_architectural/9452/",
+     0.6443066102675046
+    ],
+    [
+     "/high_quality_architectural/1869/",
+     0.8543219953478018
+    ],
+    [
+     "/high_quality_architectural/6716/",
+     0.8166806711300246
+    ],
+    [
+     "/high_quality_architectural/9692/",
+     0.7511364369548769
+    ],
+    [
+     "/high_quality_architectural/5121/",
+     0.8511339083387496
+    ],
+    [
+     "/high_quality_architectural/8576/",
+     0.692985211601594
+    ],
+    [
+     "/high_quality_architectural/5089/",
+     0.848172809938019
+    ],
+    [
+     "/high_quality_architectural/225/",
+     0.7396566661877583
+    ],
+    [
+     "/high_quality_architectural/9198/",
+     0.7830512135201534
+    ],
+    [
+     "/high_quality_architectural/6276/",
+     0.6913402841092281
+    ],
+    [
+     "/high_quality_architectural/6081/",
+     0.6716042437669278
+    ],
+    [
+     "/high_quality_architectural/5765/",
+     0.760680227570865
+    ],
+    [
+     "/high_quality_architectural/2149/",
+     0.7209787293201724
+    ],
+    [
+     "/high_quality_architectural/1837/",
+     0.8372613686814232
+    ],
+    [
+     "/high_quality_architectural/287/",
+     0.6954641289930613
+    ],
+    [
+     "/high_quality_architectural/416/",
+     0.8170787977935778
+    ],
+    [
+     "/high_quality_architectural/6355/",
+     0.6879282888236089
+    ],
+    [
+     "/high_quality_architectural/654/",
+     0.8504390779363337
+    ],
+    [
+     "/high_quality_architectural/1041/",
+     0.8554743838966576
+    ],
+    [
+     "/high_quality_architectural/1772/",
+     0.8168133331770974
+    ],
+    [
+     "/high_quality_architectural/1165/",
+     0.7471215192175025
+    ],
+    [
+     "/high_quality_architectural/812/",
+     0.785228486615027
+    ],
+    [
+     "/high_quality_architectural/9543/",
+     0.6130344692937983
+    ],
+    [
+     "/high_quality_architectural/199/",
+     0.9172957727449291
+    ],
+    [
+     "/high_quality_architectural/6408/",
+     0.8592954487014657
+    ],
+    [
+     "/high_quality_architectural/5064/",
+     0.8322029177827472
+    ],
+    [
+     "/high_quality_architectural/1801/",
+     0.7565905324217941
+    ],
+    [
+     "/high_quality_architectural/1838/",
+     0.9267536869798386
+    ],
+    [
+     "/high_quality_architectural/5617/",
+     0.8639134395927454
+    ],
+    [
+     "/high_quality_architectural/7037/",
+     0.803999497970966
+    ],
+    [
+     "/high_quality_architectural/4898/",
+     0.8882493015581348
+    ],
+    [
+     "/high_quality_architectural/1228/",
+     0.7728093152252867
+    ],
+    [
+     "/high_quality_architectural/1839/",
+     0.8829939839278657
+    ],
+    [
+     "/high_quality_architectural/1781/",
+     0.7981306616988296
+    ],
+    [
+     "/high_quality_architectural/9785/",
+     0.8578196188989856
+    ],
+    [
+     "/high_quality_architectural/9540/",
+     0.6811426094937032
+    ],
+    [
+     "/high_quality_architectural/6064/",
+     0.7738617096558177
+    ],
+    [
+     "/high_quality_architectural/5156/",
+     0.7120481993761273
+    ],
+    [
+     "/high_quality_architectural/9224/",
+     0.7610867752736128
+    ],
+    [
+     "/high_quality_architectural/1914/",
+     0.8532094707894561
+    ],
+    [
+     "/high_quality_architectural/3608/",
+     0.8167706368779921
+    ],
+    [
+     "/high_quality_architectural/9598/",
+     0.8802660379825312
+    ],
+    [
+     "/high_quality_architectural/6059/",
+     0.908991143130116
+    ],
+    [
+     "/high_quality_architectural/4813/",
+     0.6756420398147821
+    ],
+    [
+     "/high_quality_architectural/2029/",
+     0.7664931927479623
+    ],
+    [
+     "/high_quality_architectural/1622/",
+     0.744015087368178
+    ],
+    [
+     "/high_quality_architectural/1217/",
+     0.8243987051467254
+    ],
+    [
+     "/high_quality_architectural/1264/",
+     0.8262599048409556
+    ],
+    [
+     "/high_quality_architectural/1849/",
+     0.8311698261373376
+    ],
+    [
+     "/high_quality_architectural/1116/",
+     0.6604819763659149
+    ],
+    [
+     "/high_quality_architectural/7780/",
+     0.8280549257986912
+    ],
+    [
+     "/high_quality_architectural/7119/",
+     0.8313028996713205
+    ],
+    [
+     "/high_quality_architectural/8573/",
+     0.9043097351816378
+    ],
+    [
+     "/high_quality_architectural/211/",
+     0.7987361664084581
+    ],
+    [
+     "/high_quality_architectural/9572/",
+     0.8384484569028487
+    ],
+    [
+     "/high_quality_architectural/1319/",
+     0.6042286091840106
+    ],
+    [
+     "/high_quality_architectural/5872/",
+     0.8400828526075341
+    ],
+    [
+     "/high_quality_architectural/2582/",
+     0.9101215221585631
+    ],
+    [
+     "/high_quality_architectural/1945/",
+     0.883483861133341
+    ],
+    [
+     "/high_quality_architectural/1279/",
+     0.8641557783704057
+    ],
+    [
+     "/high_quality_architectural/8571/",
+     0.8256136593902551
+    ],
+    [
+     "/high_quality_architectural/6007/",
+     0.8152045180269365
+    ],
+    [
+     "/high_quality_architectural/5760/",
+     0.8089914480913477
+    ],
+    [
+     "/high_quality_architectural/3890/",
+     0.7831996641071441
+    ],
+    [
+     "/high_quality_architectural/8285/",
+     0.7785260485695769
+    ],
+    [
+     "/high_quality_architectural/3860/",
+     0.7258884999396458
+    ],
+    [
+     "/high_quality_architectural/8046/",
+     0.8830820432655943
+    ],
+    [
+     "/high_quality_architectural/6042/",
+     0.8046709782127576
+    ],
+    [
+     "/high_quality_architectural/2036/",
+     0.8493000436367067
+    ],
+    [
+     "/high_quality_architectural/6402/",
+     0.8570943900072232
+    ],
+    [
+     "/high_quality_architectural/5571/",
+     0.7853398169994821
+    ],
+    [
+     "/high_quality_architectural/5974/",
+     0.7826462995981585
+    ],
+    [
+     "/high_quality_architectural/8502/",
+     0.783509449683748
+    ],
+    [
+     "/high_quality_architectural/7071/",
+     0.8535752555158324
+    ],
+    [
+     "/high_quality_architectural/2037/",
+     0.7955771875991958
+    ],
+    [
+     "/high_quality_architectural/5886/",
+     0.8371374598538358
+    ],
+    [
+     "/high_quality_architectural/9531/",
+     0.8078409921833816
+    ],
+    [
+     "/high_quality_architectural/7705/",
+     0.5436589482306915
+    ],
+    [
+     "/high_quality_architectural/7901/",
+     0.7864213590307471
+    ],
+    [
+     "/high_quality_architectural/1841/",
+     0.7598651154948576
+    ],
+    [
+     "/high_quality_architectural/9443/",
+     0.7235357677362201
+    ],
+    [
+     "/high_quality_architectural/5046/",
+     0.8750482514437402
+    ],
+    [
+     "/high_quality_architectural/1842/",
+     0.8126018354024536
+    ],
+    [
+     "/high_quality_architectural/7516/",
+     0.8291488346255859
+    ],
+    [
+     "/high_quality_architectural/546/",
+     0.7038162389058835
+    ],
+    [
+     "/high_quality_architectural/552/",
+     0.8610123055129633
+    ],
+    [
+     "/high_quality_architectural/6631/",
+     0.7301577529819161
+    ],
+    [
+     "/high_quality_architectural/4828/",
+     0.8969113034555934
+    ],
+    [
+     "/high_quality_architectural/6652/",
+     0.6636999828351922
+    ],
+    [
+     "/high_quality_architectural/1511/",
+     0.7721795790047474
+    ],
+    [
+     "/high_quality_architectural/3868/",
+     0.7937112785709124
+    ],
+    [
+     "/high_quality_architectural/1910/",
+     0.8197014757079029
+    ],
+    [
+     "/high_quality_architectural/3060/",
+     0.8021491509304822
+    ],
+    [
+     "/high_quality_architectural/9796/",
+     0.799523273657289
+    ],
+    [
+     "/high_quality_architectural/3660/",
+     0.8446804517503671
+    ],
+    [
+     "/high_quality_architectural/7606/",
+     0.7920804804006293
+    ],
+    [
+     "/high_quality_architectural/5100/",
+     0.8742272921768739
+    ],
+    [
+     "/high_quality_architectural/7061/",
+     0.6955305236949927
+    ],
+    [
+     "/high_quality_architectural/5039/",
+     0.8569007043393783
+    ],
+    [
+     "/high_quality_architectural/4555/",
+     0.8239080093378209
+    ],
+    [
+     "/high_quality_architectural/541/",
+     0.8485526840728755
+    ],
+    [
+     "/high_quality_architectural/2204/",
+     0.6607179345943016
+    ],
+    [
+     "/high_quality_architectural/4589/",
+     0.7139301448880411
+    ],
+    [
+     "/high_quality_architectural/20000/",
+     0.7502764594756486
+    ],
+    [
+     "/high_quality_architectural/20002/",
+     0.7532941507125616
+    ],
+    [
+     "/high_quality_architectural/20003/",
+     0.8751515007485919
+    ],
+    [
+     "/high_quality_architectural/20017/",
+     0.8561055822277401
+    ],
+    [
+     "/high_quality_architectural/20019/",
+     0.5568374137779906
+    ],
+    [
+     "/high_quality_architectural/20021/",
+     0.9175995924044009
+    ],
+    [
+     "/high_quality_architectural/20022/",
+     0.8539797735443335
+    ],
+    [
+     "/high_quality_architectural/1921/",
+     0.7524707888028436
+    ],
+    [
+     "/high_quality_architectural/4775/",
+     0.8578501225500175
+    ],
+    [
+     "/high_quality_architectural/3516/",
+     0.7479256537253023
+    ],
+    [
+     "/high_quality_architectural/6023/",
+     0.8933653720030029
+    ],
+    [
+     "/high_quality_architectural/9433/",
+     0.8451542474467035
+    ],
+    [
+     "/high_quality_architectural/591/",
+     0.9198201550765928
+    ],
+    [
+     "/colorful/11260/",
+     0.7541042540443379
+    ],
+    [
+     "/colorful/11395/",
+     0.9056881667322246
+    ],
+    [
+     "/colorful/11397/",
+     0.8149283954374403
+    ],
+    [
+     "/colorful/11398/",
+     0.8857436288497491
+    ],
+    [
+     "/colorful/11399/",
+     0.8605277343324721
+    ],
+    [
+     "/colorful/11400/",
+     0.8804547925572661
+    ],
+    [
+     "/colorful/11402/",
+     0.8422183030959157
+    ],
+    [
+     "/colorful/11485/",
+     0.891436298076923
+    ],
+    [
+     "/colorful/11527/",
+     0.8057691200184289
+    ],
+    [
+     "/colorful/11565/",
+     0.9396747605257295
+    ],
+    [
+     "/colorful/11573/",
+     0.8579891517176447
+    ],
+    [
+     "/colorful/11578/",
+     0.8332211155224319
+    ],
+    [
+     "/colorful/11664/",
+     0.8965885586762464
+    ],
+    [
+     "/colorful/11750/",
+     0.7282619576751357
+    ],
+    [
+     "/colorful/11752/",
+     0.83157692122612
+    ],
+    [
+     "/colorful/11773/",
+     0.8930575950873242
+    ],
+    [
+     "/colorful/11774/",
+     0.9267772772222833
+    ],
+    [
+     "/colorful/11859/",
+     0.8646483904192142
+    ],
+    [
+     "/colorful/11867/",
+     0.8258085881443868
+    ],
+    [
+     "/colorful/11960/",
+     0.8815574726043367
+    ],
+    [
+     "/colorful/11962/",
+     0.7411938929296901
+    ],
+    [
+     "/colorful/12002/",
+     0.8950797558425792
+    ],
+    [
+     "/colorful/12030/",
+     0.7529893209087536
+    ],
+    [
+     "/colorful/12094/",
+     0.9050222197430319
+    ],
+    [
+     "/colorful/12139/",
+     0.8426992790243245
+    ],
+    [
+     "/colorful/12200/",
+     0.8969455352057792
+    ],
+    [
+     "/colorful/12202/",
+     0.9287833827893175
+    ],
+    [
+     "/colorful/12214/",
+     0.801383226920618
+    ],
+    [
+     "/colorful/12217/",
+     0.8645499880229089
+    ],
+    [
+     "/colorful/12229/",
+     0.8778963036467378
+    ],
+    [
+     "/colorful/12560/",
+     0.8820198667415127
+    ],
+    [
+     "/colorful/12625/",
+     0.6908543909883035
+    ],
+    [
+     "/colorful/12627/",
+     0.912578135539866
+    ],
+    [
+     "/colorful/12729/",
+     0.9147872321695805
+    ],
+    [
+     "/colorful/12769/",
+     0.8837202173396583
+    ],
+    [
+     "/colorful/12787/",
+     0.7449471492632928
+    ],
+    [
+     "/colorful/12830/",
+     0.8868908437965994
+    ],
+    [
+     "/colorful/12866/",
+     0.8785952997704913
+    ],
+    [
+     "/colorful/12871/",
+     0.8285001442974576
+    ],
+    [
+     "/colorful/12872/",
+     0.7420760110242117
+    ],
+    [
+     "/colorful/12946/",
+     0.877116439850318
+    ],
+    [
+     "/colorful/12981/",
+     0.7843612521663254
+    ],
+    [
+     "/colorful/13019/",
+     0.8138841446729007
+    ],
+    [
+     "/colorful/13022/",
+     0.8064924984525295
+    ],
+    [
+     "/colorful/13023/",
+     0.8905620000782911
+    ],
+    [
+     "/colorful/13031/",
+     0.806177938488881
+    ],
+    [
+     "/colorful/13138/",
+     0.8447712589946951
+    ],
+    [
+     "/colorful/13181/",
+     0.8920478809446781
+    ],
+    [
+     "/colorful/13195/",
+     0.8670386810399493
+    ],
+    [
+     "/colorful/13213/",
+     0.6938974090284152
+    ],
+    [
+     "/colorful/13226/",
+     0.8988583815028902
+    ],
+    [
+     "/colorful/13254/",
+     0.8892026938952857
+    ],
+    [
+     "/colorful/13258/",
+     0.7512658594519437
+    ],
+    [
+     "/colorful/13264/",
+     0.7097784571107428
+    ],
+    [
+     "/colorful/13278/",
+     0.9374474147698589
+    ],
+    [
+     "/colorful/13281/",
+     0.9118761985461357
+    ],
+    [
+     "/colorful/13352/",
+     0.7549315155942999
+    ],
+    [
+     "/colorful/13438/",
+     0.8751192260525957
+    ],
+    [
+     "/colorful/13500/",
+     0.8052090128970744
+    ],
+    [
+     "/colorful/13502/",
+     0.8141685468330896
+    ],
+    [
+     "/colorful/13577/",
+     0.8024431837956357
+    ],
+    [
+     "/colorful/13589/",
+     0.7885333652905108
+    ],
+    [
+     "/colorful/13685/",
+     0.8708102257758685
+    ],
+    [
+     "/colorful/2586/",
+     0.867907552156554
+    ],
+    [
+     "/colorful/9448/",
+     0.8159162469472646
+    ],
+    [
+     "/high_quality/1140/",
+     0.745881214739317
+    ],
+    [
+     "/high_quality/3512/",
+     0.8859328651555491
+    ],
+    [
+     "/high_quality/1569/",
+     0.8498497858649564
+    ],
+    [
+     "/high_quality/9864/",
+     0.8878663385466452
+    ],
+    [
+     "/high_quality/9803/",
+     0.9268725350050807
+    ],
+    [
+     "/high_quality/4712/",
+     0.8670646169795734
+    ],
+    [
+     "/high_quality/9480/",
+     0.8750923872875093
+    ],
+    [
+     "/high_quality/5774/",
+     0.8765557628207088
+    ],
+    [
+     "/high_quality/9334/",
+     0.7220722872896786
+    ],
+    [
+     "/high_quality/6058/",
+     0.8289467058654922
+    ],
+    [
+     "/high_quality/8380/",
+     0.8738019638109435
+    ],
+    [
+     "/high_quality/5703/",
+     0.7374217794720563
+    ],
+    [
+     "/high_quality/5836/",
+     0.9031745577374478
+    ],
+    [
+     "/high_quality/8731/",
+     0.9142544800550125
+    ],
+    [
+     "/high_quality/4815/",
+     0.8201189320992262
+    ],
+    [
+     "/high_quality/3930/",
+     0.7829253027386931
+    ],
+    [
+     "/high_quality/3106/",
+     0.9298180326872836
+    ],
+    [
+     "/high_quality/8816/",
+     0.7636853670677075
+    ],
+    [
+     "/high_quality/5588/",
+     0.8930359629633566
+    ],
+    [
+     "/high_quality/3162/",
+     0.9074094401756312
+    ],
+    [
+     "/high_quality/3638/",
+     0.9223491130802888
+    ],
+    [
+     "/high_quality/5807/",
+     0.8837437939340314
+    ],
+    [
+     "/high_quality/90/",
+     0.8262491091931269
+    ],
+    [
+     "/high_quality/8230/",
+     0.9102481055348202
+    ],
+    [
+     "/high_quality/3801/",
+     0.8505538455867445
+    ],
+    [
+     "/high_quality/4767/",
+     0.8123265334443519
+    ],
+    [
+     "/high_quality/7625/",
+     0.9139001390545808
+    ],
+    [
+     "/high_quality/3676/",
+     0.8993619996504107
+    ],
+    [
+     "/high_quality/1025/",
+     0.8773902459182676
+    ],
+    [
+     "/high_quality/5858/",
+     0.8368228828890331
+    ],
+    [
+     "/high_quality/1692/",
+     0.8073686057522137
+    ],
+    [
+     "/high_quality/1506/",
+     0.8818608542083004
+    ],
+    [
+     "/high_quality/337/",
+     0.7948888376028925
+    ],
+    [
+     "/high_quality/3078/",
+     0.8219508905345777
+    ],
+    [
+     "/high_quality/1282/",
+     0.5772729272531292
+    ],
+    [
+     "/high_quality/1877/",
+     0.9478413677732247
+    ],
+    [
+     "/high_quality/3529/",
+     0.7970806205845685
+    ],
+    [
+     "/high_quality/750/",
+     0.8356607216309999
+    ],
+    [
+     "/high_quality/4851/",
+     0.8992395929535039
+    ],
+    [
+     "/high_quality/837/",
+     0.8486537742103957
+    ],
+    [
+     "/high_quality/477/",
+     0.879230360785848
+    ],
+    [
+     "/high_quality/9671/",
+     0.8864643161586943
+    ],
+    [
+     "/high_quality/3074/",
+     0.7584610235690701
+    ],
+    [
+     "/high_quality/3141/",
+     0.8768279158043973
+    ],
+    [
+     "/high_quality/5985/",
+     0.7921512823465544
+    ],
+    [
+     "/high_quality/1403/",
+     0.8783125297240826
+    ],
+    [
+     "/high_quality/3247/",
+     0.6945954882798149
+    ],
+    [
+     "/high_quality/7790/",
+     0.9217099127413029
+    ],
+    [
+     "/high_quality/19/",
+     0.8909353519166702
+    ],
+    [
+     "/high_quality/3954/",
+     0.8222858701582105
+    ],
+    [
+     "/high_quality/6624/",
+     0.8763693711453434
+    ],
+    [
+     "/high_quality/6521/",
+     0.9204367640172239
+    ],
+    [
+     "/high_quality/5632/",
+     0.8757308889048865
+    ],
+    [
+     "/high_quality/488/",
+     0.9191574255468287
+    ],
+    [
+     "/high_quality/4617/",
+     0.9160959220218206
+    ],
+    [
+     "/high_quality/1510/",
+     0.7928519628367746
+    ],
+    [
+     "/high_quality/5845/",
+     0.8884856797249288
+    ],
+    [
+     "/high_quality/20174/",
+     0.910366785168687
+    ],
+    [
+     "/high_quality/20183/",
+     0.8643319384974698
+    ],
+    [
+     "/high_quality/20188/",
+     0.8740078787525956
+    ],
+    [
+     "/high_quality/20197/",
+     0.8936470979544321
+    ],
+    [
+     "/high_quality/20198/",
+     0.8750082841805289
+    ],
+    [
+     "/high_quality_architectural/7691/",
+     0.8141120395788711
+    ],
+    [
+     "/high_quality_architectural/1432/",
+     0.8401053455282843
+    ],
+    [
+     "/high_quality_architectural/1718/",
+     0.883899798966234
+    ],
+    [
+     "/high_quality_architectural/1141/",
+     0.8817766473552824
+    ],
+    [
+     "/high_quality_architectural/9270/",
+     0.773075865440435
+    ],
+    [
+     "/high_quality_architectural/772/",
+     0.9267086886664195
+    ],
+    [
+     "/high_quality_architectural/6303/",
+     0.7164681673629731
+    ],
+    [
+     "/colorful/3598/",
+     0.9251749809326467
+    ],
+    [
+     "/colorful/8389/",
+     0.9002214758820043
+    ],
+    [
+     "/high_quality_architectural/20023/",
+     0.7402994026152353
+    ],
+    [
+     "/high_quality_architectural/2179/",
+     0.8253321534749588
+    ],
+    [
+     "/high_quality_architectural/7715/",
+     0.7268113836042118
+    ],
+    [
+     "/high_quality_architectural/9384/",
+     0.740507916661843
+    ],
+    [
+     "/high_quality_architectural/3024/",
+     0.8420448802369807
+    ],
+    [
+     "/high_quality_architectural/18/",
+     0.888455123401581
+    ],
+    [
+     "/high_quality/20168/",
+     0.7908397121510748
+    ]
+   ]
+  },
+  "cvc_fp": {
+   "plans": 122,
+   "mean_per_image": {
+    "ink_wall": {
+     "iou": 0.9106940636910827,
+     "precision": 0.9750754785736316,
+     "recall": 0.9318266433850256,
+     "f1": 0.9520622499287794
+    },
+    "all_wall": {
+     "iou": 0.8433060805378575,
+     "precision": 0.9387927600702967,
+     "recall": 0.8946764551950485,
+     "f1": 0.9137087840645789
+    },
+    "all_wall_open": {
+     "iou": 0.6583307989731282,
+     "precision": 0.7112914643872839,
+     "recall": 0.9005302396894088,
+     "f1": 0.7929622143099024
+    }
+   },
+   "pooled": {
+    "ink_wall": {
+     "iou": 0.9198348280172359,
+     "precision": 0.9744478070705355,
+     "recall": 0.9425697217982352,
+     "f1": 0.9582437140878641
+    },
+    "all_wall": {
+     "iou": 0.8128749006360975,
+     "precision": 0.8811074873776098,
+     "recall": 0.9130199784297541,
+     "f1": 0.8967799160889457
+    },
+    "all_wall_open": {
+     "iou": 0.659317950053521,
+     "precision": 0.7009356139924441,
+     "recall": 0.9173854536976082,
+     "f1": 0.7946854911468352
+    }
+   },
+   "per_plan": [
+    {
+     "plan": "10",
+     "ink_wall": {
+      "iou": 0.8468533964284298,
+      "precision": 0.9544005482064116,
+      "recall": 0.8825628168393211,
+      "f1": 0.9170770111651876
+     },
+     "all_wall": {
+      "iou": 0.8636692746226899,
+      "precision": 0.9613467602481944,
+      "recall": 0.8947399083871626,
+      "f1": 0.9268482196741098
+     },
+     "all_wall_open": {
+      "iou": 0.6766348444801441,
+      "precision": 0.7264929373921961,
+      "recall": 0.9079138052826671,
+      "f1": 0.8071344177389334
+     }
+    },
+    {
+     "plan": "1",
+     "ink_wall": {
+      "iou": 0.7462791350744173,
+      "precision": 0.9736809965803616,
+      "recall": 0.7616431812753761,
+      "f1": 0.8547077269437968
+     },
+     "all_wall": {
+      "iou": 0.729104187175202,
+      "precision": 0.9081524993584077,
+      "recall": 0.7871478002965893,
+      "f1": 0.8433317004064664
+     },
+     "all_wall_open": {
+      "iou": 0.6981933885709405,
+      "precision": 0.836981286639531,
+      "recall": 0.8080820563519525,
+      "f1": 0.8222778315707405
+     }
+    },
+    {
+     "plan": "2",
+     "ink_wall": {
+      "iou": 0.7928209928912032,
+      "precision": 0.9484828334441606,
+      "recall": 0.828498058756993,
+      "f1": 0.8844396579857711
+     },
+     "all_wall": {
+      "iou": 0.8026389626146962,
+      "precision": 0.958384643245201,
+      "recall": 0.8316231123403052,
+      "f1": 0.8905154934080449
+     },
+     "all_wall_open": {
+      "iou": 0.6441948010307686,
+      "precision": 0.7250431040243789,
+      "recall": 0.8524443326995301,
+      "f1": 0.7835991217426475
+     }
+    },
+    {
+     "plan": "3",
+     "ink_wall": {
+      "iou": 0.7317978157378886,
+      "precision": 0.9153507107621355,
+      "recall": 0.7849169002803364,
+      "f1": 0.8451307757610058
+     },
+     "all_wall": {
+      "iou": 0.7596601376902938,
+      "precision": 0.9075441644946424,
+      "recall": 0.8233818100605631,
+      "f1": 0.8634168853622081
+     },
+     "all_wall_open": {
+      "iou": 0.6009674432666327,
+      "precision": 0.681508940720186,
+      "recall": 0.8356652084236524,
+      "f1": 0.7507553583231046
+     }
+    },
+    {
+     "plan": "4",
+     "ink_wall": {
+      "iou": 0.8463692196531792,
+      "precision": 0.990138414397915,
+      "recall": 0.8535644887053679,
+      "f1": 0.9167930342904661
+     },
+     "all_wall": {
+      "iou": 0.8320045921296001,
+      "precision": 0.9886320575975749,
+      "recall": 0.8400412132139867,
+      "f1": 0.9082996797103468
+     },
+     "all_wall_open": {
+      "iou": 0.677303693079957,
+      "precision": 0.7680199802520764,
+      "recall": 0.8515036383540473,
+      "f1": 0.807610089781958
+     }
+    },
+    {
+     "plan": "5",
+     "ink_wall": {
+      "iou": 0.7895919303071985,
+      "precision": 0.9642487191690697,
+      "recall": 0.8134048130741799,
+      "f1": 0.8824267889626195
+     },
+     "all_wall": {
+      "iou": 0.7488103805708025,
+      "precision": 0.8829668659438646,
+      "recall": 0.831319985212922,
+      "f1": 0.8563654343433103
+     },
+     "all_wall_open": {
+      "iou": 0.6275394045534151,
+      "precision": 0.7025429378087993,
+      "recall": 0.8546096330658144,
+      "f1": 0.7711511042961289
+     }
+    },
+    {
+     "plan": "6",
+     "ink_wall": {
+      "iou": 0.7790941826849926,
+      "precision": 0.9105857805071785,
+      "recall": 0.8436343266368639,
+      "f1": 0.8758324210910418
+     },
+     "all_wall": {
+      "iou": 0.7137176938369781,
+      "precision": 0.8069864098844686,
+      "recall": 0.8606326252962345,
+      "f1": 0.8329466357308585
+     },
+     "all_wall_open": {
+      "iou": 0.5973614931818854,
+      "precision": 0.6469438749359303,
+      "recall": 0.8862898270868077,
+      "f1": 0.7479352616569757
+     }
+    },
+    {
+     "plan": "7",
+     "ink_wall": {
+      "iou": 0.8744241220447461,
+      "precision": 0.9794512082071566,
+      "recall": 0.8907655125899281,
+      "f1": 0.9330056221116769
+     },
+     "all_wall": {
+      "iou": 0.8751270843691792,
+      "precision": 0.9856489723594359,
+      "recall": 0.8864217204365735,
+      "f1": 0.9334056253190807
+     },
+     "all_wall_open": {
+      "iou": 0.7031704180441944,
+      "precision": 0.762697290480376,
+      "recall": 0.9000947112059894,
+      "f1": 0.8257193884939216
+     }
+    },
+    {
+     "plan": "8",
+     "ink_wall": {
+      "iou": 0.8148873864174669,
+      "precision": 0.959704823248973,
+      "recall": 0.8437562704835797,
+      "f1": 0.8980032507978692
+     },
+     "all_wall": {
+      "iou": 0.7474812218327491,
+      "precision": 0.9000204999577942,
+      "recall": 0.8151683613844625,
+      "f1": 0.8554955698451452
+     },
+     "all_wall_open": {
+      "iou": 0.7117173027918042,
+      "precision": 0.8365551466118462,
+      "recall": 0.8266691423016852,
+      "f1": 0.8315827638489091
+     }
+    },
+    {
+     "plan": "9",
+     "ink_wall": {
+      "iou": 0.853072323047111,
+      "precision": 0.9573264120281061,
+      "recall": 0.8867938832091492,
+      "f1": 0.9207113100090516
+     },
+     "all_wall": {
+      "iou": 0.8459614255720851,
+      "precision": 0.9406873353406097,
+      "recall": 0.8936274811036686,
+      "f1": 0.9165537414303353
+     },
+     "all_wall_open": {
+      "iou": 0.6650220105716202,
+      "precision": 0.7130167781554995,
+      "recall": 0.9080853393518544,
+      "f1": 0.7988146779432795
+     }
+    },
+    {
+     "plan": "IIa_A01001",
+     "ink_wall": {
+      "iou": 0.661115386290709,
+      "precision": 0.9584280542224467,
+      "recall": 0.6806332027863314,
+      "f1": 0.7959897208188382
+     },
+     "all_wall": {
+      "iou": 0.7643528673770682,
+      "precision": 0.9613505934852307,
+      "recall": 0.7885856795416134,
+      "f1": 0.8664399072430159
+     },
+     "all_wall_open": {
+      "iou": 0.6126161126272581,
+      "precision": 0.7292155487747095,
+      "recall": 0.7930170246094234,
+      "f1": 0.7597792280881903
+     }
+    },
+    {
+     "plan": "IIa_AP3301",
+     "ink_wall": {
+      "iou": 0.9288238401784491,
+      "precision": 0.9791219761724036,
+      "recall": 0.9475913667686067,
+      "f1": 0.963098672704623
+     },
+     "all_wall": {
+      "iou": 0.8670242810966032,
+      "precision": 0.9530869439815408,
+      "recall": 0.9056756756756756,
+      "f1": 0.9287766526393042
+     },
+     "all_wall_open": {
+      "iou": 0.6542217290149619,
+      "precision": 0.70147939363416,
+      "recall": 0.9066387514274838,
+      "f1": 0.7909722349065392
+     }
+    },
+    {
+     "plan": "IIa_AP3401",
+     "ink_wall": {
+      "iou": 0.8957724070005303,
+      "precision": 0.9807390817469205,
+      "recall": 0.9118132461362866,
+      "f1": 0.9450210412312218
+     },
+     "all_wall": {
+      "iou": 0.846661352540105,
+      "precision": 0.9703141504316867,
+      "recall": 0.8691754373787596,
+      "f1": 0.9169643923890128
+     },
+     "all_wall_open": {
+      "iou": 0.6321405121470781,
+      "precision": 0.6966414089101429,
+      "recall": 0.8722441210961046,
+      "f1": 0.7746153072513325
+     }
+    },
+    {
+     "plan": "IIa_AP3601",
+     "ink_wall": {
+      "iou": 0.9544021819013245,
+      "precision": 0.9834275155745678,
+      "recall": 0.9700030873316491,
+      "f1": 0.976669173560625
+     },
+     "all_wall": {
+      "iou": 0.9066571705175401,
+      "precision": 0.9662767390661453,
+      "recall": 0.9362835464962637,
+      "f1": 0.9510437267245464
+     },
+     "all_wall_open": {
+      "iou": 0.6488775756511816,
+      "precision": 0.67614690017401,
+      "recall": 0.9414828753275449,
+      "f1": 0.7870536724291665
+     }
+    },
+    {
+     "plan": "IIa_BA0710",
+     "ink_wall": {
+      "iou": 0.9197900115863485,
+      "precision": 0.9861493827310358,
+      "recall": 0.9318279142324045,
+      "f1": 0.9582193948663308
+     },
+     "all_wall": {
+      "iou": 0.8551784689865536,
+      "precision": 0.9508834980533094,
+      "recall": 0.8947000526993794,
+      "f1": 0.9219366042488842
+     },
+     "all_wall_open": {
+      "iou": 0.600977745348413,
+      "precision": 0.641807404790724,
+      "recall": 0.9042774329546786,
+      "f1": 0.7507633970485019
+     }
+    },
+    {
+     "plan": "IIa_BK0701",
+     "ink_wall": {
+      "iou": 0.9712312878713971,
+      "precision": 0.9868383373350662,
+      "recall": 0.9839772452722441,
+      "f1": 0.985405714537096
+     },
+     "all_wall": {
+      "iou": 0.8646161356087942,
+      "precision": 0.9848831757869144,
+      "recall": 0.8762446588191929,
+      "f1": 0.9273931712775815
+     },
+     "all_wall_open": {
+      "iou": 0.6738769087564549,
+      "precision": 0.7386641077653746,
+      "recall": 0.8848341990775096,
+      "f1": 0.8051690124061595
+     }
+    },
+    {
+     "plan": "IIa_BK0703",
+     "ink_wall": {
+      "iou": 0.955359279049366,
+      "precision": 0.9785669794655529,
+      "recall": 0.9757771374461629,
+      "f1": 0.9771700671948447
+     },
+     "all_wall": {
+      "iou": 0.8845096958000184,
+      "precision": 0.9759915222439687,
+      "recall": 0.9041830096061254,
+      "f1": 0.9387159936309305
+     },
+     "all_wall_open": {
+      "iou": 0.7172175895596689,
+      "precision": 0.7717920327547615,
+      "recall": 0.9102567113699885,
+      "f1": 0.835325230675722
+     }
+    },
+    {
+     "plan": "IIa_BN0802",
+     "ink_wall": {
+      "iou": 0.9352712604013822,
+      "precision": 0.9900731611062202,
+      "recall": 0.9441246713145007,
+      "f1": 0.9665531437772745
+     },
+     "all_wall": {
+      "iou": 0.8861299901618334,
+      "precision": 0.9787700697362584,
+      "recall": 0.9034956540144575,
+      "f1": 0.9396276977556587
+     },
+     "all_wall_open": {
+      "iou": 0.6566626770396968,
+      "precision": 0.7029761820019647,
+      "recall": 0.9088194287870353,
+      "f1": 0.7927536319138816
+     }
+    },
+    {
+     "plan": "IIa_BN0803",
+     "ink_wall": {
+      "iou": 0.9500534785961247,
+      "precision": 0.9802185506264468,
+      "recall": 0.9686246265742211,
+      "f1": 0.9743871017117783
+     },
+     "all_wall": {
+      "iou": 0.8930449947680502,
+      "precision": 0.9595832396372086,
+      "recall": 0.9279490859536961,
+      "f1": 0.9435010760295981
+     },
+     "all_wall_open": {
+      "iou": 0.6358848813429409,
+      "precision": 0.6678058783321941,
+      "recall": 0.9300850017154979,
+      "f1": 0.7774200844999878
+     }
+    },
+    {
+     "plan": "IIa_BN0820",
+     "ink_wall": {
+      "iou": 0.9266951066017161,
+      "precision": 0.9964151596390365,
+      "recall": 0.9297950487795473,
+      "f1": 0.9619530390941935
+     },
+     "all_wall": {
+      "iou": 0.8101376710508835,
+      "precision": 0.9911769187788896,
+      "recall": 0.8160224483224395,
+      "f1": 0.8951116636123643
+     },
+     "all_wall_open": {
+      "iou": 0.6213006804427581,
+      "precision": 0.7129302466159569,
+      "recall": 0.8285931743383224,
+      "f1": 0.7664225247510391
+     }
+    },
+    {
+     "plan": "IIa_BS0601",
+     "ink_wall": {
+      "iou": 0.9533166230990988,
+      "precision": 0.9887646714433076,
+      "recall": 0.9637565472591526,
+      "f1": 0.9761004558355553
+     },
+     "all_wall": {
+      "iou": 0.8713534033886118,
+      "precision": 0.9489259620553044,
+      "recall": 0.914229726619441,
+      "f1": 0.9312547825662233
+     },
+     "all_wall_open": {
+      "iou": 0.5801260240204432,
+      "precision": 0.6092699175679379,
+      "recall": 0.923826177019666,
+      "f1": 0.7342781717427592
+     }
+    },
+    {
+     "plan": "IIa_CA0701",
+     "ink_wall": {
+      "iou": 0.9279242303248227,
+      "precision": 0.9943968752539812,
+      "recall": 0.9328014494508501,
+      "f1": 0.9626148328126808
+     },
+     "all_wall": {
+      "iou": 0.8548330908420254,
+      "precision": 0.9574907613560723,
+      "recall": 0.8885551792446802,
+      "f1": 0.9217358640652275
+     },
+     "all_wall_open": {
+      "iou": 0.6631917334943308,
+      "precision": 0.7199160015646767,
+      "recall": 0.8938079110486293,
+      "f1": 0.7974928207477066
+     }
+    },
+    {
+     "plan": "IIa_CN0603",
+     "ink_wall": {
+      "iou": 0.9259272115100922,
+      "precision": 0.981167816091954,
+      "recall": 0.9426804488028978,
+      "f1": 0.9615391547265026
+     },
+     "all_wall": {
+      "iou": 0.8741998341455842,
+      "precision": 0.9632000144031255,
+      "recall": 0.9044066994341066,
+      "f1": 0.9328779335252871
+     },
+     "all_wall_open": {
+      "iou": 0.6777940785895863,
+      "precision": 0.7290777440320513,
+      "recall": 0.9059788603523838,
+      "f1": 0.8079586014028185
+     }
+    },
+    {
+     "plan": "IIa_CS0803",
+     "ink_wall": {
+      "iou": 0.9297579218339915,
+      "precision": 0.9775669706814545,
+      "recall": 0.9500276315282163,
+      "f1": 0.9636005752994903
+     },
+     "all_wall": {
+      "iou": 0.8622772119977222,
+      "precision": 0.9412093023255814,
+      "recall": 0.9113635898380724,
+      "f1": 0.926046032720049
+     },
+     "all_wall_open": {
+      "iou": 0.6551633925448201,
+      "precision": 0.6990621961546906,
+      "recall": 0.9125345452312228,
+      "f1": 0.7916600808062869
+     }
+    },
+    {
+     "plan": "IIa_DE1110",
+     "ink_wall": {
+      "iou": 0.9383923079413383,
+      "precision": 0.9814160378196962,
+      "recall": 0.9553685095232798,
+      "f1": 0.9682171189979122
+     },
+     "all_wall": {
+      "iou": 0.8709422751694927,
+      "precision": 0.9344378118639781,
+      "recall": 0.9276269646443714,
+      "f1": 0.9310199322858235
+     },
+     "all_wall_open": {
+      "iou": 0.6811192572584511,
+      "precision": 0.7188074583215075,
+      "recall": 0.9285236076130966,
+      "f1": 0.8103164059511307
+     }
+    },
+    {
+     "plan": "IIa_DL0701",
+     "ink_wall": {
+      "iou": 0.7937204732639325,
+      "precision": 0.9505808131383937,
+      "recall": 0.8278824350252921,
+      "f1": 0.8849990676859966
+     },
+     "all_wall": {
+      "iou": 0.863277388000143,
+      "precision": 0.9468087191111053,
+      "recall": 0.907279089127999,
+      "f1": 0.9266225131693345
+     },
+     "all_wall_open": {
+      "iou": 0.6717536789174,
+      "precision": 0.719694981555297,
+      "recall": 0.909782860433528,
+      "f1": 0.8036515036741735
+     }
+    },
+    {
+     "plan": "IIa_FE0901",
+     "ink_wall": {
+      "iou": 0.9628258944044364,
+      "precision": 0.9846290170132325,
+      "recall": 0.9775186009141132,
+      "f1": 0.9810609256269044
+     },
+     "all_wall": {
+      "iou": 0.8783755487775087,
+      "precision": 0.9347621824178028,
+      "recall": 0.935738716633207,
+      "f1": 0.9352501946154231
+     },
+     "all_wall_open": {
+      "iou": 0.6006131960942075,
+      "precision": 0.625425106834429,
+      "recall": 0.9380400029741989,
+      "f1": 0.750478875920572
+     }
+    },
+    {
+     "plan": "IIa_GC0801",
+     "ink_wall": {
+      "iou": 0.9049921371249363,
+      "precision": 0.9704155734972242,
+      "recall": 0.9306692121627759,
+      "f1": 0.9501269002514351
+     },
+     "all_wall": {
+      "iou": 0.7936002522068096,
+      "precision": 0.8696838832268095,
+      "recall": 0.9007084585659081,
+      "f1": 0.8849243316400963
+     },
+     "all_wall_open": {
+      "iou": 0.5785117567602447,
+      "precision": 0.6172070054339844,
+      "recall": 0.9022246672391584,
+      "f1": 0.7329837795412923
+     }
+    },
+    {
+     "plan": "IIa_GC0802",
+     "ink_wall": {
+      "iou": 0.9434350227458074,
+      "precision": 0.9816612642467043,
+      "recall": 0.9603610196365411,
+      "f1": 0.9708943306093795
+     },
+     "all_wall": {
+      "iou": 0.8866394716815085,
+      "precision": 0.962559076545975,
+      "recall": 0.9183100169969555,
+      "f1": 0.9399140482217005
+     },
+     "all_wall_open": {
+      "iou": 0.6728291929287267,
+      "precision": 0.7151426902318444,
+      "recall": 0.9191692037580081,
+      "f1": 0.8044206733991323
+     }
+    },
+    {
+     "plan": "IIa_GC1202",
+     "ink_wall": {
+      "iou": 0.9308693451270847,
+      "precision": 0.9822984280498048,
+      "recall": 0.94675089335614,
+      "f1": 0.9641971348049108
+     },
+     "all_wall": {
+      "iou": 0.8206678869463702,
+      "precision": 0.9699610587389573,
+      "recall": 0.842069459150897,
+      "f1": 0.9015020178367587
+     },
+     "all_wall_open": {
+      "iou": 0.5676478434859937,
+      "precision": 0.6310683237728238,
+      "recall": 0.8495879892812144,
+      "f1": 0.7242032652227681
+     }
+    },
+    {
+     "plan": "IIa_GL0401",
+     "ink_wall": {
+      "iou": 0.8041836506159015,
+      "precision": 0.9574738144505834,
+      "recall": 0.8339712740853602,
+      "f1": 0.8914654008103599
+     },
+     "all_wall": {
+      "iou": 0.7905007262019179,
+      "precision": 0.956954873243625,
+      "recall": 0.8196455122306877,
+      "f1": 0.8829940302551677
+     },
+     "all_wall_open": {
+      "iou": 0.6072339871160187,
+      "precision": 0.6733995914910577,
+      "recall": 0.8607264866103977,
+      "f1": 0.7556261154054171
+     }
+    },
+    {
+     "plan": "IIa_GT0501",
+     "ink_wall": {
+      "iou": 0.9533677771568259,
+      "precision": 0.9907511299345744,
+      "recall": 0.9619288366526529,
+      "f1": 0.9761272693301778
+     },
+     "all_wall": {
+      "iou": 0.8166465080858307,
+      "precision": 0.9871090260024057,
+      "recall": 0.8254498057822238,
+      "f1": 0.899070352378369
+     },
+     "all_wall_open": {
+      "iou": 0.6265027734160415,
+      "precision": 0.7160354924381327,
+      "recall": 0.8336228002936715,
+      "f1": 0.7703679128689552
+     }
+    },
+    {
+     "plan": "IIa_GT0602",
+     "ink_wall": {
+      "iou": 0.8903896941717235,
+      "precision": 0.9830395299145299,
+      "recall": 0.9042812391228681,
+      "f1": 0.9420170845375336
+     },
+     "all_wall": {
+      "iou": 0.8921059230653493,
+      "precision": 0.962345201447762,
+      "recall": 0.9243724990905784,
+      "f1": 0.9429767247069052
+     },
+     "all_wall_open": {
+      "iou": 0.6642422387831337,
+      "precision": 0.7020612782607324,
+      "recall": 0.9249857090890193,
+      "f1": 0.7982518689933223
+     }
+    },
+    {
+     "plan": "IIa_GY0410",
+     "ink_wall": {
+      "iou": 0.938403056573767,
+      "precision": 0.9881184802764322,
+      "recall": 0.9491125792480071,
+      "f1": 0.9682228403337803
+     },
+     "all_wall": {
+      "iou": 0.864802621024524,
+      "precision": 0.9696565121977543,
+      "recall": 0.8888571323879667,
+      "f1": 0.9275004349247437
+     },
+     "all_wall_open": {
+      "iou": 0.630448456610367,
+      "precision": 0.68228689564757,
+      "recall": 0.892448059799934,
+      "f1": 0.7733436209581779
+     }
+    },
+    {
+     "plan": "IIa_GZ0501",
+     "ink_wall": {
+      "iou": 0.9463926913521592,
+      "precision": 0.9782286199523239,
+      "recall": 0.9667553057035682,
+      "f1": 0.9724581227179806
+     },
+     "all_wall": {
+      "iou": 0.8934269066810626,
+      "precision": 0.9603313557371965,
+      "recall": 0.9276622887129976,
+      "f1": 0.9437141761623392
+     },
+     "all_wall_open": {
+      "iou": 0.6969554066652398,
+      "precision": 0.7365440939689939,
+      "recall": 0.9284016120147285,
+      "f1": 0.8214186465098182
+     }
+    },
+    {
+     "plan": "IIa_GZ0520",
+     "ink_wall": {
+      "iou": 0.9410275628266664,
+      "precision": 0.9770107242059913,
+      "recall": 0.9623361725023604,
+      "f1": 0.9696179290275232
+     },
+     "all_wall": {
+      "iou": 0.8879075707015156,
+      "precision": 0.959869607714709,
+      "recall": 0.9221390229381555,
+      "f1": 0.9406261031853204
+     },
+     "all_wall_open": {
+      "iou": 0.6941595736565058,
+      "precision": 0.7356267853430554,
+      "recall": 0.9248931504992763,
+      "f1": 0.819473660510386
+     }
+    },
+    {
+     "plan": "IIa_LE0803",
+     "ink_wall": {
+      "iou": 0.9205439190985599,
+      "precision": 0.9869448720141383,
+      "recall": 0.9318913628578419,
+      "f1": 0.9586283447562427
+     },
+     "all_wall": {
+      "iou": 0.8591375917622851,
+      "precision": 0.9594124080633347,
+      "recall": 0.8915411009995524,
+      "f1": 0.924232392017747
+     },
+     "all_wall_open": {
+      "iou": 0.5247361369800346,
+      "precision": 0.5578418374140955,
+      "recall": 0.8983943756526929,
+      "f1": 0.6882976329522198
+     }
+    },
+    {
+     "plan": "IIa_LI0801",
+     "ink_wall": {
+      "iou": 0.9531376089524956,
+      "precision": 0.974549499240998,
+      "recall": 0.9774680858846336,
+      "f1": 0.9760066106798089
+     },
+     "all_wall": {
+      "iou": 0.9011191766207142,
+      "precision": 0.9594449517785153,
+      "recall": 0.936801631935836,
+      "f1": 0.9479880984867826
+     },
+     "all_wall_open": {
+      "iou": 0.6593521389190097,
+      "precision": 0.6889154134858426,
+      "recall": 0.9388937458407819,
+      "f1": 0.7947103251375526
+     }
+    },
+    {
+     "plan": "IIa_LZ1101",
+     "ink_wall": {
+      "iou": 0.9458170784568704,
+      "precision": 0.9806825526596268,
+      "recall": 0.9637728102573594,
+      "f1": 0.9721541546001335
+     },
+     "all_wall": {
+      "iou": 0.8341112936627968,
+      "precision": 0.8909576219642117,
+      "recall": 0.9289424576086341,
+      "f1": 0.909553631281602
+     },
+     "all_wall_open": {
+      "iou": 0.6115113240878847,
+      "precision": 0.6391331988169933,
+      "recall": 0.9339914530604991,
+      "f1": 0.7589289816923875
+     }
+    },
+    {
+     "plan": "IIa_MN0601",
+     "ink_wall": {
+      "iou": 0.9550488767599723,
+      "precision": 0.9868392376631753,
+      "recall": 0.9673700732472968,
+      "f1": 0.977007672915818
+     },
+     "all_wall": {
+      "iou": 0.869998080140424,
+      "precision": 0.9133414227834564,
+      "recall": 0.9482744630785065,
+      "f1": 0.9304801853861724
+     },
+     "all_wall_open": {
+      "iou": 0.5987668576891472,
+      "precision": 0.6173153964777833,
+      "recall": 0.9522162291434453,
+      "f1": 0.7490358644969698
+     }
+    },
+    {
+     "plan": "IIa_MN0605",
+     "ink_wall": {
+      "iou": 0.8648187739984127,
+      "precision": 0.9895196292190447,
+      "recall": 0.8728134110787172,
+      "f1": 0.927509724866325
+     },
+     "all_wall": {
+      "iou": 0.7304748146238828,
+      "precision": 0.9833882753584009,
+      "recall": 0.7396010669774132,
+      "f1": 0.8442478427894958
+     },
+     "all_wall_open": {
+      "iou": 0.6040333743091383,
+      "precision": 0.7488367767541346,
+      "recall": 0.7574993399670439,
+      "f1": 0.7531431502406202
+     }
+    },
+    {
+     "plan": "IIa_MN0610",
+     "ink_wall": {
+      "iou": 0.9588325534358342,
+      "precision": 0.9879637765306888,
+      "recall": 0.9701653673722457,
+      "f1": 0.9789836826573269
+     },
+     "all_wall": {
+      "iou": 0.8705894622185657,
+      "precision": 0.9241394862543307,
+      "recall": 0.9375943759229601,
+      "f1": 0.9308183113423775
+     },
+     "all_wall_open": {
+      "iou": 0.5985692605550803,
+      "precision": 0.6222946702939653,
+      "recall": 0.9401193868424884,
+      "f1": 0.748881234394856
+     }
+    },
+    {
+     "plan": "IIa_NS0701",
+     "ink_wall": {
+      "iou": 0.9276156118725019,
+      "precision": 0.9733084337803934,
+      "recall": 0.9518287133826894,
+      "f1": 0.9624487435764315
+     },
+     "all_wall": {
+      "iou": 0.8741853311815018,
+      "precision": 0.9343611010938815,
+      "recall": 0.9313830042177914,
+      "f1": 0.9328696758398041
+     },
+     "all_wall_open": {
+      "iou": 0.652724654353695,
+      "precision": 0.6856820256782326,
+      "recall": 0.9314129601226994,
+      "f1": 0.7898770707319615
+     }
+    },
+    {
+     "plan": "IIa_OO0401",
+     "ink_wall": {
+      "iou": 0.9568109519518967,
+      "precision": 0.9893759625805716,
+      "recall": 0.9667436146346675,
+      "f1": 0.977928860217681
+     },
+     "all_wall": {
+      "iou": 0.9356487036712462,
+      "precision": 0.985445096062366,
+      "recall": 0.948760014218139,
+      "f1": 0.9667546615216376
+     },
+     "all_wall_open": {
+      "iou": 0.7350400834808114,
+      "precision": 0.7645203872103256,
+      "recall": 0.950154485549449,
+      "f1": 0.8472888787747024
+     }
+    },
+    {
+     "plan": "IIa_SL0801",
+     "ink_wall": {
+      "iou": 0.9153603281276511,
+      "precision": 0.9746372115856652,
+      "recall": 0.937696481470286,
+      "f1": 0.9558100527460084
+     },
+     "all_wall": {
+      "iou": 0.8907976074637971,
+      "precision": 0.9607200867314065,
+      "recall": 0.9244677098995749,
+      "f1": 0.9422453296401827
+     },
+     "all_wall_open": {
+      "iou": 0.631718772117854,
+      "precision": 0.6643689222311426,
+      "recall": 0.9278201629819384,
+      "f1": 0.7742985898212453
+     }
+    },
+    {
+     "plan": "IIa_SR1101",
+     "ink_wall": {
+      "iou": 0.9214333716987108,
+      "precision": 0.9722473531065848,
+      "recall": 0.9463237394091327,
+      "f1": 0.9591104071270348
+     },
+     "all_wall": {
+      "iou": 0.8856388200471952,
+      "precision": 0.9528691056489317,
+      "recall": 0.9262120425541807,
+      "f1": 0.939351492588627
+     },
+     "all_wall_open": {
+      "iou": 0.6372497800996881,
+      "precision": 0.671321347039977,
+      "recall": 0.926231413539544,
+      "f1": 0.7784392923367961
+     }
+    },
+    {
+     "plan": "IIa_SR1102",
+     "ink_wall": {
+      "iou": 0.9271288914393458,
+      "precision": 0.9800172444421337,
+      "recall": 0.9449933779814751,
+      "f1": 0.9621866970681823
+     },
+     "all_wall": {
+      "iou": 0.893306016311414,
+      "precision": 0.9650138327303681,
+      "recall": 0.9232053422370617,
+      "f1": 0.943646730761227
+     },
+     "all_wall_open": {
+      "iou": 0.6091431300423645,
+      "precision": 0.6410514873011167,
+      "recall": 0.9244594649619284,
+      "f1": 0.7571024835141017
+     }
+    },
+    {
+     "plan": "IIa_TB0401",
+     "ink_wall": {
+      "iou": 0.9476791872495107,
+      "precision": 0.979518797716818,
+      "recall": 0.966837510935301,
+      "f1": 0.9731368425082488
+     },
+     "all_wall": {
+      "iou": 0.8959388190282299,
+      "precision": 0.9504298407704087,
+      "recall": 0.9398565800132558,
+      "f1": 0.9451136397823708
+     },
+     "all_wall_open": {
+      "iou": 0.7347672958689935,
+      "precision": 0.7708746145513699,
+      "recall": 0.9400729066941601,
+      "f1": 0.8471076179712369
+     }
+    },
+    {
+     "plan": "IIa_TC0401",
+     "ink_wall": {
+      "iou": 0.928678489822443,
+      "precision": 0.9773805321449058,
+      "recall": 0.9490763800740182,
+      "f1": 0.9630205290545224
+     },
+     "all_wall": {
+      "iou": 0.8846249663680481,
+      "precision": 0.9536716244742737,
+      "recall": 0.9243480479182827,
+      "f1": 0.9387809056492037
+     },
+     "all_wall_open": {
+      "iou": 0.6562488479942197,
+      "precision": 0.6921195768388885,
+      "recall": 0.926805395752745,
+      "f1": 0.7924519902778643
+     }
+    },
+    {
+     "plan": "IIa_TD0810",
+     "ink_wall": {
+      "iou": 0.9498851762312781,
+      "precision": 0.9912229718916096,
+      "recall": 0.9579424226760065,
+      "f1": 0.9742985769728331
+     },
+     "all_wall": {
+      "iou": 0.9026742472099389,
+      "precision": 0.9705030048571663,
+      "recall": 0.9281381259619965,
+      "f1": 0.9488479160671994
+     },
+     "all_wall_open": {
+      "iou": 0.7116051182133833,
+      "precision": 0.7517353710290067,
+      "recall": 0.9302166288100965,
+      "f1": 0.8315061817017406
+     }
+    },
+    {
+     "plan": "IIa_TZ0601",
+     "ink_wall": {
+      "iou": 0.9302506800993536,
+      "precision": 0.9724033353091125,
+      "recall": 0.955475597511693,
+      "f1": 0.9638651494234644
+     },
+     "all_wall": {
+      "iou": 0.8850090823077963,
+      "precision": 0.9568645342496026,
+      "recall": 0.92178481295174,
+      "f1": 0.9389971545646764
+     },
+     "all_wall_open": {
+      "iou": 0.6549960172173138,
+      "precision": 0.6927060120720614,
+      "recall": 0.9232647174961801,
+      "f1": 0.7915378773160006
+     }
+    },
+    {
+     "plan": "IIb_CS0801",
+     "ink_wall": {
+      "iou": 0.9528121298536536,
+      "precision": 0.9782543543162773,
+      "recall": 0.9734294529896883,
+      "f1": 0.9758359396559654
+     },
+     "all_wall": {
+      "iou": 0.9199928637462088,
+      "precision": 0.9709633061548205,
+      "recall": 0.9460201687773095,
+      "f1": 0.9583294616534747
+     },
+     "all_wall_open": {
+      "iou": 0.730123189897742,
+      "precision": 0.7616972148636071,
+      "recall": 0.9462758919736272,
+      "f1": 0.8440129514024901
+     }
+    },
+    {
+     "plan": "IIb_DD0601",
+     "ink_wall": {
+      "iou": 0.9506783174314781,
+      "precision": 0.9916237383255853,
+      "recall": 0.9583744428084982,
+      "f1": 0.9747156247507456
+     },
+     "all_wall": {
+      "iou": 0.907457936511729,
+      "precision": 0.9831483360599722,
+      "recall": 0.9217958177193561,
+      "f1": 0.9514840869007536
+     },
+     "all_wall_open": {
+      "iou": 0.7176348508574987,
+      "precision": 0.763217984886852,
+      "recall": 0.9231695241053919,
+      "f1": 0.835608162583837
+     }
+    },
+    {
+     "plan": "IIb_FZ0901",
+     "ink_wall": {
+      "iou": 0.9671312085750269,
+      "precision": 0.9907755332674106,
+      "recall": 0.9759187024299291,
+      "f1": 0.9832910020024627
+     },
+     "all_wall": {
+      "iou": 0.9162088746561136,
+      "precision": 0.9770073989070532,
+      "recall": 0.9363993170277402,
+      "f1": 0.9562724468860819
+     },
+     "all_wall_open": {
+      "iou": 0.6828847725240151,
+      "precision": 0.7132004851612557,
+      "recall": 0.9414018670865024,
+      "f1": 0.8115645036110399
+     }
+    },
+    {
+     "plan": "IIb_GY0502",
+     "ink_wall": {
+      "iou": 0.9540956741776118,
+      "precision": 0.994873624799594,
+      "recall": 0.9588094257828582,
+      "f1": 0.9765086600267372
+     },
+     "all_wall": {
+      "iou": 0.9037881098601936,
+      "precision": 0.9859404642477577,
+      "recall": 0.9155882488585528,
+      "f1": 0.9494629209829072
+     },
+     "all_wall_open": {
+      "iou": 0.667343504862196,
+      "precision": 0.7084238860243462,
+      "recall": 0.920052575750588,
+      "f1": 0.8004871256776223
+     }
+    },
+    {
+     "plan": "IIb_MN0702",
+     "ink_wall": {
+      "iou": 0.9833006522637217,
+      "precision": 0.9945210800122408,
+      "recall": 0.9886563077715115,
+      "f1": 0.9915800220621025
+     },
+     "all_wall": {
+      "iou": 0.9209699342141032,
+      "precision": 0.9916810584550537,
+      "recall": 0.928140530056052,
+      "f1": 0.9588592906227711
+     },
+     "all_wall_open": {
+      "iou": 0.7069715416729039,
+      "precision": 0.7456930580165261,
+      "recall": 0.9315759770751032,
+      "f1": 0.8283343036639522
+     }
+    },
+    {
+     "plan": "IIc_BI0901",
+     "ink_wall": {
+      "iou": 0.951450139575115,
+      "precision": 0.9933229803041601,
+      "recall": 0.9575743586361538,
+      "f1": 0.9751211371275642
+     },
+     "all_wall": {
+      "iou": 0.9040060656532385,
+      "precision": 0.984727449971567,
+      "recall": 0.9168610148124803,
+      "f1": 0.9495831782900191
+     },
+     "all_wall_open": {
+      "iou": 0.7072227706482396,
+      "precision": 0.752759450118722,
+      "recall": 0.9212039079735266,
+      "f1": 0.8285067219197224
+     }
+    },
+    {
+     "plan": "IIc_RE0701",
+     "ink_wall": {
+      "iou": 0.9634537874325838,
+      "precision": 0.9946704184377292,
+      "recall": 0.9684532516078104,
+      "f1": 0.9813867722269115
+     },
+     "all_wall": {
+      "iou": 0.8905249169435216,
+      "precision": 0.9778833637833515,
+      "recall": 0.9088295286867459,
+      "f1": 0.9420927584316261
+     },
+     "all_wall_open": {
+      "iou": 0.6555465094990086,
+      "precision": 0.6992657721857717,
+      "recall": 0.912930735179238,
+      "f1": 0.7919397078097022
+     }
+    },
+    {
+     "plan": "IIc_UO0701",
+     "ink_wall": {
+      "iou": 0.9376541714880295,
+      "precision": 0.9961310672441478,
+      "recall": 0.941081411993482,
+      "f1": 0.9678240681802928
+     },
+     "all_wall": {
+      "iou": 0.8164012212434125,
+      "precision": 0.9273606036642206,
+      "recall": 0.8721751089652765,
+      "f1": 0.898921682825722
+     },
+     "all_wall_open": {
+      "iou": 0.6463626902922188,
+      "precision": 0.7122194108812426,
+      "recall": 0.8748467838103984,
+      "f1": 0.7852008480312361
+     }
+    },
+    {
+     "plan": "IId_AD0801",
+     "ink_wall": {
+      "iou": 0.9456411508413461,
+      "precision": 0.9960290183317921,
+      "recall": 0.9492197993298427,
+      "f1": 0.972061215329894
+     },
+     "all_wall": {
+      "iou": 0.8680141515899122,
+      "precision": 0.9940647579058897,
+      "recall": 0.8725361875812659,
+      "f1": 0.9293442995077144
+     },
+     "all_wall_open": {
+      "iou": 0.6578569600031108,
+      "precision": 0.7267344666745421,
+      "recall": 0.8740732448700175,
+      "f1": 0.79362330511539
+     }
+    },
+    {
+     "plan": "IId_AE0602",
+     "ink_wall": {
+      "iou": 0.9564252717494368,
+      "precision": 0.9940045882046875,
+      "recall": 0.9619746624907969,
+      "f1": 0.9777273740634117
+     },
+     "all_wall": {
+      "iou": 0.9133297875034825,
+      "precision": 0.990441923700184,
+      "recall": 0.9214513862271624,
+      "f1": 0.9547018955840305
+     },
+     "all_wall_open": {
+      "iou": 0.6350476200009009,
+      "precision": 0.6687969092595716,
+      "recall": 0.9263866834583584,
+      "f1": 0.7767940361278909
+     }
+    },
+    {
+     "plan": "IId_BA0702",
+     "ink_wall": {
+      "iou": 0.9617408784428324,
+      "precision": 0.9901313110505363,
+      "recall": 0.9710490831269997,
+      "f1": 0.9804973623287411
+     },
+     "all_wall": {
+      "iou": 0.9258195804821324,
+      "precision": 0.975182784352152,
+      "recall": 0.9481591410851861,
+      "f1": 0.9614811167828627
+     },
+     "all_wall_open": {
+      "iou": 0.6362144252616623,
+      "precision": 0.6574665358691181,
+      "recall": 0.9516493985947362,
+      "f1": 0.7776663198161442
+     }
+    },
+    {
+     "plan": "IId_CT0401",
+     "ink_wall": {
+      "iou": 0.9728899888068514,
+      "precision": 0.9842300460216707,
+      "recall": 0.9882957971271502,
+      "f1": 0.9862587314310699
+     },
+     "all_wall": {
+      "iou": 0.9386848018689553,
+      "precision": 0.9809245983717635,
+      "recall": 0.9561381396521301,
+      "f1": 0.9683727865035436
+     },
+     "all_wall_open": {
+      "iou": 0.749543387101228,
+      "precision": 0.7750516002186381,
+      "recall": 0.9579379884043357,
+      "f1": 0.8568445831379199
+     }
+    },
+    {
+     "plan": "IId_GI0601",
+     "ink_wall": {
+      "iou": 0.9668697854251928,
+      "precision": 0.9869709471740573,
+      "recall": 0.9793701689092471,
+      "f1": 0.9831558678564758
+     },
+     "all_wall": {
+      "iou": 0.9131836567207925,
+      "precision": 0.9690276246218226,
+      "recall": 0.9406385174450519,
+      "f1": 0.954622054723167
+     },
+     "all_wall_open": {
+      "iou": 0.6855241660453976,
+      "precision": 0.71177996459011,
+      "recall": 0.948938365939881,
+      "f1": 0.8134254967744363
+     }
+    },
+    {
+     "plan": "IId_HT0601",
+     "ink_wall": {
+      "iou": 0.9668983150565555,
+      "precision": 0.9869640801029508,
+      "recall": 0.9794062032315592,
+      "f1": 0.9831706170623808
+     },
+     "all_wall": {
+      "iou": 0.9244319934420965,
+      "precision": 0.9559132596660943,
+      "recall": 0.9656001871378067,
+      "f1": 0.9607323060438523
+     },
+     "all_wall_open": {
+      "iou": 0.7560896428583763,
+      "precision": 0.7765969145415267,
+      "recall": 0.966253404010222,
+      "f1": 0.8611059759201061
+     }
+    },
+    {
+     "plan": "IId_LA0401",
+     "ink_wall": {
+      "iou": 0.9537170920353528,
+      "precision": 0.9917965326559393,
+      "recall": 0.9613003095975232,
+      "f1": 0.9763103326713335
+     },
+     "all_wall": {
+      "iou": 0.9196793441730617,
+      "precision": 0.9896212349798548,
+      "recall": 0.9286362652187672,
+      "f1": 0.9581593373545737
+     },
+     "all_wall_open": {
+      "iou": 0.7751922486979481,
+      "precision": 0.8182483000003639,
+      "recall": 0.9364351026798354,
+      "f1": 0.8733614618546571
+     }
+    },
+    {
+     "plan": "IId_OZ0501",
+     "ink_wall": {
+      "iou": 0.9196402147719105,
+      "precision": 0.9817603285736046,
+      "recall": 0.9356259173830992,
+      "f1": 0.9581381007702853
+     },
+     "all_wall": {
+      "iou": 0.8925745213005863,
+      "precision": 0.9747186137494473,
+      "recall": 0.9137280621212519,
+      "f1": 0.9432384418735648
+     },
+     "all_wall_open": {
+      "iou": 0.7045077344505317,
+      "precision": 0.7520986358866737,
+      "recall": 0.9175844067263045,
+      "f1": 0.8266407012551789
+     }
+    },
+    {
+     "plan": "IId_PL0720",
+     "ink_wall": {
+      "iou": 0.9766415806235673,
+      "precision": 0.9919135522683259,
+      "recall": 0.9844799558322854,
+      "f1": 0.988182774456731
+     },
+     "all_wall": {
+      "iou": 0.9596398046701943,
+      "precision": 0.9875065310262163,
+      "recall": 0.9714338983734102,
+      "f1": 0.9794042786671204
+     },
+     "all_wall_open": {
+      "iou": 0.7422868561791782,
+      "precision": 0.7588416590239044,
+      "recall": 0.9714490153790337,
+      "f1": 0.8520834023933437
+     }
+    },
+    {
+     "plan": "IId_PN0603",
+     "ink_wall": {
+      "iou": 0.9524262468516299,
+      "precision": 0.9885308739605003,
+      "recall": 0.9630683769910984,
+      "f1": 0.9756335209972286
+     },
+     "all_wall": {
+      "iou": 0.9117753421608991,
+      "precision": 0.9798508243524013,
+      "recall": 0.9291971423711516,
+      "f1": 0.9538519741867892
+     },
+     "all_wall_open": {
+      "iou": 0.7315408848204645,
+      "precision": 0.7731169218220605,
+      "recall": 0.9315218007597664,
+      "f1": 0.8449594130101231
+     }
+    },
+    {
+     "plan": "IId_VO0701",
+     "ink_wall": {
+      "iou": 0.9332593687396354,
+      "precision": 0.9884731489978367,
+      "recall": 0.9435277704012272,
+      "f1": 0.9654776630908686
+     },
+     "all_wall": {
+      "iou": 0.9089334625273711,
+      "precision": 0.9812857790041596,
+      "recall": 0.9249671964409109,
+      "f1": 0.9522945460068265
+     },
+     "all_wall_open": {
+      "iou": 0.7145704395258575,
+      "precision": 0.758138011517389,
+      "recall": 0.9255650364527124,
+      "f1": 0.8335270724992353
+     }
+    },
+    {
+     "plan": "Ia_AP2022_sommaire",
+     "ink_wall": {
+      "iou": 0.9349612859991765,
+      "precision": 0.991247517633363,
+      "recall": 0.9427440987670402,
+      "f1": 0.9663875890068577
+     },
+     "all_wall": {
+      "iou": 0.814740378974845,
+      "precision": 0.9878538931933823,
+      "recall": 0.8229847093514535,
+      "f1": 0.8979139808803895
+     },
+     "all_wall_open": {
+      "iou": 0.6290632037748133,
+      "precision": 0.7195101279769472,
+      "recall": 0.8334507918809847,
+      "f1": 0.7723005495639065
+     }
+    },
+    {
+     "plan": "Ia_BN0601_sommaire",
+     "ink_wall": {
+      "iou": 0.9362061816210009,
+      "precision": 0.9925650737212314,
+      "recall": 0.9428179406932883,
+      "f1": 0.9670521564363612
+     },
+     "all_wall": {
+      "iou": 0.803648869786569,
+      "precision": 0.983738220391154,
+      "recall": 0.8144689226329801,
+      "f1": 0.8911367209535269
+     },
+     "all_wall_open": {
+      "iou": 0.6234106628327328,
+      "precision": 0.7174875983534835,
+      "recall": 0.8262231579607695,
+      "f1": 0.7680258324100531
+     }
+    },
+    {
+     "plan": "Ia_DE1101_sommaire",
+     "ink_wall": {
+      "iou": 0.9312864730578285,
+      "precision": 0.9774845706448582,
+      "recall": 0.9517017120154304,
+      "f1": 0.9644208521621463
+     },
+     "all_wall": {
+      "iou": 0.7954279868983948,
+      "precision": 0.9306366857151915,
+      "recall": 0.8455575239082843,
+      "f1": 0.8860594718393558
+     },
+     "all_wall_open": {
+      "iou": 0.6384916952330448,
+      "precision": 0.7197700308048922,
+      "recall": 0.8497198698006683,
+      "f1": 0.7793651894491065
+     }
+    },
+    {
+     "plan": "Ia_DS0801_sommaire",
+     "ink_wall": {
+      "iou": 0.9373281013429373,
+      "precision": 0.9756610450830182,
+      "recall": 0.9597701149425287,
+      "f1": 0.9676503434737671
+     },
+     "all_wall": {
+      "iou": 0.7904032387575302,
+      "precision": 0.9265334891886331,
+      "recall": 0.8432519444090272,
+      "f1": 0.8829332092875783
+     },
+     "all_wall_open": {
+      "iou": 0.62112276738933,
+      "precision": 0.6974417472078862,
+      "recall": 0.8502127693484636,
+      "f1": 0.7662871435574141
+     }
+    },
+    {
+     "plan": "Ia_GO0601_sommaire",
+     "ink_wall": {
+      "iou": 0.9230635117192914,
+      "precision": 0.9801390833788242,
+      "recall": 0.9406579289043174,
+      "f1": 0.9599927470872116
+     },
+     "all_wall": {
+      "iou": 0.8071020901104466,
+      "precision": 0.9402631471454571,
+      "recall": 0.8507245722169979,
+      "f1": 0.8932556655513779
+     },
+     "all_wall_open": {
+      "iou": 0.6275878265268026,
+      "precision": 0.7017044211263386,
+      "recall": 0.8559437917568361,
+      "f1": 0.7711876634836304
+     }
+    },
+    {
+     "plan": "Ia_GY0401_sommaire",
+     "ink_wall": {
+      "iou": 0.9300577675632027,
+      "precision": 0.9792034530115754,
+      "recall": 0.9487991888980419,
+      "f1": 0.9637615859938208
+     },
+     "all_wall": {
+      "iou": 0.8339660862794815,
+      "precision": 0.9709172438964716,
+      "recall": 0.8553327562143349,
+      "f1": 0.9094672933361887
+     },
+     "all_wall_open": {
+      "iou": 0.6192584408047623,
+      "precision": 0.6865086277131924,
+      "recall": 0.8634171333674894,
+      "f1": 0.764866713304881
+     }
+    },
+    {
+     "plan": "Ia_JN0701_sommaire",
+     "ink_wall": {
+      "iou": 0.9395097016820572,
+      "precision": 0.9735607341627566,
+      "recall": 0.9641084785610122,
+      "f1": 0.9688115515661085
+     },
+     "all_wall": {
+      "iou": 0.8221596664939381,
+      "precision": 0.9466967693382787,
+      "recall": 0.8620657584939279,
+      "f1": 0.9024013445274811
+     },
+     "all_wall_open": {
+      "iou": 0.6405141667421019,
+      "precision": 0.711057336720584,
+      "recall": 0.865883804144048,
+      "f1": 0.7808700220054782
+     }
+    },
+    {
+     "plan": "Ia_LS0701_sommaire",
+     "ink_wall": {
+      "iou": 0.9526367129649741,
+      "precision": 0.9832149931930643,
+      "recall": 0.9683855557116763,
+      "f1": 0.9757439329494593
+     },
+     "all_wall": {
+      "iou": 0.8816140926444758,
+      "precision": 0.9757985475111668,
+      "recall": 0.9013219651013086,
+      "f1": 0.9370827908770915
+     },
+     "all_wall_open": {
+      "iou": 0.680246468122901,
+      "precision": 0.7297418811206093,
+      "recall": 0.9093324131892269,
+      "f1": 0.8096984353525742
+     }
+    },
+    {
+     "plan": "Ia_MR0601_sommaire",
+     "ink_wall": {
+      "iou": 0.9294178392755642,
+      "precision": 0.9727434560680097,
+      "recall": 0.9542694471793182,
+      "f1": 0.9634178977266338
+     },
+     "all_wall": {
+      "iou": 0.8088923009917655,
+      "precision": 0.9453750156373346,
+      "recall": 0.8485526662226834,
+      "f1": 0.8943509799320526
+     },
+     "all_wall_open": {
+      "iou": 0.6033397200270818,
+      "precision": 0.6738146842015037,
+      "recall": 0.8522581194727957,
+      "f1": 0.7526037214582207
+     }
+    },
+    {
+     "plan": "Ia_TD0801_sommaire",
+     "ink_wall": {
+      "iou": 0.9340629252933266,
+      "precision": 0.992236855049466,
+      "recall": 0.9409393087615547,
+      "f1": 0.9659074822001082
+     },
+     "all_wall": {
+      "iou": 0.8811286074318306,
+      "precision": 0.9677337451248902,
+      "recall": 0.9077985108135862,
+      "f1": 0.9368084712025851
+     },
+     "all_wall_open": {
+      "iou": 0.6991958081649967,
+      "precision": 0.7485240784684956,
+      "recall": 0.9138661450219239,
+      "f1": 0.8229726142275215
+     }
+    },
+    {
+     "plan": "Ib_AE0601_sommaire",
+     "ink_wall": {
+      "iou": 0.9047321746252325,
+      "precision": 0.9944473345361033,
+      "recall": 0.9093258392850516,
+      "f1": 0.9499836110063548
+     },
+     "all_wall": {
+      "iou": 0.8652009330692411,
+      "precision": 0.9877115950817157,
+      "recall": 0.8746154816547147,
+      "f1": 0.9277294662784973
+     },
+     "all_wall_open": {
+      "iou": 0.6728549912347843,
+      "precision": 0.73978065531938,
+      "recall": 0.8814826315772449,
+      "f1": 0.8044391112921628
+     }
+    },
+    {
+     "plan": "Ib_BN1701_sommaire",
+     "ink_wall": {
+      "iou": 0.935753820953488,
+      "precision": 0.9700179385706656,
+      "recall": 0.9636247389864171,
+      "f1": 0.9668107698659397
+     },
+     "all_wall": {
+      "iou": 0.8385045525075387,
+      "precision": 0.9535744726187939,
+      "recall": 0.8741919139506632,
+      "f1": 0.9121593431617031
+     },
+     "all_wall_open": {
+      "iou": 0.6377607267275213,
+      "precision": 0.6967126244086674,
+      "recall": 0.8828664391714943,
+      "f1": 0.7788203933817094
+     }
+    },
+    {
+     "plan": "Ib_CT0601_sommaire",
+     "ink_wall": {
+      "iou": 0.9635645327323819,
+      "precision": 0.9853758741756147,
+      "recall": 0.9775438200344351,
+      "f1": 0.9814442221479134
+     },
+     "all_wall": {
+      "iou": 0.8729514162521396,
+      "precision": 0.9824759623532602,
+      "recall": 0.8867586846895539,
+      "f1": 0.9321666421000442
+     },
+     "all_wall_open": {
+      "iou": 0.6891246601088437,
+      "precision": 0.7493717226107326,
+      "recall": 0.8955236818086794,
+      "f1": 0.8159547680328555
+     }
+    },
+    {
+     "plan": "Ib_CU1001_sommaire",
+     "ink_wall": {
+      "iou": 0.947792957704557,
+      "precision": 0.9860781780860702,
+      "recall": 0.9606476692869949,
+      "f1": 0.9731968215158925
+     },
+     "all_wall": {
+      "iou": 0.8200426891999253,
+      "precision": 0.9776093996874918,
+      "recall": 0.8357393650165854,
+      "f1": 0.9011246758837386
+     },
+     "all_wall_open": {
+      "iou": 0.6097560975609756,
+      "precision": 0.6886306131979014,
+      "recall": 0.8418623394165078,
+      "f1": 0.7575757575757576
+     }
+    },
+    {
+     "plan": "Ib_GY0301_sommaire",
+     "ink_wall": {
+      "iou": 0.9581054872624932,
+      "precision": 0.990661908830477,
+      "recall": 0.9668371976671751,
+      "f1": 0.9786045680327076
+     },
+     "all_wall": {
+      "iou": 0.8561570509099821,
+      "precision": 0.9889400967431142,
+      "recall": 0.8644339295016495,
+      "f1": 0.9225049685211179
+     },
+     "all_wall_open": {
+      "iou": 0.6719567690557452,
+      "precision": 0.7456566699217663,
+      "recall": 0.8717702726167738,
+      "f1": 0.8037968223726737
+     }
+    },
+    {
+     "plan": "Ib_JR0801_sommaire",
+     "ink_wall": {
+      "iou": 0.9339868252161488,
+      "precision": 0.9899789824961094,
+      "recall": 0.9429012392842407,
+      "f1": 0.9658667918916805
+     },
+     "all_wall": {
+      "iou": 0.8390377442976,
+      "precision": 0.9650375313789467,
+      "recall": 0.8653420717880648,
+      "f1": 0.9124747405530398
+     },
+     "all_wall_open": {
+      "iou": 0.6392677594078204,
+      "precision": 0.7052041210934444,
+      "recall": 0.8724019689176483,
+      "f1": 0.7799430638942764
+     }
+    },
+    {
+     "plan": "Ib_LD0601_sommaire",
+     "ink_wall": {
+      "iou": 0.9778300823091668,
+      "precision": 0.9924967991588404,
+      "recall": 0.9851123495793547,
+      "f1": 0.988790787495279
+     },
+     "all_wall": {
+      "iou": 0.8586939767059012,
+      "precision": 0.9858216773316723,
+      "recall": 0.8694314038855316,
+      "f1": 0.9239756382357625
+     },
+     "all_wall_open": {
+      "iou": 0.6652240806463792,
+      "precision": 0.7316266733105986,
+      "recall": 0.8799443140388553,
+      "f1": 0.7989604382710626
+     }
+    },
+    {
+     "plan": "Ib_LT0702_sommaire",
+     "ink_wall": {
+      "iou": 0.9191649845075219,
+      "precision": 0.9844218467807226,
+      "recall": 0.9327320239399814,
+      "f1": 0.9578801113270513
+     },
+     "all_wall": {
+      "iou": 0.8609651977191025,
+      "precision": 0.9636568604071368,
+      "recall": 0.8898591459069034,
+      "f1": 0.9252888756590902
+     },
+     "all_wall_open": {
+      "iou": 0.6447686241838857,
+      "precision": 0.6991089099594446,
+      "recall": 0.8924175815376238,
+      "f1": 0.784023496926581
+     }
+    },
+    {
+     "plan": "Ib_PR0901_sommaire",
+     "ink_wall": {
+      "iou": 0.9732959566791067,
+      "precision": 0.9916609792327412,
+      "recall": 0.9813277184061022,
+      "f1": 0.9864672892930698
+     },
+     "all_wall": {
+      "iou": 0.834552269727016,
+      "precision": 0.9773517197797238,
+      "recall": 0.851010101010101,
+      "f1": 0.9098157446897914
+     },
+     "all_wall_open": {
+      "iou": 0.6976799932880812,
+      "precision": 0.788799703686305,
+      "recall": 0.8579471760405613,
+      "f1": 0.8219216766957459
+     }
+    },
+    {
+     "plan": "Ib_RI0501_sommaire",
+     "ink_wall": {
+      "iou": 0.8714275893026848,
+      "precision": 0.9854481263662389,
+      "recall": 0.8827874393166595,
+      "f1": 0.9312971490683095
+     },
+     "all_wall": {
+      "iou": 0.8189702122509493,
+      "precision": 0.9686292227311767,
+      "recall": 0.8412842717888349,
+      "f1": 0.9004767716756457
+     },
+     "all_wall_open": {
+      "iou": 0.6103745344670086,
+      "precision": 0.688204348101667,
+      "recall": 0.843681403001659,
+      "f1": 0.7580528894404388
+     }
+    },
+    {
+     "plan": "Ic_AA1001_sommaire",
+     "ink_wall": {
+      "iou": 0.96027013290257,
+      "precision": 0.9924740857860601,
+      "recall": 0.9673138338318041,
+      "f1": 0.979732452976467
+     },
+     "all_wall": {
+      "iou": 0.8537508694954251,
+      "precision": 0.9857239937809537,
+      "recall": 0.8644393778640601,
+      "f1": 0.9211063725384078
+     },
+     "all_wall_open": {
+      "iou": 0.6425735555947512,
+      "precision": 0.7096704241813898,
+      "recall": 0.8717352536174632,
+      "f1": 0.7823985153128622
+     }
+    },
+    {
+     "plan": "Ic_CA0501_sommaire",
+     "ink_wall": {
+      "iou": 0.9168600641858738,
+      "precision": 0.9874068996051044,
+      "recall": 0.9277080950160518,
+      "f1": 0.9566270186501918
+     },
+     "all_wall": {
+      "iou": 0.7852467526605049,
+      "precision": 0.9492960244481432,
+      "recall": 0.819623179357909,
+      "f1": 0.8797066864737583
+     },
+     "all_wall_open": {
+      "iou": 0.5962522776301192,
+      "precision": 0.6806982961535109,
+      "recall": 0.8277715281908722,
+      "f1": 0.7470652176801865
+     }
+    },
+    {
+     "plan": "Ic_CI1001_sommaire",
+     "ink_wall": {
+      "iou": 0.9481176098826399,
+      "precision": 0.9930495689655172,
+      "recall": 0.9544512998061757,
+      "f1": 0.9733679374108806
+     },
+     "all_wall": {
+      "iou": 0.8560971266907154,
+      "precision": 0.990916446574966,
+      "recall": 0.8628686514187721,
+      "f1": 0.9224701815223145
+     },
+     "all_wall_open": {
+      "iou": 0.6601664445729515,
+      "precision": 0.730565046577111,
+      "recall": 0.8726262404700659,
+      "f1": 0.7953015153763906
+     }
+    },
+    {
+     "plan": "Ic_DE0901_sommaire",
+     "ink_wall": {
+      "iou": 0.8651263666613849,
+      "precision": 0.9890852685091881,
+      "recall": 0.8734651841778986,
+      "f1": 0.9276865976753942
+     },
+     "all_wall": {
+      "iou": 0.8226258032996354,
+      "precision": 0.9759841268956599,
+      "recall": 0.8396216011468957,
+      "f1": 0.9026820555380863
+     },
+     "all_wall_open": {
+      "iou": 0.6403192220053858,
+      "precision": 0.7256777127041787,
+      "recall": 0.8448094820270134,
+      "f1": 0.7807251337609252
+     }
+    },
+    {
+     "plan": "Ic_JN0702_sommaire",
+     "ink_wall": {
+      "iou": 0.9616024480052352,
+      "precision": 0.9868521242332376,
+      "recall": 0.9740818717818246,
+      "f1": 0.9804254159481645
+     },
+     "all_wall": {
+      "iou": 0.8704927262641066,
+      "precision": 0.985475933823874,
+      "recall": 0.8818057914491204,
+      "f1": 0.9307630166546783
+     },
+     "all_wall_open": {
+      "iou": 0.6492672141890361,
+      "precision": 0.706440144869108,
+      "recall": 0.8891656706716152,
+      "f1": 0.7873402303801792
+     }
+    },
+    {
+     "plan": "Ic_KI0501_sommaire",
+     "ink_wall": {
+      "iou": 0.8929631105796909,
+      "precision": 0.9866982016882111,
+      "recall": 0.903843711478839,
+      "f1": 0.9434553748976489
+     },
+     "all_wall": {
+      "iou": 0.7836072346083836,
+      "precision": 0.9743408644006581,
+      "recall": 0.80011863568957,
+      "f1": 0.8786768963520557
+     },
+     "all_wall_open": {
+      "iou": 0.5981727128374252,
+      "precision": 0.6980858815949276,
+      "recall": 0.8069270060965563,
+      "f1": 0.7485707996796145
+     }
+    },
+    {
+     "plan": "Ic_MT0601_sommaire",
+     "ink_wall": {
+      "iou": 0.9482251550977409,
+      "precision": 0.9888383661137983,
+      "recall": 0.9584840081345904,
+      "f1": 0.9734246091799068
+     },
+     "all_wall": {
+      "iou": 0.8808149131257874,
+      "precision": 0.9872685534781164,
+      "recall": 0.8909347380184944,
+      "f1": 0.936631145338945
+     },
+     "all_wall_open": {
+      "iou": 0.6282955635093183,
+      "precision": 0.6743566359101864,
+      "recall": 0.9019468881817004,
+      "f1": 0.7717217654947234
+     }
+    },
+    {
+     "plan": "Ic_MU0703_sommaire",
+     "ink_wall": {
+      "iou": 0.9463599955304897,
+      "precision": 0.9839553881524238,
+      "recall": 0.9611927104176995,
+      "f1": 0.9724408616120933
+     },
+     "all_wall": {
+      "iou": 0.8849855761627685,
+      "precision": 0.9802957450407133,
+      "recall": 0.9010132415401272,
+      "f1": 0.9389839236481776
+     },
+     "all_wall_open": {
+      "iou": 0.6891863299366938,
+      "precision": 0.7434629781794942,
+      "recall": 0.9042167504094606,
+      "f1": 0.8159979958664746
+     }
+    },
+    {
+     "plan": "Ic_RD0602_sommaire",
+     "ink_wall": {
+      "iou": 0.906233996244452,
+      "precision": 0.9802992619436446,
+      "recall": 0.9230447397876572,
+      "f1": 0.9508108637552997
+     },
+     "all_wall": {
+      "iou": 0.857338165295321,
+      "precision": 0.967932312266983,
+      "recall": 0.8824016306090987,
+      "f1": 0.9231901667825819
+     },
+     "all_wall_open": {
+      "iou": 0.6994230901771271,
+      "precision": 0.7637774708247003,
+      "recall": 0.8924842991795222,
+      "f1": 0.8231300306790911
+     }
+    },
+    {
+     "plan": "Ic_RE0503_sommaire",
+     "ink_wall": {
+      "iou": 0.9577804295942721,
+      "precision": 0.9859631306968478,
+      "recall": 0.9710209217169681,
+      "f1": 0.9784349818970878
+     },
+     "all_wall": {
+      "iou": 0.8873358932163101,
+      "precision": 0.9835349244438679,
+      "recall": 0.900715696319064,
+      "f1": 0.9403052168993126
+     },
+     "all_wall_open": {
+      "iou": 0.6637011545413588,
+      "precision": 0.7116839728068541,
+      "recall": 0.9077835686816043,
+      "f1": 0.7978610253766697
+     }
+    },
+    {
+     "plan": "image001",
+     "ink_wall": {
+      "iou": 0.9165978918915925,
+      "precision": 0.9680936014625229,
+      "recall": 0.9451501253662465,
+      "f1": 0.9564842951871906
+     },
+     "all_wall": {
+      "iou": 0.8706728433014062,
+      "precision": 0.9098521185476126,
+      "recall": 0.952873432693915,
+      "f1": 0.9308659677389903
+     },
+     "all_wall_open": {
+      "iou": 0.7330269101018981,
+      "precision": 0.7591854835273513,
+      "recall": 0.9551050607314577,
+      "f1": 0.8459498301256012
+     }
+    },
+    {
+     "plan": "image002",
+     "ink_wall": {
+      "iou": 0.916069865074198,
+      "precision": 0.9404884007698248,
+      "recall": 0.9724386930721384,
+      "f1": 0.9561967251530508
+     },
+     "all_wall": {
+      "iou": 0.7102959278865527,
+      "precision": 0.7344386646699452,
+      "recall": 0.9557672649349661,
+      "f1": 0.8306117278362227
+     },
+     "all_wall_open": {
+      "iou": 0.6075305129927906,
+      "precision": 0.6241949623473794,
+      "recall": 0.9579055069713376,
+      "f1": 0.7558556532301608
+     }
+    },
+    {
+     "plan": "image003",
+     "ink_wall": {
+      "iou": 0.8574615516619032,
+      "precision": 0.9254965829980201,
+      "recall": 0.9210375775450015,
+      "f1": 0.923261696474651
+     },
+     "all_wall": {
+      "iou": 0.674819516525228,
+      "precision": 0.6998335258521577,
+      "recall": 0.9496978680158349,
+      "f1": 0.8058414770867798
+     },
+     "all_wall_open": {
+      "iou": 0.5949558043741514,
+      "precision": 0.613461325854162,
+      "recall": 0.9517441839134438,
+      "f1": 0.7460467590919957
+     }
+    },
+    {
+     "plan": "image005",
+     "ink_wall": {
+      "iou": 0.8737922455855285,
+      "precision": 0.9569811662213553,
+      "recall": 0.9095174278745661,
+      "f1": 0.932645812409671
+     },
+     "all_wall": {
+      "iou": 0.8648411817843258,
+      "precision": 0.9128236097396433,
+      "recall": 0.9427027512961447,
+      "f1": 0.9275226118256618
+     },
+     "all_wall_open": {
+      "iou": 0.7478900028727856,
+      "precision": 0.7817280936165418,
+      "recall": 0.9452887196436673,
+      "f1": 0.8557632364091258
+     }
+    },
+    {
+     "plan": "image006",
+     "ink_wall": {
+      "iou": 0.8575545317504041,
+      "precision": 0.9398253046221624,
+      "recall": 0.9073759124204485,
+      "f1": 0.9233155927242862
+     },
+     "all_wall": {
+      "iou": 0.7116571902009048,
+      "precision": 0.7482168971909517,
+      "recall": 0.9357512380455195,
+      "f1": 0.8315417295882412
+     },
+     "all_wall_open": {
+      "iou": 0.6234804353796563,
+      "precision": 0.6501710857539078,
+      "recall": 0.938224610097231,
+      "f1": 0.7680787791370622
+     }
+    },
+    {
+     "plan": "image007",
+     "ink_wall": {
+      "iou": 0.8452681765244157,
+      "precision": 0.8827445220597219,
+      "recall": 0.9521761029863945,
+      "f1": 0.9161467013607617
+     },
+     "all_wall": {
+      "iou": 0.7865471946416248,
+      "precision": 0.8216715399788478,
+      "recall": 0.9484532671163582,
+      "f1": 0.8805221569300927
+     },
+     "all_wall_open": {
+      "iou": 0.6642749471229059,
+      "precision": 0.6876959277565785,
+      "recall": 0.9512306909202531,
+      "f1": 0.798275487197909
+     }
+    },
+    {
+     "plan": "image008",
+     "ink_wall": {
+      "iou": 0.8115735335663788,
+      "precision": 0.8342126807968707,
+      "recall": 0.967642833372564,
+      "f1": 0.8959874037999038
+     },
+     "all_wall": {
+      "iou": 0.624336927973455,
+      "precision": 0.6487550908048028,
+      "recall": 0.9431421617933324,
+      "f1": 0.7687283558250273
+     },
+     "all_wall_open": {
+      "iou": 0.5354208116216643,
+      "precision": 0.5524223591690797,
+      "recall": 0.9456437467812197,
+      "f1": 0.6974254973868295
+     }
+    },
+    {
+     "plan": "image014",
+     "ink_wall": {
+      "iou": 0.8652477452686357,
+      "precision": 0.9282715370061885,
+      "recall": 0.9272417886623683,
+      "f1": 0.9277563770961925
+     },
+     "all_wall": {
+      "iou": 0.863366587346161,
+      "precision": 0.9129837146566717,
+      "recall": 0.9407808952554391,
+      "f1": 0.9266738957424182
+     },
+     "all_wall_open": {
+      "iou": 0.7412884397353292,
+      "precision": 0.7762332149425241,
+      "recall": 0.9427470357548912,
+      "f1": 0.8514252122962499
+     }
+    },
+    {
+     "plan": "image021",
+     "ink_wall": {
+      "iou": 0.8493306593361205,
+      "precision": 0.917250676526273,
+      "recall": 0.9198081558609379,
+      "f1": 0.9185276359837309
+     },
+     "all_wall": {
+      "iou": 0.8294517062238841,
+      "precision": 0.8974208955559744,
+      "recall": 0.9163287740871874,
+      "f1": 0.9067762799116793
+     },
+     "all_wall_open": {
+      "iou": 0.7034443130893795,
+      "precision": 0.750215801856365,
+      "recall": 0.9185884120137775,
+      "f1": 0.8259081998560992
+     }
+    },
+    {
+     "plan": "image022",
+     "ink_wall": {
+      "iou": 0.9029315897430901,
+      "precision": 0.9307011244306284,
+      "recall": 0.9680122017466884,
+      "f1": 0.9489900683870539
+     },
+     "all_wall": {
+      "iou": 0.703318542912121,
+      "precision": 0.7427310760199365,
+      "recall": 0.9298446069469836,
+      "f1": 0.8258215068916879
+     },
+     "all_wall_open": {
+      "iou": 0.6157050771031735,
+      "precision": 0.644620199536543,
+      "recall": 0.9320940067399397,
+      "f1": 0.7621503278396353
+     }
+    },
+    {
+     "plan": "image023",
+     "ink_wall": {
+      "iou": 0.8651467933468787,
+      "precision": 0.9317692744985554,
+      "recall": 0.9236628257054486,
+      "f1": 0.9276983414205503
+     },
+     "all_wall": {
+      "iou": 0.8323707975083042,
+      "precision": 0.8746029204325967,
+      "recall": 0.9451691841078091,
+      "f1": 0.9085178596386488
+     },
+     "all_wall_open": {
+      "iou": 0.7050578030051368,
+      "precision": 0.733473122294228,
+      "recall": 0.9479149613264747,
+      "f1": 0.8270192385999863
+     }
+    },
+    {
+     "plan": "image024",
+     "ink_wall": {
+      "iou": 0.8930142080671307,
+      "precision": 0.9864457767871814,
+      "recall": 0.9041080020698338,
+      "f1": 0.9434838938466777
+     },
+     "all_wall": {
+      "iou": 0.7151311720361229,
+      "precision": 0.7493455814192087,
+      "recall": 0.9399847011651766,
+      "f1": 0.8339084306737343
+     },
+     "all_wall_open": {
+      "iou": 0.6110996567812863,
+      "precision": 0.6345863285765262,
+      "recall": 0.9428940175030271,
+      "f1": 0.7586118639019059
+     }
+    },
+    {
+     "plan": "image025",
+     "ink_wall": {
+      "iou": 0.9124571751288708,
+      "precision": 0.9713268245102279,
+      "recall": 0.9377148694866821,
+      "f1": 0.954224948924553
+     },
+     "all_wall": {
+      "iou": 0.8643051209744917,
+      "precision": 0.9092796981837517,
+      "recall": 0.9458704794892625,
+      "f1": 0.9272142325315402
+     },
+     "all_wall_open": {
+      "iou": 0.7413482082808452,
+      "precision": 0.7725703323707136,
+      "recall": 0.9483048106752644,
+      "f1": 0.8514646349942208
+     }
+    },
+    {
+     "plan": "image026",
+     "ink_wall": {
+      "iou": 0.9346320749590504,
+      "precision": 0.9576977993787511,
+      "recall": 0.9748783390958631,
+      "f1": 0.9662117020145379
+     },
+     "all_wall": {
+      "iou": 0.7349738435827633,
+      "precision": 0.7783145338133555,
+      "recall": 0.9295710235068142,
+      "f1": 0.8472448691964419
+     },
+     "all_wall_open": {
+      "iou": 0.6383374955272177,
+      "precision": 0.6694291305425143,
+      "recall": 0.9321755462841629,
+      "f1": 0.7792503037621079
+     }
+    },
+    {
+     "plan": "image027",
+     "ink_wall": {
+      "iou": 0.928042578219603,
+      "precision": 0.9757846935496584,
+      "recall": 0.949919729914772,
+      "f1": 0.9626785100115144
+     },
+     "all_wall": {
+      "iou": 0.8704533837164912,
+      "precision": 0.9142302407226437,
+      "recall": 0.9478581056182673,
+      "f1": 0.9307405266491559
+     },
+     "all_wall_open": {
+      "iou": 0.7387580839083959,
+      "precision": 0.7681834096686317,
+      "recall": 0.9507053219200426,
+      "f1": 0.8497537302576434
+     }
+    },
+    {
+     "plan": "image028",
+     "ink_wall": {
+      "iou": 0.9576645519429025,
+      "precision": 0.9754209257337173,
+      "recall": 0.9813460428906929,
+      "f1": 0.9783745136442905
+     },
+     "all_wall": {
+      "iou": 0.7172098188373872,
+      "precision": 0.7437267993279193,
+      "recall": 0.9526419186594649,
+      "f1": 0.8353199602864653
+     },
+     "all_wall_open": {
+      "iou": 0.6198632837779671,
+      "precision": 0.6378838021581263,
+      "recall": 0.9564112448157832,
+      "f1": 0.7653279014168102
+     }
+    },
+    {
+     "plan": "image029",
+     "ink_wall": {
+      "iou": 0.8970038046467957,
+      "precision": 0.9600737365828396,
+      "recall": 0.931761678957682,
+      "f1": 0.9457058572571597
+     },
+     "all_wall": {
+      "iou": 0.8376130379377581,
+      "precision": 0.9024050350251834,
+      "recall": 0.9210487441491405,
+      "f1": 0.9116315792771699
+     },
+     "all_wall_open": {
+      "iou": 0.7202189929178393,
+      "precision": 0.7658921095985028,
+      "recall": 0.923531886217225,
+      "f1": 0.8373573316920565
+     }
+    },
+    {
+     "plan": "image030",
+     "ink_wall": {
+      "iou": 0.9586995819454966,
+      "precision": 0.9805557377586829,
+      "recall": 0.9772784846330481,
+      "f1": 0.9789143682700533
+     },
+     "all_wall": {
+      "iou": 0.7242570073283203,
+      "precision": 0.7494864587373324,
+      "recall": 0.9555858826323573,
+      "f1": 0.8400801089978259
+     },
+     "all_wall_open": {
+      "iou": 0.6344472691613665,
+      "precision": 0.6528877149138763,
+      "recall": 0.9573792210250139,
+      "f1": 0.7763447388387157
+     }
+    },
+    {
+     "plan": "p1",
+     "ink_wall": {
+      "iou": 0.7939136272096666,
+      "precision": 0.9710349860876705,
+      "recall": 0.8131708621414111,
+      "f1": 0.8851191218660346
+     },
+     "all_wall": {
+      "iou": 0.8154710832618324,
+      "precision": 0.9504431930099245,
+      "recall": 0.8516840609357604,
+      "f1": 0.8983575566477066
+     },
+     "all_wall_open": {
+      "iou": 0.6556395562361843,
+      "precision": 0.7365978980147917,
+      "recall": 0.8564316554576971,
+      "f1": 0.7920076006478965
+     }
+    },
+    {
+     "plan": "p2",
+     "ink_wall": {
+      "iou": 0.769910682137589,
+      "precision": 0.9537423383499756,
+      "recall": 0.7997755845660095,
+      "f1": 0.8699994750104999
+     },
+     "all_wall": {
+      "iou": 0.7690692555172998,
+      "precision": 0.8775122041277215,
+      "recall": 0.8615581765910988,
+      "f1": 0.8694620101714599
+     },
+     "all_wall_open": {
+      "iou": 0.6551160061733906,
+      "precision": 0.7289878470682161,
+      "recall": 0.8660391356765279,
+      "f1": 0.7916254857422488
+     }
+    },
+    {
+     "plan": "p3",
+     "ink_wall": {
+      "iou": 0.7198184110276035,
+      "precision": 0.9650073882526783,
+      "recall": 0.7391104446362131,
+      "f1": 0.8370865277544122
+     },
+     "all_wall": {
+      "iou": 0.792544231046411,
+      "precision": 0.9744423984826039,
+      "recall": 0.8093684021692632,
+      "f1": 0.884267419815641
+     },
+     "all_wall_open": {
+      "iou": 0.6961285823943373,
+      "precision": 0.821994201855683,
+      "recall": 0.8196972415030289,
+      "f1": 0.8208441147918732
+     }
+    },
+    {
+     "plan": "p4",
+     "ink_wall": {
+      "iou": 0.712422453608811,
+      "precision": 0.9705592166499125,
+      "recall": 0.7281583229167394,
+      "f1": 0.8320639011797939
+     },
+     "all_wall": {
+      "iou": 0.7974664441245966,
+      "precision": 0.9772715980545327,
+      "recall": 0.8125362899246547,
+      "f1": 0.8873227611355818
+     },
+     "all_wall_open": {
+      "iou": 0.6978679318997739,
+      "precision": 0.8201180025903008,
+      "recall": 0.8239952998092842,
+      "f1": 0.8220520793026787
+     }
+    }
+   ]
+  }
+ },
+ "best_on_validation": "the last weights"
+}

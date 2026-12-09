@@ -114,3 +114,32 @@ commit. (Exploratory status: on CVC-FP ink pixels C1 currently fails by 0.3 poin
 **Erratum, 5 Dec 2026.** The clock times written inside A1 ("about 16:00 UTC") and A2 ("about 19:00 UTC") are wrong. The
 commit times are the record: A1 at 15:13 UTC (commit 18bf71c), A2 at 17:00 UTC (commit a02de0a). Both still precede the
 results they concern.
+
+**A3, 9 Dec 2026, after the confirmatory results below were read.** This records results and additions; it changes
+no claim, falsifier or test set above.
+- *Runs now in `results/`:* S seeds 0-4; R-10 / R-50 / R-200 seeds 1-5; R-1000 and R-all seeds 1-3; FT-10 / FT-50 /
+  FT-200 seeds 1-4; M seeds 1-3; R-200 for 8 h seeds 1-2; the ResNet-34 encoder for R-200 and R-all (seeds 1-2) and
+  S (seed 1); the four ablations, seed 1 each. Floor Plan CIS and MLSTRUCT-FP are scored for every run listed.
+  Not run yet: FT seed 5, ablation seed 2, the volume curve, S seed 2 and FT-50 on the ResNet-34 encoder. They are added as they land, whichever
+  way they come out.
+- *Verdicts by the rules above* (computed by `analysis/stats.py`): **C1 holds** on all three home metrics.
+  **C2(a) is falsified**: S leads every real arm on WAFFLE, but trails R-1000 on Floor Plan CIS and R-all on
+  MLSTRUCT-FP (two of three sets). **C2(b) is falsified, narrowly**: on WAFFLE, S's seed range (3.9 points over 5
+  seeds) is below R-50's (16.8) and R-200's (26.2) but not R-1000's (3.7 over 3 seeds). The claim as written
+  compares ranges over different numbers of seeds, and a range grows with the number of seeds; that is a flaw of
+  the claim, disclosed here, and the verdict stands as written. **C3 holds** (FT-k above R-k on CubiCasa5K and
+  WAFFLE for k = 10, 50 and 200). **C4**: switching off lookalike clutter or style variety lowers every score,
+  most of all at home; switching off scan damage changes little; plan sheets only is slightly better everywhere.
+- *What a seed means.* For an R-k arm a seed changes the starting weights AND which k plans are drawn; for S it
+  changes only the starting weights and the order of the same 50,000 sheets. The seed ranges in C2(b) therefore
+  mix weight noise with data-sample noise on the real side only. This was not stated at `prereg-v1`.
+- *Not pre-registered, added after reading results:* (1) a two-level bootstrap of the POOLED wall IoU difference,
+  S minus arm, resampling test images (paired) and seeds within each arm, for the out-of-domain sets
+  (`two_level_posthoc` in `analysis/summary.json`); (2) the third and fourth out-of-domain comparisons against the
+  R-200 8 h control and the ResNet-34 arms; (3) the `home_vs_away.png` chart; (4) the same two-level bootstrap
+  on the ResNet-34 encoder, S (ResNet-34) minus each real arm on that encoder (`two_level_posthoc_rn34`). They are
+  reported as exploratory. Each bootstrap draws from its own generator, seeded from 20261205 and the comparison's
+  name, so adding a run does not move any other interval; the intervals in this commit replace those of earlier
+  drafts (never pushed), which shared one generator.
+- *Infrastructure:* one scoring run read a weights file before its download had finished and failed on a corrupt
+  archive; it was scored again from the complete file. No training run was re-launched.

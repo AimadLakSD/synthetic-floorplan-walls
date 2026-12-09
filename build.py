@@ -1,12 +1,13 @@
 """Build synthetic wall pages.
 
-    python build.py OUT --n 200 --seed0 0 [--workers 4] [--look NAME] [--thumbs]
+    python build.py OUT --n 200 --seed0 0 [--workers 4] [--look NAME] [--thumbs] [--ablate NAME ...]
 
 Writes, for page seed s: OUT/pages/s.jpg (the sheet), OUT/pages/s_lab.png (classes, render.CLASSES),
 OUT/pages/s_kind.png (lookalikes, clutter.KIND), and one JSON line per page in OUT/index.jsonl.
 With --thumbs also OUT/thumbs/s.jpg (360 px) for the review page.
 Page s is drawn from np.random.default_rng(s) alone, so the same seed gives the same page on the same kind of
 machine (lettering depends on the fonts installed). A page that fails is logged and skipped, never retried.
+--ablate (repeatable): no-clutter, one-look, no-damage, plan-only (page.ABLATIONS); the index then carries "ablate".
 """
 import argparse
 import json
@@ -31,7 +32,7 @@ def one(s):
     t0 = time.time()
     try:
         rng = np.random.default_rng(s)
-        img, lab, kind, meta = page.make_page(rng, look=a.look)
+        img, lab, kind, meta = page.make_page(rng, look=a.look, ablate=a.ablate)
     except Exception as e:
         return {"seed": s, "error": f"{type(e).__name__}: {e}", "trace": traceback.format_exc()[-600:]}
     out = Path(a.out)
@@ -64,6 +65,7 @@ def main():
     ap.add_argument("--thumbs", action="store_true")
     ap.add_argument("--quality", type=int, default=93)
     ap.add_argument("--no-kind", action="store_true")           # training sets: skip the lookalike map
+    ap.add_argument("--ablate", action="append", default=[], choices=page.ABLATIONS)
     a = ap.parse_args()
     out = Path(a.out)
     (out / "pages").mkdir(parents=True, exist_ok=True)

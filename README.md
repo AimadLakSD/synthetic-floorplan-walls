@@ -5,15 +5,26 @@ pretrained weights. This repository holds the drawing generator, the training co
 and a controlled comparison with the same network trained on real, hand-labelled plans.
 
 The question behind it: how many labelled real plans is the generator worth? The controlled answer (same
-network, same training, only the data changed; two seeds for the generated-only model, one per real-data size):
+network, same training, only the data changed; 5 seeds of the generated-only model, 3 to 5 per real-data arm;
+claims fixed in advance in [`PREREG.md`](PREREG.md)), interim as of 9 Dec 2026:
 
-- **On CubiCasa5K and CVC-FP, 50,000 generated sheets are worth about 10 to 50 real plans.** Trained on 10 real
-  CubiCasa5K plans, the network lands below or level with the generated-only model depending on which 10 plans it
-  gets; trained on 50, it scores above it.
-- **On WAFFLE, plans collected from the internet, the generated-only model is ahead of every real-data run**:
-  10, 50, 200, 1,000 and all 4,199 plans.
-- **Real data levels off.** Going from 1,000 to all 4,199 real plans adds 0.6 points on CubiCasa5K and about
-  1 point on CVC-FP.
+- **At home, 50,000 generated sheets are worth about 19 real plans** (interval 14 to 23): on the CubiCasa5K
+  test split, that is where the same network trained on real CubiCasa5K plans catches up.
+- **Away from home, it depends on the set.** On WAFFLE (plans collected from the internet) the generated-only
+  model beats every real-data arm, all 4,199 plans included: 68.0 against 57.9. On Floor Plan CIS it is level
+  with all real plans (70.2 against 70.9) and worth about 680 of them. On MLSTRUCT-FP it is worth about 125 and
+  loses to 1,000 or more (46.2 against 51.8). The pre-registered claim that it would lead everywhere away from
+  home is **falsified**.
+- **Generated first, then a few real plans, is the best recipe tried.** Fine-tuning the generated-only model on
+  10, 50 or 200 real plans beats the same number of real plans alone, at home and on WAFFLE (pre-registered,
+  holds). Half generated and half real pages scores 79.3 at home and 69.9 on WAFFLE.
+- **Real-only runs are unstable away from home.** With 200 real plans, five seeds scored between 40.9 and 67.0
+  on WAFFLE while staying within 1.1 points of each other at home. The generated-only seeds span 3.9 points.
+- **An ImageNet-pretrained encoder does not change the picture.** On a pretrained ResNet-34, the generated-only
+  model (one seed) scores 71.8 on WAFFLE against 61.1 for all real plans, and 71.0 against 73.3 on Floor Plan CIS;
+  two seeds of 200 real plans land 14.7 points apart on WAFFLE (52.9 and 67.6).
+- **What carries it: clutter and style variety.** A generator without lookalike clutter, or with one wall style,
+  loses up to 44 points; without scan damage it loses almost nothing (one seed each, exploratory).
 
 ![A U.S. Army standard design floor plan with predicted walls tinted red and door and window openings tinted blue](examples/us_army_standard_design_walls.jpg)
 <sub>A U.S. Army Corps of Engineers standard design floor plan (US federal work, rendered at 300 dpi), read by the
@@ -28,8 +39,10 @@ runs are marked in broken pieces (zoomed under "Limits").</sub>
   sheet comes with an exact label image.
 - **`train/train_walls.py`** trains a residual U-Net (28.9 M weights) on those sheets from scratch.
 - **`predict.py`** marks walls and openings on any plan image.
-- **`train/rescore.py`, `train/baseline_eval.py`, `train/waffle_eval.py`** score a model on three public
-  benchmarks with one pipeline, and score the public CubiCasa5K model the same way.
+- **`train/rescore.py`, `train/baseline_eval.py`, `train/waffle_eval.py`, `train/extra_eval.py`** score a model
+  on five public benchmarks with one pipeline, and score the public CubiCasa5K model the same way.
+- **`train/arm.py`** runs one arm of the controlled comparison (generated, real, fine-tuned, mixed; optional
+  ResNet-34 encoder); **`build.py --ablate`** switches one generator ingredient off.
 
 ![Three synthetic sheets, each shown beside its label image](examples/synthetic_sheets.jpg)
 <sub>Three generated sheets (left) and their labels (right): wall red, window blue, door green, column purple,
@@ -44,100 +57,194 @@ often each is drawn, and not how well the model reads them.</sub>
 
 ## Results
 
-Three models, one scoring pipeline:
+Interim, 9 December 2026. The claims were fixed in advance in [`PREREG.md`](PREREG.md) (tag `prereg-v1`, 5 Dec);
+amendment A3 records what came in since and what was added after reading it. Every number below is printed by
+`analysis/stats.py` into [`analysis/summary.md`](analysis/summary.md) from the files in `results/`.
 
-- **Generated sheets only**: this repository's model (run 2), trained 8 hours on one T4 on 49,791 generated
-  sheets.
-- **Same network, all real plans**: the controlled arm R-all. The same U-Net, training loop, augmentation,
-  reading and scoring, trained 8 hours on one T4 (the same budget as the generated-only model) on all 4,199
-  usable plans of the CubiCasa5K training split, labelled by the dataset's own loader. Seed 1. Scored on its
-  final weights, as the generated-only model is.
+The models, all scored by one pipeline on their final weights:
+
+- **Generated sheets only (S)**: the U-Net trained 8 hours on one T4 on 49,791 generated sheets. Five seeds;
+  seed 0 is the released weights.
+- **Same network, real plans (R-k)**: the same U-Net, loop, augmentation, reading and scoring, trained on k real
+  CubiCasa5K training plans, k = 10, 50, 200, 1,000 and all 4,199, for 1, 1.5, 3, 6 and 8 hours (fixed in advance
+  by size). Five seeds for k up to 200, three above. A seed draws a different set of k plans.
+- **Generated, then real (FT-k)**: S's weights fine-tuned on k real plans; and **half and half (M)**: every
+  batch half generated, half real (all plans). Four and three seeds.
 - **Public CubiCasa model**: the pretrained model from the
-  [CubiCasa5K repository](https://github.com/CubiCasa/CubiCasa5k), a different, larger network trained by its
-  authors on all 4,200 training plans. I used its raw segmentation with their four-rotation averaging and no
-  polygon post-processing.
+  [CubiCasa5K repository](https://github.com/CubiCasa/CubiCasa5k), a different, larger network, raw segmentation
+  with its four-rotation averaging. A reference only.
 
-| Test set | Metric | Generated sheets only (seed 0) | Same network, all 4,199 real plans | Public CubiCasa model |
+The six test sets: CubiCasa5K test (home of the real-data arms), CVC-FP (122 Spanish plans), and three sets no arm
+trained on: WAFFLE (110 plans of buildings worldwide, from Wikimedia Commons), Floor Plan CIS (500 real-estate
+plans) and MLSTRUCT-FP (239 floors of Chilean multi-unit buildings, every 4th floor, resampled to 50 px per metre).
+
+| Test set | Metric | Generated sheets only (5 seeds) | Same network, all 4,199 real plans (3 seeds) | Public CubiCasa model |
 |---|---|---|---|---|
-| CubiCasa5K test, 400 plans (home set of both real-data models) | wall IoU, pooled | 71.4 | **81.9** | 74.4 (its paper reports 73.0) |
-| Same, scored at the original image size | wall IoU, pooled | 69.4 | **79.1** | 72.3 |
-| CVC-FP, 122 plans, ink pixels only | Jaccard, mean per plan | 87.6 | **92.5** | 85.1 (86.1 with its openings cut out) |
-| CVC-FP, all pixels | wall IoU, mean / pooled | 82.9 / 84.0 | **85.6 / 83.6** | 62.2 / 58.3 (72.9 / 65.5 with its openings cut out) |
-| WAFFLE, 110 plans collected from the internet | wall IoU, pooled | **67.9** | 59.9 | 49.9 (the WAFFLE paper reports 48.8) |
-| Same | wall IoU, mean per image | **59.4** | 49.3 | 43.4 |
+| CubiCasa5K test, 400 plans | wall IoU, pooled | 71.3 | **82.0** | 74.4 (its paper reports 73.0) |
+| Same, scored at the original image size | wall IoU, pooled | 69.2 | **79.2** | 72.3 |
+| CVC-FP, 122 plans, ink pixels only | Jaccard, mean per plan | 87.1 | **92.0** | 85.1 (86.1 with its openings cut out) |
+| CVC-FP, all pixels | wall IoU, mean per plan | 82.4 | **85.4** | 62.2 (72.9 with its openings cut out) |
+| WAFFLE, 110 plans | wall IoU, pooled | **68.0** | 57.9 | 49.9 (the WAFFLE paper reports 48.8) |
+| Same | wall IoU, mean per image | **59.1** | 48.4 | 43.4 |
+| Floor Plan CIS, 500 plans | wall IoU, pooled | 70.2 | 70.9 | not scored |
+| MLSTRUCT-FP, 239 floors | wall IoU, pooled | 46.2 | **51.8** | not scored |
 
-![Bar chart of the three models on five scores: the all-real-plans model is highest on CubiCasa5K and CVC-FP, the generated-only model is highest on both WAFFLE scores](examples/scores_by_test_set.png)
-<sub>The table above as bars (the blue bar is the mean of the two generated-only seeds). Compare the blue and
-orange bars: same network, loop and 8-hour budget, only the training data differs. The grey bar is a different
-network and is there for scale. It does not show run-to-run spread of the real-data arm (one seed).</sub>
-
-Read it this way:
-
-- **Real plans win at home.** On the CubiCasa5K test split, the same network trained on all its real training
-  plans scores 81.9 against 71.4 for the generated-only model.
-- **Real plans also win on CVC-FP**, a set neither model trained on: 92.5 against 87.6 on ink pixels, 85.6
-  against 82.9 on all pixels per plan (pooled, 83.6 against 84.0: level).
-- **Generated sheets win on WAFFLE**: 67.9 against 59.9 pooled, 59.4 against 49.3 per image.
-- **The earlier lead on CVC-FP was against the public model, not against real data.** Before this arm, the
-  generated-only model led the public CubiCasa model on CVC-FP and WAFFLE. That comparison mixed a change of
-  data with a change of network. With the network and budget held fixed, only the WAFFLE lead survives.
-- The scoring reproduces the public model's published figure to within 1.4 points (74.4 against 73.0), and its
-  WAFFLE figure to within 1.1 (49.9 against 48.8).
+![Bar chart of the three models on six test sets: the all-real-plans model is highest everywhere except WAFFLE, where the generated-only model leads; on Floor Plan CIS the two are within a point](examples/scores_by_test_set.png)
+<sub>The table above as bars: blue is the mean of 5 generated-only seeds, orange the mean of 3 seeds of the same
+network on all real plans (same loop and 8-hour budget; only the data differs), grey a different network shown for
+scale. It does not show seed spread; that is in the next chart.</sub>
 
 ### How many real plans the generator is worth
 
-The same network, trained on 10, 50, 200, 1,000 and all 4,199 real CubiCasa5K training plans (budgets fixed in
-advance: 1, 1.5, 3, 6 and 8 hours), against the generated-only model:
+Mean over seeds, wall IoU (CVC-FP mean per plan, the rest pooled). Seed-by-seed minimum and maximum are in
+`analysis/summary.md`.
 
-Mean of the seeds run so far, with seed 1 and seed 2 in brackets.
+| Training data | Seeds | CubiCasa5K test | CVC-FP ink | CVC-FP all px | WAFFLE | Floor Plan CIS | MLSTRUCT-FP |
+|---|---|---|---|---|---|---|---|
+| 10 real plans | 5 | 69.0 | 85.6 | 77.3 | 41.8 | 49.4 | 37.8 |
+| 50 real plans | 5 | 74.9 | 90.4 | 82.2 | 53.3 | 57.1 | 43.9 |
+| 200 real plans | 5 | 79.0 | 91.0 | 83.5 | 54.6 | 63.6 | 47.4 |
+| 1,000 real plans | 3 | 81.4 | 91.7 | 84.6 | 57.3 | **72.2** | 50.2 |
+| all 4,199 real plans | 3 | **82.0** | **92.0** | **85.4** | 57.9 | 70.9 | **51.8** |
+| **50,000 generated sheets** | 5 | 71.3 | 87.1 | 82.4 | 68.0 | 70.2 | 46.2 |
+| generated, then 10 real | 4 | 74.5 | 88.7 | 81.8 | 62.5 | 64.0 | 44.5 |
+| generated, then 50 real | 4 | 76.9 | 91.4 | 83.7 | 67.0 | 67.2 | 49.6 |
+| generated, then 200 real | 4 | 79.1 | 91.4 | 83.8 | 65.7 | 68.0 | 51.0 |
+| half generated, half real (all) | 3 | 79.3 | 91.0 | 84.9 | **69.9** | 71.6 | 50.6 |
 
-| Real plans | CubiCasa5K test | CVC-FP, ink pixels | CVC-FP, all pixels | WAFFLE, pooled |
+How many real plans the 50,000 generated sheets match (log-linear interpolation between the real-data means;
+interval from resampling seeds):
+
+| CubiCasa5K test | CVC-FP ink | CVC-FP all px | WAFFLE | Floor Plan CIS | MLSTRUCT-FP |
+|---|---|---|---|---|---|
+| 18.7 (14.2 to 22.8) | 16.8 (10.6 to 24.6) | 59.9 (39.6 to 110.9) | more than all 4,199 | 684 (466 to 881) | 125 (35 to 322) |
+
+![Six small charts, one per test set: score against the number of real training plans on a log scale, with the generated-only model as a dashed line and the fine-tuned models as diamonds](examples/real_data_curve.png)
+<sub>Score against the number of real training plans, one panel per test set. Orange: real plans only (large
+dots the mean, small dots single seeds). Dashed blue: generated sheets only, with the band spanning its five
+seeds. Diamonds: generated sheets, then fine-tuned on that many real plans. Read where the orange line crosses the
+dashed one. It does not show training budgets, which grow with the number of plans (1 to 8 hours).</sub>
+
+Read it this way:
+
+- **At home the generator is worth about 19 real plans.** Ten real plans fall below it, fifty rise above it.
+- **Away from home it is worth far more, and how much depends on the set**: about 125 plans on MLSTRUCT-FP,
+  about 680 on Floor Plan CIS, and more than all 4,199 on WAFFLE.
+- **Generated first, then a few real plans** beats the same real plans alone at home and away. At 50 plans it
+  gains 2.0 points at home and 13.7 on WAFFLE.
+- **Half and half** is the best on WAFFLE (69.9), within 2.7 points of the best at home, and close to the best on
+  the other two away sets.
+
+### Home score does not predict away score
+
+![Scatter plot: CubiCasa5K test score against WAFFLE score, one dot per run; the real-only runs scatter around a fitted line, the generated-only, fine-tuned and mixed runs all sit above it](examples/home_vs_away.png)
+<sub>One dot per run (41 runs). The dotted line is fitted on the 21 real-only runs. The generated-only runs sit
+19.4 to 22.9 points above it, the mixed runs 14.3 to 15.4, the fine-tuned runs 5.9 to 19.2. WAFFLE only; the same
+view for the other two away sets is in `analysis/summary.json`.</sub>
+
+The real-only runs are the unstable ones. With 200 real plans, five seeds land within 1.1 points of each other at
+home (78.4 to 79.5) and between 40.9 and 67.0 on WAFFLE. With 50 plans: 45.0 to 61.8. The five generated-only
+seeds span 3.9 points on WAFFLE (65.7 to 69.5). Part of the real-data spread is which plans a seed draws, not only
+the starting weights (see "What this does not check").
+
+### Is the WAFFLE lead larger than the noise?
+
+Not pre-registered (amendment A3): the pooled wall IoU difference, generated only minus each arm, with a 95%
+interval from resampling the test images (paired) and the seeds of each arm together.
+
+| Generated only minus | WAFFLE | Floor Plan CIS | MLSTRUCT-FP |
+|---|---|---|---|
+| 200 real plans | +13.4 (+1.3 to +27.2) | +6.6 (+3.2 to +10.2) | -1.2 (-4.1 to +1.4) |
+| 1,000 real plans | +10.7 (+2.7 to +18.4) | -2.0 (-4.3 to -0.2) | -4.0 (-7.7 to -1.0) |
+| all 4,199 real plans | +10.1 (+3.0 to +17.0) | -0.8 (-3.4 to +1.5) | -5.6 (-8.2 to -3.2) |
+| half and half | -1.9 (-6.0 to +2.1) | -1.4 (-3.5 to +0.7) | -4.4 (-6.8 to -2.5) |
+
+On WAFFLE the lead over every real-data arm stays above zero. On Floor Plan CIS the generated-only model is level
+with all real plans and behind 1,000. On MLSTRUCT-FP it is behind 1,000 and all 4,199.
+
+### Two controls
+
+- **Training time.** R-200 trained for 8 hours instead of 3 (two seeds): 81.5 at home (from 79.0), 70.4 on Floor
+  Plan CIS (from 63.6), 49.5 on MLSTRUCT-FP, and 53.1 on WAFFLE, its two seeds at 42.8 and 63.4. The longer
+  budget lifts the home score and CIS; it does not lift WAFFLE or calm its seeds.
+- **A pretrained encoder.** The same decoder on an ImageNet-pretrained ResNet-34, budgets as in the main arms
+  (200 real plans 3 hours, the other two 8 hours); mean over seeds, lowest and highest seed in brackets:
+
+  | ResNet-34 encoder | Seeds | CubiCasa5K test | WAFFLE | Floor Plan CIS | MLSTRUCT-FP |
+  |---|---|---|---|---|---|
+  | 200 real plans | 2 | 81.1 | 60.2 (52.9, 67.6) | 72.1 (69.8, 74.4) | 50.8 (49.5, 52.1) |
+  | all 4,199 real plans | 2 | 82.7 | 61.1 (59.9, 62.4) | 73.3 (72.3, 74.4) | 53.6 (52.8, 54.3) |
+  | 50,000 generated sheets | 1 | 73.9 | 71.8 | 71.0 | 51.9 |
+
+  Pretraining lifts the generated-only model on every set (against the mean of its five random-start seeds: +2.6
+  at home, +3.8 on WAFFLE, +0.8 on CIS, +5.7 on MLSTRUCT-FP) and leaves the comparison as it was. It leads both
+  pretrained real arms on WAFFLE, by 11.5 points over 200 plans (interval +1.2 to +23.7) and 10.6 over all of them
+  (+5.9 to +15.2); it trails all real plans on CIS by 2.3 (-4.0 to -0.8); on MLSTRUCT-FP it sits between 200
+  plans (+1.1, -0.8 to +3.2) and all of them (-1.6, -3.2 to 0.0). On the home-versus-away chart above it would
+  sit 22.3 points over the real-only line, as the random-start seeds do (19.4 to 22.9). The two pretrained
+  200-plan seeds land 14.7 points apart on WAFFLE: pretraining does not calm the real-only seeds. Post hoc; with
+  one generated-only seed, the intervals resample the test images and the real-arm seeds only.
+
+### What carries it: the generator, one ingredient off at a time
+
+Each row is a new set of 50,000 sheets from the same seeds with one ingredient switched off, then one 8-hour run
+(one seed each; exploratory, C4).
+
+| Generator | CubiCasa5K test | WAFFLE | Floor Plan CIS | MLSTRUCT-FP |
 |---|---|---|---|---|
-| 10 | 69.0 (66.8, 71.1) | 87.8 (86.0, 89.5) | 78.5 (74.1, 82.8) | 44.6 (46.0, 43.1) |
-| 50 | 74.8 (74.7, 74.8) | 90.7 (90.7, 90.7) | 82.4 (82.9, 81.8) | 58.4 (61.8, 54.9) |
-| 200 | 79.0 (78.6, 79.4) | 91.1 (91.8, 90.3) | 83.9 (85.0, 82.7) | 56.5 (67.1, 45.9) |
-| 1,000 (seed 1) | 81.3 | 91.4 | 85.0 | 59.3 |
-| 4,199, all (seed 1) | 81.9 | 92.5 | 85.6 | 59.9 |
-| Generated sheets only, mean of 2 seeds (seed 0, seed 1) | 71.1 (71.4, 70.8) | 87.4 (87.6, 87.1) | 82.4 (82.9, 82.0) | **67.9** (67.9, 67.9) |
+| Full (mean of 5 seeds) | 71.3 | 68.0 | 70.2 | 46.2 |
+| No lookalike clutter | 50.8 | 61.0 | 51.2 | 29.0 |
+| One wall style | 33.9 | 64.7 | 48.1 | 2.4 |
+| No print or scan damage | 70.5 | 68.3 | 66.2 | 48.7 |
+| Plan sheets only (no construction or services sheets) | 72.3 | 70.0 | 74.0 | 48.3 |
 
-![Four small charts, one per test set: score against the number of real training plans on a log scale, with the generated-only model as a dashed line](examples/real_data_curve.png)
-<sub>Score against the number of real training plans, one panel per test set; the dashed line is the
-generated-only model. Read where the orange line crosses it: between 10 and 50 plans on CubiCasa5K and CVC-FP;
-never on WAFFLE. Large dots are the mean of the seeds run so far, small dots single seeds; the band around the
-dashed line is the spread of the two generated-only seeds.</sub>
+- **Clutter and style variety carry it.** Without the things that look like walls but are not, the model loses
+  7 to 29 points; with one wall style it collapses on MLSTRUCT-FP (2.4) and at home (33.9).
+- **Scan damage barely matters** on these sets (within 4 points either way).
+- **The construction and services sheets cost a little here.** Without them the model is 0.2 to 3.8 points
+  better on every set. These benchmarks are simple plans; the denser sheets were meant for a kind of drawing no public
+  benchmark covers.
 
-On WAFFLE the real-data runs are also unstable from seed to seed: with 200 real plans one seed scored 67.1 and the
-other 45.9. The two generated-only seeds scored 67.9 and 67.9.
+### The pre-registered claims
 
-Every number above, with per-plan detail, is in `results/` (`arm_R<k>_s1.json` and `arm_R<k>_s1_waffle.json`
-for the real-data arms).
+| Claim | What it said | Status |
+|---|---|---|
+| C1 | At home, S lies between R-10 and R-200 | **Holds** on CubiCasa5K and both CVC-FP metrics |
+| C2(a) | Away from home, S beats every R-k | **Falsified**: holds on WAFFLE, fails on Floor Plan CIS and MLSTRUCT-FP |
+| C2(b) | S's seed spread on WAFFLE is below R-50's, R-200's and R-1000's | **Falsified, narrowly**: 3.9 points against 16.8, 26.2 and 3.7 (R-1000 has 3 seeds, S has 5) |
+| C3 | FT-k beats R-k at home and on WAFFLE, k = 10, 50, 200 | **Holds** for all three |
+| C4 | Which ingredient matters most (no threshold) | Clutter and style variety; scan damage little |
 
 ### What this does not check
 
-- **Seeds.** The generated-only model was trained twice (seeds 0 and 1: within 1 point of each other on every
-  score). Each real-data arm was trained once so far, so its
-  run-to-run spread is unknown; the two generated-only seeds suggest about 1 point.
-- **Budgets.** The generated-only model and the all-plans arm both trained for 8 hours (23,566 and 25,426
-  steps). Smaller real-data arms had shorter budgets (1 to 6 hours), fixed in advance by size. No budget was
-  tuned.
-- **Two label conversions on CubiCasa5K.** The generated-only model's CubiCasa score comes from the training
-  notebook's own label conversion; the arm's from the dataset's official loader. The two label sets agree at
-  99.5 IoU on the test split (`results/run2_official_labels.json`). The original-size row uses the official
-  labels for all three models.
-- **Why WAFFLE goes the other way.** "Least like CubiCasa" is a judgement by eye (churches, castles, houses and
-  stations from Wikimedia Commons, in many drawing styles), not a measured distance. One seed per side cannot rule out run-to-run spread as
-  part of the gap.
-- **The public model is a different network.** It is a larger multi-task network with pretrained weights and its
-  own training schedule, so it is a reference, not part of the controlled comparison.
-- **The public model was fed shrunken images** where a page would not fit in memory: 49 of the 400 CubiCasa test
-  plans and 113 of the 122 CVC-FP plans were reduced to 4 megapixels for its forward pass. That costs it on thin
-  walls.
-- **The CubiCasa test split is scored by every arm**, and I have seen three of its pictures. The first training
-  run had a bug (below), so the protocol was run again. No setting or weight was chosen from a test score: every
-  arm is scored on its final weights.
-- **Construction-document sheets.** The three benchmarks are mostly marketing-style plans. The generator is aimed
-  at denser production sheets, and I know of no public benchmark with wall labels for those. I checked a private
-  set of production drawings; it cannot be shown and is not reported here.
+- **What a seed means.** A seed of a real-data arm changes the starting weights and which plans are drawn. A
+  seed of the generated-only arm changes only the weights and the order of the same 50,000 sheets. The spreads
+  compare those two different things.
+- **Budgets.** The real-data arms below all plans trained for less time (1 to 6 hours), fixed in advance by
+  size. The R-200 8-hour control shows the budget matters at home and on CIS. The other small arms have no such
+  control yet.
+- **Pretraining.** Every main arm starts from random weights. The ResNet-34 check (above) has one generated-only
+  seed and no fine-tuned arm.
+- **Ablations: one seed each.** Seed-to-seed spread for S is about 4 points on WAFFLE, so the small ablation
+  differences (scan damage, plan sheets only) are within noise.
+- **Significance is post hoc.** The intervals in "Is the WAFFLE lead larger than the noise?" were added after the
+  results were read.
+- **Why WAFFLE differs.** "Least like CubiCasa" is a judgement by eye (churches, castles, houses and stations in
+  many drawing styles), not a measured distance.
+- **Labels of the away sets.** MLSTRUCT-FP wall rectangles stop at doors and windows and some light partitions
+  carry none, so its precision is a lower bound (recall is in the result files). Floor Plan CIS walls have openings
+  cut out; all 500 plans are scored, its own train / valid / test split is in the result files.
+- **Two label conversions on CubiCasa5K.** Seed 0's CubiCasa score comes from the training notebook's own label
+  conversion; every other run's from the dataset's official loader. The two label sets agree at 99.5 IoU on the
+  test split (`results/run2_official_labels.json`).
+- **The public model is a different network**, fed shrunken images where a page would not fit in memory (49 of
+  the 400 CubiCasa test plans and 113 of the 122 CVC-FP plans, reduced to 4 megapixels). It is a reference, not
+  part of the controlled comparison.
+- **The CubiCasa test split is scored by every arm**, and I have seen three of its pictures. No setting or weight
+  was chosen from a test score: every arm is scored on its final weights.
+- **Construction-document sheets.** The six test sets are mostly marketing-style plans. The generator is aimed at
+  denser production sheets, and I know of no public benchmark with wall labels for those. I checked a private set
+  of production drawings; it cannot be shown and is not reported here.
 - **The published figures** (73.0, 48.8) are quoted from the papers, not re-derived.
 
 ### The first run had a bug
@@ -168,8 +275,9 @@ python predict.py weights/walls_synthetic_run2.pt your_plan.png --out out/
 # draw 20 sheets with their labels
 python build.py sheets --n 20 --seed0 0 --workers 4 --thumbs
 
-# redraw the two charts from the result files (needs matplotlib)
+# redraw the three charts and the statistics from the result files (needs matplotlib)
 python scripts/make_figures.py
+python analysis/stats.py
 ```
 
 `predict.py` writes `<name>_walls.png`, `<name>_openings.png` and `<name>_overlay.jpg`. On a large construction
@@ -217,7 +325,9 @@ pixels, and I add an all-pixel IoU. WAFFLE uses its wall masks, pooled over the 
   only, so no dataset licence attaches to them. They are stored in half precision (58 MB); the reported scores
   were measured in full precision, and on a test crop the two differ by at most 0.006 in probability.
 - **Benchmarks are not included** and keep their own terms: CubiCasa5K (CC BY-NC 4.0), CVC-FP (see its
-  site for terms), WAFFLE (I found no licence stated when I downloaded it). The scripts download CubiCasa5K and CVC-FP from
+  site for terms), WAFFLE (I found no licence stated when I downloaded it), Floor Plan CIS (CC BY 4.0, Zenodo
+  record 17871080), MLSTRUCT-FP (by request from its authors; see its repository).
+  `train/prep_mlstruct.py` builds the MLSTRUCT-FP evaluation subset from your own copy. The scripts download CubiCasa5K and CVC-FP from
   their public homes; WAFFLE you fetch yourself.
 - **The official CubiCasa5K code and pretrained weights** are downloaded at run time for the baseline, not
   copied here. They are non-commercial.
@@ -226,7 +336,7 @@ pixels, and I add an all-pixel IoU. WAFFLE uses its wall masks, pooled over the 
   or its output.
 - **Example pictures:** the generated sheets and the twelve-look grid are this repository's own output. The real
   sheet at the top, and the zooms under "Limits", are a U.S. Army Corps of Engineers standard design, a US federal
-  work. The two charts are drawn from `results/` by `scripts/make_figures.py`. No picture from CubiCasa5K, CVC-FP
+  work. The three charts are drawn from `results/` by `scripts/make_figures.py`. No picture from CubiCasa5K, CVC-FP
   or WAFFLE is shown.
 
 ## Limits and what is next
@@ -243,13 +353,12 @@ openings. 3: several window panes split between wall and opening. One sheet read
 drawn by `scripts/make_prediction_zooms.py` from `predict.py`'s overlay. It does not show how often either
 mistake happens elsewhere.</sub>
 
-- **The controlled experiment, part 1 is done** (`train/arm.py`, `kaggle/make_arm_kernel.py`): generated-only
-  (two seeds) and real-only on 10, 50, 200, 1,000 and all 4,199 CubiCasa training plans (one seed each), all
-  in the results above. Still to run: seeds 2 and 3 of the real-data arms; half generated and half real; and
-  generated first, then fine-tuned on 10, 50 or 200 real plans. They will be added here whichever way they come
-  out.
-- After that: remove one part of the generator at a time (clutter, style variety, scan damage) to see what
-  carries the result, and a 2,000 / 10,000 / 50,000 sheet curve.
+- **The controlled experiment is mostly done** (`train/arm.py`, `kaggle/make_arm_kernel.py`, results above).
+  Still to run, pre-registered: a second generated-only seed and the fine-tuned arm on the ResNet-34 encoder, a
+  second seed of each ablation, a 2,000 / 10,000 / 50,000 sheet volume curve, and fine-tune seed 5.
+  They will be added here whichever way they come out.
+- The ablations say the construction and services sheets cost a little on these benchmarks; the pretrained
+  check leaves the comparison as it was. A generator change is parked until the analysis is complete.
 
 ## Credits
 
@@ -259,3 +368,5 @@ mistake happens elsewhere.</sub>
   analysis and its groundtruthing tool", 2015.
 - WAFFLE: Ganon, Alper, Mikulinsky and Averbuch-Elor, "WAFFLE: Multimodal Floorplan Understanding in the Wild",
   2024.
+- Floor Plan CIS: Parashchuk and Kaspshitskiy, Zenodo record 17871080.
+- MLSTRUCT-FP: Pizarro, Hitschfeld and Sipiran, Automation in Construction 156, 105132, 2023.
