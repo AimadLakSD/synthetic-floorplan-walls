@@ -143,3 +143,24 @@ no claim, falsifier or test set above.
   drafts (never pushed), which shared one generator.
 - *Infrastructure:* one scoring run read a weights file before its download had finished and failed on a corrupt
   archive; it was scored again from the complete file. No training run was re-launched.
+
+**A4, 13 Dec 2026, after the last confirmatory results were read.** This records results; it changes no claim,
+falsifier or test set above.
+- *Runs added since A3:* FT-10 / FT-50 / FT-200 seed 5; the four ablations, seed 2; the volume curve (S on the
+  first 2,000 and the first 10,000 sheets, seeds 1 and 2); S seed 2 and FT-50 seeds 1 and 2 on the ResNet-34
+  encoder. Every training run listed in "Runs" is now in `results/`, each scored on CubiCasa5K test, CVC-FP,
+  WAFFLE, Floor Plan CIS and MLSTRUCT-FP.
+- *Verdicts by the rules above* (computed by `analysis/stats.py`): unchanged from A3. **C1 holds.** **C2(a) and
+  C2(b) are falsified** (no run they use was added). **C3 holds** with five seeds per FT arm: k = 10, CubiCasa
+  74.4 against 69.0, WAFFLE 62.9 against 41.8; k = 50, 77.2 against 74.9 and 66.8 against 53.3; k = 200, 79.2
+  against 79.0 and 65.3 against 54.6. **C4**, with two seeds per ablation: switching off lookalike clutter or
+  style variety lowers every score; switching off scan damage changes little; plan sheets only scores above S's
+  mean on every set with both seeds; the volume curve is flat (2,000, 10,000 and 50,000 sheets within 1.2 points
+  of each other on every set).
+- *Not done:* the in-domain test for S named under "Test sets", 200 freshly generated sheets with seeds
+  400000-400199. The sheets are built; no model has been scored on them. They will be scored for every model
+  alike and reported; no claim above uses them.
+- *Code:* `analysis/stats.py` now reads the volume runs (`arm_Sn<N>_s<seed>.json`) and reports them beside S as a
+  variant, outside C1-C3 like the other variants. Nothing else in the analysis changed.
+- *Infrastructure:* the computer that watched the notebooks restarted while two runs were still training on
+  Kaggle; both finished there and were downloaded afterwards. No training run was re-launched.

@@ -6,7 +6,8 @@ Runs: every results/arm_<TAG>_s<SEED>.json, with its _waffle, _cis (Floor Plan C
 files when present, plus the first generated-only run (seed 0, the run2_* files).
 TAG: S (generated only), R<k> (k real plans; R4200 = all 4,199), FT<k> (S then k real plans), M (half and half);
 variants: R200L (R-200 trained 8 h instead of 3 h), R<k>rn34 / Srn34 (ImageNet ResNet-34 encoder),
-Sabl-<x> (S on a generator with one ingredient switched off). Only the plain arms enter C1-C3, the exchange rate
+Sabl-<x> (S on a generator with one ingredient switched off), Sn<N> (S trained on the first N generated sheets
+only: the volume curve). Only the plain arms enter C1-C3, the exchange rate
 and the robustness line; the variants are reported beside them.
 
 Per run and test set: the headline score as stored by the scorer (pooled wall IoU; CVC-FP mean per plan, see A1),
@@ -80,6 +81,9 @@ def count_block(d):
 
 
 def parse_tag(tag):
+    m = re.match(r"^Sn(\d+)$", tag)                          # volume curve: S on the first N generated sheets
+    if m:
+        return "S", 0, "n" + m.group(1)
     m = re.match(r"^(Sabl-[a-z]+|S|R|FT|M)(\d*)(L|rn34)?$", tag)
     if not m:
         return None
@@ -97,6 +101,8 @@ def label(fam, k, var=""):
         return base + " (ResNet-34)"
     if var.startswith("abl-"):
         return "S, " + ABL.get(var[4:], var[4:])
+    if var[:1] == "n" and var[1:].isdigit():
+        return f"S, first {int(var[1:]):,} sheets"
     return base
 
 

@@ -265,6 +265,72 @@
    }
   },
   {
+   "arm": "FT-10",
+   "seed": 5,
+   "exploratory": false,
+   "file": "arm_FT10_s5.json",
+   "cubicasa": {
+    "headline": 74.18,
+    "mean_per_image": 74.29,
+    "ci_mean_per_image": [
+     73.25,
+     75.34
+    ]
+   },
+   "cvc_ink": {
+    "headline": 86.35,
+    "mean_per_image": 86.35,
+    "ci_mean_per_image": [
+     84.74,
+     87.86
+    ]
+   },
+   "cvc_all": {
+    "headline": 79.1,
+    "mean_per_image": 79.1,
+    "ci_mean_per_image": [
+     77.85,
+     80.39
+    ]
+   },
+   "waffle": {
+    "headline": 64.52,
+    "mean_per_image": 50.11,
+    "ci_mean_per_image": [
+     43.99,
+     56.34
+    ],
+    "ci_pooled": [
+     54.32,
+     73.04
+    ]
+   },
+   "cis": {
+    "headline": 62.91,
+    "mean_per_image": 59.54,
+    "ci_mean_per_image": [
+     57.47,
+     61.49
+    ],
+    "ci_pooled": [
+     59.63,
+     66.05
+    ]
+   },
+   "mlstruct": {
+    "headline": 47.59,
+    "mean_per_image": 47.85,
+    "ci_mean_per_image": [
+     45.35,
+     50.44
+    ],
+    "ci_pooled": [
+     45.03,
+     50.11
+    ]
+   }
+  },
+  {
    "arm": "FT-200",
    "seed": 1,
    "exploratory": true,
@@ -529,6 +595,72 @@
    }
   },
   {
+   "arm": "FT-200",
+   "seed": 5,
+   "exploratory": false,
+   "file": "arm_FT200_s5.json",
+   "cubicasa": {
+    "headline": 79.58,
+    "mean_per_image": 79.01,
+    "ci_mean_per_image": [
+     78.14,
+     79.82
+    ]
+   },
+   "cvc_ink": {
+    "headline": 91.01,
+    "mean_per_image": 91.01,
+    "ci_mean_per_image": [
+     89.99,
+     92.06
+    ]
+   },
+   "cvc_all": {
+    "headline": 83.83,
+    "mean_per_image": 83.83,
+    "ci_mean_per_image": [
+     82.51,
+     85.01
+    ]
+   },
+   "waffle": {
+    "headline": 63.9,
+    "mean_per_image": 49.31,
+    "ci_mean_per_image": [
+     43.32,
+     55.29
+    ],
+    "ci_pooled": [
+     55.69,
+     71.28
+    ]
+   },
+   "cis": {
+    "headline": 62.12,
+    "mean_per_image": 60.48,
+    "ci_mean_per_image": [
+     58.32,
+     62.53
+    ],
+    "ci_pooled": [
+     58.32,
+     65.25
+    ]
+   },
+   "mlstruct": {
+    "headline": 52.03,
+    "mean_per_image": 53.77,
+    "ci_mean_per_image": [
+     51.67,
+     55.87
+    ],
+    "ci_pooled": [
+     49.89,
+     54.21
+    ]
+   }
+  },
+  {
    "arm": "FT-50",
    "seed": 1,
    "exploratory": true,
@@ -789,6 +921,204 @@
     "ci_pooled": [
      47.61,
      52.24
+    ]
+   }
+  },
+  {
+   "arm": "FT-50",
+   "seed": 5,
+   "exploratory": false,
+   "file": "arm_FT50_s5.json",
+   "cubicasa": {
+    "headline": 78.13,
+    "mean_per_image": 77.7,
+    "ci_mean_per_image": [
+     76.74,
+     78.61
+    ]
+   },
+   "cvc_ink": {
+    "headline": 84.54,
+    "mean_per_image": 84.54,
+    "ci_mean_per_image": [
+     80.85,
+     87.87
+    ]
+   },
+   "cvc_all": {
+    "headline": 78.38,
+    "mean_per_image": 78.38,
+    "ci_mean_per_image": [
+     75.05,
+     81.41
+    ]
+   },
+   "waffle": {
+    "headline": 65.98,
+    "mean_per_image": 54.3,
+    "ci_mean_per_image": [
+     48.64,
+     59.59
+    ],
+    "ci_pooled": [
+     58.44,
+     72.94
+    ]
+   },
+   "cis": {
+    "headline": 60.07,
+    "mean_per_image": 60.03,
+    "ci_mean_per_image": [
+     57.73,
+     62.25
+    ],
+    "ci_pooled": [
+     56.62,
+     63.28
+    ]
+   },
+   "mlstruct": {
+    "headline": 52.81,
+    "mean_per_image": 54.36,
+    "ci_mean_per_image": [
+     52.12,
+     56.55
+    ],
+    "ci_pooled": [
+     50.59,
+     54.92
+    ]
+   }
+  },
+  {
+   "arm": "FT-50 (ResNet-34)",
+   "seed": 1,
+   "exploratory": false,
+   "file": "arm_FT50rn34_s1.json",
+   "cubicasa": {
+    "headline": 77.97,
+    "mean_per_image": 77.91,
+    "ci_mean_per_image": [
+     76.95,
+     78.89
+    ]
+   },
+   "cvc_ink": {
+    "headline": 90.73,
+    "mean_per_image": 90.73,
+    "ci_mean_per_image": [
+     89.71,
+     91.66
+    ]
+   },
+   "cvc_all": {
+    "headline": 84.31,
+    "mean_per_image": 84.31,
+    "ci_mean_per_image": [
+     83.25,
+     85.35
+    ]
+   },
+   "waffle": {
+    "headline": 68.12,
+    "mean_per_image": 55.26,
+    "ci_mean_per_image": [
+     49.37,
+     60.71
+    ],
+    "ci_pooled": [
+     59.8,
+     74.7
+    ]
+   },
+   "cis": {
+    "headline": 71.54,
+    "mean_per_image": 64.88,
+    "ci_mean_per_image": [
+     63.09,
+     66.68
+    ],
+    "ci_pooled": [
+     69.5,
+     73.36
+    ]
+   },
+   "mlstruct": {
+    "headline": 51.69,
+    "mean_per_image": 53.68,
+    "ci_mean_per_image": [
+     51.62,
+     55.7
+    ],
+    "ci_pooled": [
+     49.53,
+     53.92
+    ]
+   }
+  },
+  {
+   "arm": "FT-50 (ResNet-34)",
+   "seed": 2,
+   "exploratory": false,
+   "file": "arm_FT50rn34_s2.json",
+   "cubicasa": {
+    "headline": 78.85,
+    "mean_per_image": 78.45,
+    "ci_mean_per_image": [
+     77.48,
+     79.39
+    ]
+   },
+   "cvc_ink": {
+    "headline": 92.69,
+    "mean_per_image": 92.69,
+    "ci_mean_per_image": [
+     91.53,
+     93.75
+    ]
+   },
+   "cvc_all": {
+    "headline": 85.29,
+    "mean_per_image": 85.29,
+    "ci_mean_per_image": [
+     83.99,
+     86.52
+    ]
+   },
+   "waffle": {
+    "headline": 71.0,
+    "mean_per_image": 57.76,
+    "ci_mean_per_image": [
+     51.97,
+     63.19
+    ],
+    "ci_pooled": [
+     64.45,
+     76.66
+    ]
+   },
+   "cis": {
+    "headline": 68.84,
+    "mean_per_image": 64.62,
+    "ci_mean_per_image": [
+     62.68,
+     66.55
+    ],
+    "ci_pooled": [
+     66.63,
+     71.04
+    ]
+   },
+   "mlstruct": {
+    "headline": 48.63,
+    "mean_per_image": 51.66,
+    "ci_mean_per_image": [
+     49.54,
+     53.85
+    ],
+    "ci_pooled": [
+     46.43,
+     50.81
     ]
    }
   },
@@ -3103,6 +3433,72 @@
    }
   },
   {
+   "arm": "S, no clutter",
+   "seed": 2,
+   "exploratory": false,
+   "file": "arm_Sabl-noclutter_s2.json",
+   "cubicasa": {
+    "headline": 49.29,
+    "mean_per_image": 52.14,
+    "ci_mean_per_image": [
+     50.89,
+     53.53
+    ]
+   },
+   "cvc_ink": {
+    "headline": 65.87,
+    "mean_per_image": 65.87,
+    "ci_mean_per_image": [
+     63.41,
+     68.18
+    ]
+   },
+   "cvc_all": {
+    "headline": 49.97,
+    "mean_per_image": 49.97,
+    "ci_mean_per_image": [
+     48.36,
+     51.59
+    ]
+   },
+   "waffle": {
+    "headline": 61.44,
+    "mean_per_image": 58.8,
+    "ci_mean_per_image": [
+     53.46,
+     64.13
+    ],
+    "ci_pooled": [
+     52.51,
+     69.81
+    ]
+   },
+   "cis": {
+    "headline": 51.87,
+    "mean_per_image": 54.19,
+    "ci_mean_per_image": [
+     53.17,
+     55.29
+    ],
+    "ci_pooled": [
+     50.63,
+     53.1
+    ]
+   },
+   "mlstruct": {
+    "headline": 28.42,
+    "mean_per_image": 31.78,
+    "ci_mean_per_image": [
+     29.77,
+     33.78
+    ],
+    "ci_pooled": [
+     26.69,
+     30.24
+    ]
+   }
+  },
+  {
    "arm": "S, no scan damage",
    "seed": 1,
    "exploratory": false,
@@ -3165,6 +3561,72 @@
     "ci_pooled": [
      46.18,
      51.18
+    ]
+   }
+  },
+  {
+   "arm": "S, no scan damage",
+   "seed": 2,
+   "exploratory": false,
+   "file": "arm_Sabl-nodamage_s2.json",
+   "cubicasa": {
+    "headline": 70.05,
+    "mean_per_image": 70.76,
+    "ci_mean_per_image": [
+     69.53,
+     71.94
+    ]
+   },
+   "cvc_ink": {
+    "headline": 87.74,
+    "mean_per_image": 87.74,
+    "ci_mean_per_image": [
+     86.29,
+     89.03
+    ]
+   },
+   "cvc_all": {
+    "headline": 82.83,
+    "mean_per_image": 82.83,
+    "ci_mean_per_image": [
+     81.16,
+     84.3
+    ]
+   },
+   "waffle": {
+    "headline": 69.32,
+    "mean_per_image": 61.01,
+    "ci_mean_per_image": [
+     54.86,
+     66.85
+    ],
+    "ci_pooled": [
+     59.66,
+     78.0
+    ]
+   },
+   "cis": {
+    "headline": 67.34,
+    "mean_per_image": 62.63,
+    "ci_mean_per_image": [
+     60.77,
+     64.49
+    ],
+    "ci_pooled": [
+     64.91,
+     69.88
+    ]
+   },
+   "mlstruct": {
+    "headline": 45.61,
+    "mean_per_image": 48.36,
+    "ci_mean_per_image": [
+     45.86,
+     50.86
+    ],
+    "ci_pooled": [
+     43.09,
+     48.13
     ]
    }
   },
@@ -3235,6 +3697,72 @@
    }
   },
   {
+   "arm": "S, one wall style",
+   "seed": 2,
+   "exploratory": false,
+   "file": "arm_Sabl-onelook_s2.json",
+   "cubicasa": {
+    "headline": 34.53,
+    "mean_per_image": 34.36,
+    "ci_mean_per_image": [
+     30.98,
+     37.94
+    ]
+   },
+   "cvc_ink": {
+    "headline": 70.12,
+    "mean_per_image": 70.12,
+    "ci_mean_per_image": [
+     64.24,
+     76.16
+    ]
+   },
+   "cvc_all": {
+    "headline": 62.71,
+    "mean_per_image": 62.71,
+    "ci_mean_per_image": [
+     55.9,
+     68.84
+    ]
+   },
+   "waffle": {
+    "headline": 67.62,
+    "mean_per_image": 55.5,
+    "ci_mean_per_image": [
+     48.27,
+     62.47
+    ],
+    "ci_pooled": [
+     57.01,
+     76.69
+    ]
+   },
+   "cis": {
+    "headline": 51.99,
+    "mean_per_image": 51.13,
+    "ci_mean_per_image": [
+     48.22,
+     53.92
+    ],
+    "ci_pooled": [
+     47.47,
+     56.22
+    ]
+   },
+   "mlstruct": {
+    "headline": 2.43,
+    "mean_per_image": 1.97,
+    "ci_mean_per_image": [
+     0.74,
+     3.5
+    ],
+    "ci_pooled": [
+     0.57,
+     4.83
+    ]
+   }
+  },
+  {
    "arm": "S, plan sheets only",
    "seed": 1,
    "exploratory": false,
@@ -3301,6 +3829,336 @@
    }
   },
   {
+   "arm": "S, plan sheets only",
+   "seed": 2,
+   "exploratory": false,
+   "file": "arm_Sabl-planonly_s2.json",
+   "cubicasa": {
+    "headline": 71.98,
+    "mean_per_image": 72.57,
+    "ci_mean_per_image": [
+     71.47,
+     73.67
+    ]
+   },
+   "cvc_ink": {
+    "headline": 89.41,
+    "mean_per_image": 89.41,
+    "ci_mean_per_image": [
+     87.87,
+     90.79
+    ]
+   },
+   "cvc_all": {
+    "headline": 83.67,
+    "mean_per_image": 83.67,
+    "ci_mean_per_image": [
+     82.11,
+     85.04
+    ]
+   },
+   "waffle": {
+    "headline": 70.42,
+    "mean_per_image": 63.64,
+    "ci_mean_per_image": [
+     57.51,
+     68.98
+    ],
+    "ci_pooled": [
+     60.42,
+     78.82
+    ]
+   },
+   "cis": {
+    "headline": 71.6,
+    "mean_per_image": 67.52,
+    "ci_mean_per_image": [
+     65.99,
+     68.89
+    ],
+    "ci_pooled": [
+     69.68,
+     73.34
+    ]
+   },
+   "mlstruct": {
+    "headline": 48.86,
+    "mean_per_image": 51.32,
+    "ci_mean_per_image": [
+     49.28,
+     53.37
+    ],
+    "ci_pooled": [
+     46.68,
+     51.03
+    ]
+   }
+  },
+  {
+   "arm": "S, first 10,000 sheets",
+   "seed": 1,
+   "exploratory": false,
+   "file": "arm_Sn10000_s1.json",
+   "cubicasa": {
+    "headline": 70.55,
+    "mean_per_image": 71.07,
+    "ci_mean_per_image": [
+     69.94,
+     72.2
+    ]
+   },
+   "cvc_ink": {
+    "headline": 86.6,
+    "mean_per_image": 86.6,
+    "ci_mean_per_image": [
+     85.21,
+     88.04
+    ]
+   },
+   "cvc_all": {
+    "headline": 81.93,
+    "mean_per_image": 81.93,
+    "ci_mean_per_image": [
+     80.32,
+     83.25
+    ]
+   },
+   "waffle": {
+    "headline": 65.73,
+    "mean_per_image": 57.55,
+    "ci_mean_per_image": [
+     51.39,
+     63.71
+    ],
+    "ci_pooled": [
+     55.33,
+     75.13
+    ]
+   },
+   "cis": {
+    "headline": 72.93,
+    "mean_per_image": 66.96,
+    "ci_mean_per_image": [
+     65.65,
+     68.32
+    ],
+    "ci_pooled": [
+     71.35,
+     74.49
+    ]
+   },
+   "mlstruct": {
+    "headline": 45.85,
+    "mean_per_image": 48.71,
+    "ci_mean_per_image": [
+     46.04,
+     51.28
+    ],
+    "ci_pooled": [
+     43.12,
+     48.55
+    ]
+   }
+  },
+  {
+   "arm": "S, first 10,000 sheets",
+   "seed": 2,
+   "exploratory": false,
+   "file": "arm_Sn10000_s2.json",
+   "cubicasa": {
+    "headline": 71.68,
+    "mean_per_image": 71.81,
+    "ci_mean_per_image": [
+     70.64,
+     72.97
+    ]
+   },
+   "cvc_ink": {
+    "headline": 86.66,
+    "mean_per_image": 86.66,
+    "ci_mean_per_image": [
+     85.17,
+     88.06
+    ]
+   },
+   "cvc_all": {
+    "headline": 82.01,
+    "mean_per_image": 82.01,
+    "ci_mean_per_image": [
+     80.35,
+     83.53
+    ]
+   },
+   "waffle": {
+    "headline": 67.84,
+    "mean_per_image": 59.32,
+    "ci_mean_per_image": [
+     53.22,
+     65.08
+    ],
+    "ci_pooled": [
+     59.04,
+     75.58
+    ]
+   },
+   "cis": {
+    "headline": 69.72,
+    "mean_per_image": 65.69,
+    "ci_mean_per_image": [
+     64.28,
+     66.99
+    ],
+    "ci_pooled": [
+     68.15,
+     71.26
+    ]
+   },
+   "mlstruct": {
+    "headline": 47.64,
+    "mean_per_image": 50.54,
+    "ci_mean_per_image": [
+     48.02,
+     53.01
+    ],
+    "ci_pooled": [
+     45.17,
+     50.06
+    ]
+   }
+  },
+  {
+   "arm": "S, first 2,000 sheets",
+   "seed": 1,
+   "exploratory": false,
+   "file": "arm_Sn2000_s1.json",
+   "cubicasa": {
+    "headline": 71.09,
+    "mean_per_image": 71.4,
+    "ci_mean_per_image": [
+     70.26,
+     72.48
+    ]
+   },
+   "cvc_ink": {
+    "headline": 87.06,
+    "mean_per_image": 87.06,
+    "ci_mean_per_image": [
+     85.43,
+     88.44
+    ]
+   },
+   "cvc_all": {
+    "headline": 81.99,
+    "mean_per_image": 81.99,
+    "ci_mean_per_image": [
+     80.06,
+     83.59
+    ]
+   },
+   "waffle": {
+    "headline": 70.56,
+    "mean_per_image": 59.44,
+    "ci_mean_per_image": [
+     53.66,
+     65.03
+    ],
+    "ci_pooled": [
+     61.89,
+     77.93
+    ]
+   },
+   "cis": {
+    "headline": 69.13,
+    "mean_per_image": 62.94,
+    "ci_mean_per_image": [
+     61.01,
+     64.78
+    ],
+    "ci_pooled": [
+     67.14,
+     70.97
+    ]
+   },
+   "mlstruct": {
+    "headline": 48.37,
+    "mean_per_image": 51.36,
+    "ci_mean_per_image": [
+     48.84,
+     53.82
+    ],
+    "ci_pooled": [
+     45.75,
+     50.84
+    ]
+   }
+  },
+  {
+   "arm": "S, first 2,000 sheets",
+   "seed": 2,
+   "exploratory": false,
+   "file": "arm_Sn2000_s2.json",
+   "cubicasa": {
+    "headline": 71.16,
+    "mean_per_image": 71.42,
+    "ci_mean_per_image": [
+     70.26,
+     72.53
+    ]
+   },
+   "cvc_ink": {
+    "headline": 86.98,
+    "mean_per_image": 86.98,
+    "ci_mean_per_image": [
+     85.36,
+     88.39
+    ]
+   },
+   "cvc_all": {
+    "headline": 82.07,
+    "mean_per_image": 82.07,
+    "ci_mean_per_image": [
+     80.08,
+     83.66
+    ]
+   },
+   "waffle": {
+    "headline": 67.55,
+    "mean_per_image": 57.52,
+    "ci_mean_per_image": [
+     51.54,
+     63.25
+    ],
+    "ci_pooled": [
+     58.56,
+     74.92
+    ]
+   },
+   "cis": {
+    "headline": 69.42,
+    "mean_per_image": 64.79,
+    "ci_mean_per_image": [
+     63.29,
+     66.27
+    ],
+    "ci_pooled": [
+     67.69,
+     71.0
+    ]
+   },
+   "mlstruct": {
+    "headline": 46.23,
+    "mean_per_image": 48.79,
+    "ci_mean_per_image": [
+     46.21,
+     51.33
+    ],
+    "ci_pooled": [
+     43.77,
+     48.86
+    ]
+   }
+  },
+  {
    "arm": "S (ResNet-34)",
    "seed": 1,
    "exploratory": false,
@@ -3363,6 +4221,72 @@
     "ci_pooled": [
      49.53,
      54.49
+    ]
+   }
+  },
+  {
+   "arm": "S (ResNet-34)",
+   "seed": 2,
+   "exploratory": false,
+   "file": "arm_Srn34_s2.json",
+   "cubicasa": {
+    "headline": 73.56,
+    "mean_per_image": 73.36,
+    "ci_mean_per_image": [
+     72.31,
+     74.41
+    ]
+   },
+   "cvc_ink": {
+    "headline": 88.61,
+    "mean_per_image": 88.61,
+    "ci_mean_per_image": [
+     87.04,
+     89.95
+    ]
+   },
+   "cvc_all": {
+    "headline": 83.91,
+    "mean_per_image": 83.91,
+    "ci_mean_per_image": [
+     82.68,
+     85.0
+    ]
+   },
+   "waffle": {
+    "headline": 72.47,
+    "mean_per_image": 61.14,
+    "ci_mean_per_image": [
+     54.64,
+     67.04
+    ],
+    "ci_pooled": [
+     64.32,
+     79.42
+    ]
+   },
+   "cis": {
+    "headline": 71.28,
+    "mean_per_image": 65.55,
+    "ci_mean_per_image": [
+     63.97,
+     67.16
+    ],
+    "ci_pooled": [
+     69.36,
+     73.08
+    ]
+   },
+   "mlstruct": {
+    "headline": 50.38,
+    "mean_per_image": 53.12,
+    "ci_mean_per_image": [
+     50.58,
+     55.64
+    ],
+    "ci_pooled": [
+     47.97,
+     52.89
     ]
    }
   },
@@ -3439,49 +4363,50 @@
     1,
     2,
     3,
-    4
+    4,
+    5
    ],
    "cubicasa": {
-    "mean": 74.51,
+    "mean": 74.44,
     "min": 73.8,
     "max": 75.14,
     "range": 1.34,
-    "n": 4
+    "n": 5
    },
    "cvc_ink": {
-    "mean": 88.73,
+    "mean": 88.26,
     "min": 85.72,
     "max": 91.36,
     "range": 5.64,
-    "n": 4
+    "n": 5
    },
    "cvc_all": {
-    "mean": 81.76,
+    "mean": 81.23,
     "min": 78.99,
     "max": 84.84,
     "range": 5.86,
-    "n": 4
+    "n": 5
    },
    "waffle": {
-    "mean": 62.53,
+    "mean": 62.93,
     "min": 58.54,
     "max": 68.52,
     "range": 9.98,
-    "n": 4
+    "n": 5
    },
    "cis": {
-    "mean": 63.97,
+    "mean": 63.76,
     "min": 61.66,
     "max": 66.66,
     "range": 5.0,
-    "n": 4
+    "n": 5
    },
    "mlstruct": {
-    "mean": 44.5,
+    "mean": 45.12,
     "min": 37.25,
     "max": 50.46,
     "range": 13.21,
-    "n": 4
+    "n": 5
    }
   },
   "FT-200": {
@@ -3489,49 +4414,50 @@
     1,
     2,
     3,
-    4
+    4,
+    5
    ],
    "cubicasa": {
-    "mean": 79.08,
+    "mean": 79.18,
     "min": 78.85,
-    "max": 79.29,
-    "range": 0.44,
-    "n": 4
+    "max": 79.58,
+    "range": 0.73,
+    "n": 5
    },
    "cvc_ink": {
-    "mean": 91.37,
+    "mean": 91.3,
     "min": 90.13,
     "max": 92.33,
     "range": 2.2,
-    "n": 4
+    "n": 5
    },
    "cvc_all": {
     "mean": 83.83,
     "min": 82.72,
     "max": 85.22,
     "range": 2.5,
-    "n": 4
+    "n": 5
    },
    "waffle": {
-    "mean": 65.71,
+    "mean": 65.35,
     "min": 60.9,
     "max": 70.07,
     "range": 9.18,
-    "n": 4
+    "n": 5
    },
    "cis": {
-    "mean": 68.05,
-    "min": 65.98,
+    "mean": 66.86,
+    "min": 62.12,
     "max": 71.47,
-    "range": 5.49,
-    "n": 4
+    "range": 9.34,
+    "n": 5
    },
    "mlstruct": {
-    "mean": 51.04,
+    "mean": 51.24,
     "min": 49.6,
     "max": 53.09,
     "range": 3.48,
-    "n": 4
+    "n": 5
    }
   },
   "FT-50": {
@@ -3539,49 +4465,98 @@
     1,
     2,
     3,
-    4
+    4,
+    5
    ],
    "cubicasa": {
-    "mean": 76.93,
+    "mean": 77.17,
     "min": 76.5,
-    "max": 77.21,
-    "range": 0.71,
-    "n": 4
+    "max": 78.13,
+    "range": 1.63,
+    "n": 5
    },
    "cvc_ink": {
-    "mean": 91.43,
-    "min": 90.67,
+    "mean": 90.06,
+    "min": 84.54,
     "max": 91.82,
-    "range": 1.15,
-    "n": 4
+    "range": 7.28,
+    "n": 5
    },
    "cvc_all": {
-    "mean": 83.67,
-    "min": 82.8,
+    "mean": 82.62,
+    "min": 78.38,
     "max": 84.86,
-    "range": 2.07,
-    "n": 4
+    "range": 6.48,
+    "n": 5
    },
    "waffle": {
-    "mean": 66.96,
+    "mean": 66.76,
     "min": 64.24,
     "max": 70.11,
     "range": 5.88,
-    "n": 4
+    "n": 5
    },
    "cis": {
-    "mean": 67.23,
-    "min": 63.94,
+    "mean": 65.8,
+    "min": 60.07,
     "max": 71.14,
-    "range": 7.2,
-    "n": 4
+    "range": 11.07,
+    "n": 5
    },
    "mlstruct": {
-    "mean": 49.58,
+    "mean": 50.22,
     "min": 47.03,
-    "max": 51.86,
-    "range": 4.82,
-    "n": 4
+    "max": 52.81,
+    "range": 5.77,
+    "n": 5
+   }
+  },
+  "FT-50 (ResNet-34)": {
+   "seeds": [
+    1,
+    2
+   ],
+   "cubicasa": {
+    "mean": 78.41,
+    "min": 77.97,
+    "max": 78.85,
+    "range": 0.89,
+    "n": 2
+   },
+   "cvc_ink": {
+    "mean": 91.71,
+    "min": 90.73,
+    "max": 92.69,
+    "range": 1.95,
+    "n": 2
+   },
+   "cvc_all": {
+    "mean": 84.8,
+    "min": 84.31,
+    "max": 85.29,
+    "range": 0.97,
+    "n": 2
+   },
+   "waffle": {
+    "mean": 69.56,
+    "min": 68.12,
+    "max": 71.0,
+    "range": 2.88,
+    "n": 2
+   },
+   "cis": {
+    "mean": 70.19,
+    "min": 68.84,
+    "max": 71.54,
+    "range": 2.7,
+    "n": 2
+   },
+   "mlstruct": {
+    "mean": 50.16,
+    "min": 48.63,
+    "max": 51.69,
+    "range": 3.06,
+    "n": 2
    }
   },
   "M": {
@@ -4081,237 +5056,338 @@
   },
   "S, no clutter": {
    "seeds": [
-    1
+    1,
+    2
    ],
    "cubicasa": {
-    "mean": 50.8,
-    "min": 50.8,
+    "mean": 50.05,
+    "min": 49.29,
     "max": 50.8,
-    "range": 0.0,
-    "n": 1
+    "range": 1.51,
+    "n": 2
    },
    "cvc_ink": {
-    "mean": 66.08,
-    "min": 66.08,
+    "mean": 65.98,
+    "min": 65.87,
     "max": 66.08,
-    "range": 0.0,
-    "n": 1
+    "range": 0.2,
+    "n": 2
    },
    "cvc_all": {
-    "mean": 53.33,
-    "min": 53.33,
+    "mean": 51.65,
+    "min": 49.97,
     "max": 53.33,
-    "range": 0.0,
-    "n": 1
+    "range": 3.36,
+    "n": 2
    },
    "waffle": {
-    "mean": 61.01,
+    "mean": 61.23,
     "min": 61.01,
-    "max": 61.01,
-    "range": 0.0,
-    "n": 1
+    "max": 61.44,
+    "range": 0.42,
+    "n": 2
    },
    "cis": {
-    "mean": 51.21,
+    "mean": 51.54,
     "min": 51.21,
-    "max": 51.21,
-    "range": 0.0,
-    "n": 1
+    "max": 51.87,
+    "range": 0.66,
+    "n": 2
    },
    "mlstruct": {
-    "mean": 29.03,
-    "min": 29.03,
+    "mean": 28.73,
+    "min": 28.42,
     "max": 29.03,
-    "range": 0.0,
-    "n": 1
+    "range": 0.61,
+    "n": 2
    }
   },
   "S, no scan damage": {
    "seeds": [
-    1
+    1,
+    2
    ],
    "cubicasa": {
-    "mean": 70.48,
-    "min": 70.48,
+    "mean": 70.26,
+    "min": 70.05,
     "max": 70.48,
-    "range": 0.0,
-    "n": 1
+    "range": 0.43,
+    "n": 2
    },
    "cvc_ink": {
-    "mean": 86.43,
+    "mean": 87.08,
     "min": 86.43,
-    "max": 86.43,
-    "range": 0.0,
-    "n": 1
+    "max": 87.74,
+    "range": 1.32,
+    "n": 2
    },
    "cvc_all": {
-    "mean": 81.92,
+    "mean": 82.38,
     "min": 81.92,
-    "max": 81.92,
-    "range": 0.0,
-    "n": 1
+    "max": 82.83,
+    "range": 0.9,
+    "n": 2
    },
    "waffle": {
-    "mean": 68.31,
+    "mean": 68.82,
     "min": 68.31,
-    "max": 68.31,
-    "range": 0.0,
-    "n": 1
+    "max": 69.32,
+    "range": 1.01,
+    "n": 2
    },
    "cis": {
-    "mean": 66.25,
+    "mean": 66.79,
     "min": 66.25,
-    "max": 66.25,
-    "range": 0.0,
-    "n": 1
+    "max": 67.34,
+    "range": 1.09,
+    "n": 2
    },
    "mlstruct": {
-    "mean": 48.69,
-    "min": 48.69,
+    "mean": 47.15,
+    "min": 45.61,
     "max": 48.69,
-    "range": 0.0,
-    "n": 1
+    "range": 3.09,
+    "n": 2
    }
   },
   "S, one wall style": {
    "seeds": [
-    1
+    1,
+    2
    ],
    "cubicasa": {
-    "mean": 33.88,
+    "mean": 34.21,
     "min": 33.88,
-    "max": 33.88,
-    "range": 0.0,
-    "n": 1
+    "max": 34.53,
+    "range": 0.65,
+    "n": 2
    },
    "cvc_ink": {
-    "mean": 69.8,
+    "mean": 69.96,
     "min": 69.8,
-    "max": 69.8,
-    "range": 0.0,
-    "n": 1
+    "max": 70.12,
+    "range": 0.32,
+    "n": 2
    },
    "cvc_all": {
-    "mean": 62.68,
+    "mean": 62.7,
     "min": 62.68,
-    "max": 62.68,
-    "range": 0.0,
-    "n": 1
+    "max": 62.71,
+    "range": 0.03,
+    "n": 2
    },
    "waffle": {
-    "mean": 64.69,
+    "mean": 66.16,
     "min": 64.69,
-    "max": 64.69,
-    "range": 0.0,
-    "n": 1
+    "max": 67.62,
+    "range": 2.93,
+    "n": 2
    },
    "cis": {
-    "mean": 48.15,
+    "mean": 50.07,
     "min": 48.15,
-    "max": 48.15,
-    "range": 0.0,
-    "n": 1
+    "max": 51.99,
+    "range": 3.84,
+    "n": 2
    },
    "mlstruct": {
-    "mean": 2.41,
+    "mean": 2.42,
     "min": 2.41,
-    "max": 2.41,
-    "range": 0.0,
-    "n": 1
+    "max": 2.43,
+    "range": 0.02,
+    "n": 2
    }
   },
   "S, plan sheets only": {
    "seeds": [
-    1
+    1,
+    2
    ],
    "cubicasa": {
-    "mean": 72.26,
-    "min": 72.26,
+    "mean": 72.12,
+    "min": 71.98,
     "max": 72.26,
-    "range": 0.0,
-    "n": 1
+    "range": 0.28,
+    "n": 2
    },
    "cvc_ink": {
-    "mean": 88.88,
+    "mean": 89.14,
     "min": 88.88,
-    "max": 88.88,
-    "range": 0.0,
-    "n": 1
+    "max": 89.41,
+    "range": 0.54,
+    "n": 2
    },
    "cvc_all": {
-    "mean": 82.6,
+    "mean": 83.13,
     "min": 82.6,
-    "max": 82.6,
-    "range": 0.0,
-    "n": 1
+    "max": 83.67,
+    "range": 1.06,
+    "n": 2
    },
    "waffle": {
-    "mean": 70.05,
+    "mean": 70.23,
     "min": 70.05,
-    "max": 70.05,
-    "range": 0.0,
-    "n": 1
+    "max": 70.42,
+    "range": 0.38,
+    "n": 2
    },
    "cis": {
-    "mean": 73.95,
-    "min": 73.95,
+    "mean": 72.77,
+    "min": 71.6,
     "max": 73.95,
-    "range": 0.0,
-    "n": 1
+    "range": 2.35,
+    "n": 2
    },
    "mlstruct": {
-    "mean": 48.33,
+    "mean": 48.6,
     "min": 48.33,
-    "max": 48.33,
-    "range": 0.0,
-    "n": 1
+    "max": 48.86,
+    "range": 0.53,
+    "n": 2
+   }
+  },
+  "S, first 10,000 sheets": {
+   "seeds": [
+    1,
+    2
+   ],
+   "cubicasa": {
+    "mean": 71.11,
+    "min": 70.55,
+    "max": 71.68,
+    "range": 1.13,
+    "n": 2
+   },
+   "cvc_ink": {
+    "mean": 86.63,
+    "min": 86.6,
+    "max": 86.66,
+    "range": 0.06,
+    "n": 2
+   },
+   "cvc_all": {
+    "mean": 81.97,
+    "min": 81.93,
+    "max": 82.01,
+    "range": 0.08,
+    "n": 2
+   },
+   "waffle": {
+    "mean": 66.79,
+    "min": 65.73,
+    "max": 67.84,
+    "range": 2.11,
+    "n": 2
+   },
+   "cis": {
+    "mean": 71.32,
+    "min": 69.72,
+    "max": 72.93,
+    "range": 3.21,
+    "n": 2
+   },
+   "mlstruct": {
+    "mean": 46.75,
+    "min": 45.85,
+    "max": 47.64,
+    "range": 1.79,
+    "n": 2
+   }
+  },
+  "S, first 2,000 sheets": {
+   "seeds": [
+    1,
+    2
+   ],
+   "cubicasa": {
+    "mean": 71.13,
+    "min": 71.09,
+    "max": 71.16,
+    "range": 0.06,
+    "n": 2
+   },
+   "cvc_ink": {
+    "mean": 87.02,
+    "min": 86.98,
+    "max": 87.06,
+    "range": 0.08,
+    "n": 2
+   },
+   "cvc_all": {
+    "mean": 82.03,
+    "min": 81.99,
+    "max": 82.07,
+    "range": 0.08,
+    "n": 2
+   },
+   "waffle": {
+    "mean": 69.06,
+    "min": 67.55,
+    "max": 70.56,
+    "range": 3.01,
+    "n": 2
+   },
+   "cis": {
+    "mean": 69.28,
+    "min": 69.13,
+    "max": 69.42,
+    "range": 0.29,
+    "n": 2
+   },
+   "mlstruct": {
+    "mean": 47.3,
+    "min": 46.23,
+    "max": 48.37,
+    "range": 2.14,
+    "n": 2
    }
   },
   "S (ResNet-34)": {
    "seeds": [
-    1
+    1,
+    2
    ],
    "cubicasa": {
-    "mean": 73.92,
-    "min": 73.92,
+    "mean": 73.74,
+    "min": 73.56,
     "max": 73.92,
-    "range": 0.0,
-    "n": 1
+    "range": 0.35,
+    "n": 2
    },
    "cvc_ink": {
-    "mean": 86.79,
+    "mean": 87.7,
     "min": 86.79,
-    "max": 86.79,
-    "range": 0.0,
-    "n": 1
+    "max": 88.61,
+    "range": 1.81,
+    "n": 2
    },
    "cvc_all": {
-    "mean": 82.41,
+    "mean": 83.16,
     "min": 82.41,
-    "max": 82.41,
-    "range": 0.0,
-    "n": 1
+    "max": 83.91,
+    "range": 1.5,
+    "n": 2
    },
    "waffle": {
-    "mean": 71.77,
+    "mean": 72.12,
     "min": 71.77,
-    "max": 71.77,
-    "range": 0.0,
-    "n": 1
+    "max": 72.47,
+    "range": 0.7,
+    "n": 2
    },
    "cis": {
-    "mean": 71.05,
+    "mean": 71.16,
     "min": 71.05,
-    "max": 71.05,
-    "range": 0.0,
-    "n": 1
+    "max": 71.28,
+    "range": 0.22,
+    "n": 2
    },
    "mlstruct": {
-    "mean": 51.94,
-    "min": 51.94,
+    "mean": 51.16,
+    "min": 50.38,
     "max": 51.94,
-    "range": 0.0,
-    "n": 1
+    "range": 1.56,
+    "n": 2
    }
   }
  },
@@ -4394,33 +5470,33 @@
    "k": {
     "10": {
      "cubicasa": {
-      "FT": 74.51,
+      "FT": 74.44,
       "R": 69.0
      },
      "waffle": {
-      "FT": 62.53,
+      "FT": 62.93,
       "R": 41.8
      },
      "loses": false
     },
     "50": {
      "cubicasa": {
-      "FT": 76.93,
+      "FT": 77.17,
       "R": 74.86
      },
      "waffle": {
-      "FT": 66.96,
+      "FT": 66.76,
       "R": 53.32
      },
      "loses": false
     },
     "200": {
      "cubicasa": {
-      "FT": 79.08,
+      "FT": 79.18,
       "R": 78.96
      },
      "waffle": {
-      "FT": 65.71,
+      "FT": 65.35,
       "R": 54.63
      },
      "loses": false
@@ -4431,111 +5507,127 @@
   },
   "C4": {
    "S, no clutter": {
-    "cubicasa": -20.49,
-    "cvc_ink": -21.03,
-    "cvc_all": -29.05,
-    "waffle": -7.01,
-    "cis": -18.95,
-    "mlstruct": -17.18
+    "cubicasa": -21.24,
+    "cvc_ink": -21.13,
+    "cvc_all": -30.73,
+    "waffle": -6.79,
+    "cis": -18.62,
+    "mlstruct": -17.48
    },
    "S, no scan damage": {
-    "cubicasa": -0.81,
-    "cvc_ink": -0.68,
-    "cvc_all": -0.46,
-    "waffle": 0.29,
-    "cis": -3.91,
-    "mlstruct": 2.48
+    "cubicasa": -1.03,
+    "cvc_ink": -0.03,
+    "cvc_all": 0.0,
+    "waffle": 0.8,
+    "cis": -3.37,
+    "mlstruct": 0.94
    },
    "S, one wall style": {
-    "cubicasa": -37.41,
-    "cvc_ink": -17.31,
-    "cvc_all": -19.7,
-    "waffle": -3.33,
-    "cis": -22.01,
-    "mlstruct": -43.8
+    "cubicasa": -37.08,
+    "cvc_ink": -17.15,
+    "cvc_all": -19.68,
+    "waffle": -1.86,
+    "cis": -20.09,
+    "mlstruct": -43.79
    },
    "S, plan sheets only": {
-    "cubicasa": 0.97,
-    "cvc_ink": 1.77,
-    "cvc_all": 0.22,
-    "waffle": 2.03,
-    "cis": 3.79,
-    "mlstruct": 2.12
+    "cubicasa": 0.83,
+    "cvc_ink": 2.03,
+    "cvc_all": 0.75,
+    "waffle": 2.21,
+    "cis": 2.61,
+    "mlstruct": 2.39
+   },
+   "S, first 10,000 sheets": {
+    "cubicasa": -0.18,
+    "cvc_ink": -0.48,
+    "cvc_all": -0.41,
+    "waffle": -1.23,
+    "cis": 1.16,
+    "mlstruct": 0.54
+   },
+   "S, first 2,000 sheets": {
+    "cubicasa": -0.16,
+    "cvc_ink": -0.09,
+    "cvc_all": -0.35,
+    "waffle": 1.04,
+    "cis": -0.88,
+    "mlstruct": 1.09
    }
   }
  },
  "paired": {
   "FT-10": {
    "cubicasa": {
-    "S_minus": -3.01,
+    "S_minus": -2.95,
     "ci": [
-     -3.51,
-     -2.45
+     -3.45,
+     -2.41
     ],
     "images": 400,
-    "S_better_on": 81
-   },
-   "cvc_ink": {
-    "S_minus": -1.62,
-    "ci": [
-     -2.1,
-     -1.14
-    ],
-    "images": 122,
-    "S_better_on": 10
-   },
-   "cvc_all": {
-    "S_minus": 0.62,
-    "ci": [
-     -0.15,
-     1.4
-    ],
-    "images": 122,
-    "S_better_on": 56
-   },
-   "waffle": {
-    "S_minus": 9.31,
-    "ci": [
-     6.3,
-     12.32
-    ],
-    "images": 110,
     "S_better_on": 89
    },
-   "cis": {
-    "S_minus": 5.07,
+   "cvc_ink": {
+    "S_minus": -1.14,
     "ci": [
-     4.32,
-     5.81
+     -1.64,
+     -0.68
+    ],
+    "images": 122,
+    "S_better_on": 22
+   },
+   "cvc_all": {
+    "S_minus": 1.15,
+    "ci": [
+     0.39,
+     1.93
+    ],
+    "images": 122,
+    "S_better_on": 69
+   },
+   "waffle": {
+    "S_minus": 9.24,
+    "ci": [
+     6.31,
+     12.05
+    ],
+    "images": 110,
+    "S_better_on": 91
+   },
+   "cis": {
+    "S_minus": 5.26,
+    "ci": [
+     4.54,
+     6.02
     ],
     "images": 500,
-    "S_better_on": 368
+    "S_better_on": 371
    },
    "mlstruct": {
-    "S_minus": 3.33,
+    "S_minus": 2.86,
     "ci": [
-     2.41,
-     4.22
+     1.94,
+     3.77
     ],
     "images": 239,
-    "S_better_on": 172
+    "S_better_on": 166
    }
   },
   "FT-200": {
    "cubicasa": {
-    "S_minus": -7.05,
+    "S_minus": -7.12,
     "ci": [
-     -7.65,
-     -6.47
+     -7.72,
+     -6.53
     ],
     "images": 400,
     "S_better_on": 19
    },
    "cvc_ink": {
-    "S_minus": -4.26,
+    "S_minus": -4.19,
     "ci": [
-     -4.95,
-     -3.64
+     -4.88,
+     -3.56
     ],
     "images": 122,
     "S_better_on": 6
@@ -4543,94 +5635,150 @@
    "cvc_all": {
     "S_minus": -1.45,
     "ci": [
-     -2.68,
-     -0.24
+     -2.7,
+     -0.22
     ],
     "images": 122,
     "S_better_on": 30
    },
    "waffle": {
-    "S_minus": 6.94,
+    "S_minus": 7.5,
     "ci": [
-     4.03,
-     9.74
+     4.48,
+     10.48
     ],
     "images": 110,
-    "S_better_on": 82
+    "S_better_on": 80
    },
    "cis": {
-    "S_minus": 2.34,
+    "S_minus": 2.89,
     "ci": [
-     1.59,
-     3.13
+     2.09,
+     3.73
     ],
     "images": 500,
-    "S_better_on": 279
+    "S_better_on": 275
    },
    "mlstruct": {
-    "S_minus": -3.73,
+    "S_minus": -3.97,
     "ci": [
-     -4.91,
-     -2.61
+     -5.16,
+     -2.83
     ],
     "images": 239,
-    "S_better_on": 81
+    "S_better_on": 82
    }
   },
   "FT-50": {
    "cubicasa": {
-    "S_minus": -5.3,
+    "S_minus": -5.46,
     "ci": [
-     -5.81,
-     -4.82
+     -5.96,
+     -4.98
     ],
     "images": 400,
     "S_better_on": 25
    },
    "cvc_ink": {
-    "S_minus": -4.32,
+    "S_minus": -2.94,
     "ci": [
-     -4.91,
-     -3.71
+     -3.87,
+     -1.92
     ],
     "images": 122,
-    "S_better_on": 5
+    "S_better_on": 19
    },
    "cvc_all": {
-    "S_minus": -1.29,
+    "S_minus": -0.24,
     "ci": [
-     -2.53,
-     -0.11
+     -1.83,
+     1.32
     ],
     "images": 122,
-    "S_better_on": 28
+    "S_better_on": 27
    },
    "waffle": {
-    "S_minus": 5.41,
+    "S_minus": 5.28,
     "ci": [
-     2.73,
-     8.16
+     2.51,
+     8.06
     ],
     "images": 110,
-    "S_better_on": 81
+    "S_better_on": 79
    },
    "cis": {
-    "S_minus": 2.98,
+    "S_minus": 3.5,
     "ci": [
-     2.27,
-     3.75
+     2.71,
+     4.32
     ],
     "images": 500,
-    "S_better_on": 293
+    "S_better_on": 285
    },
    "mlstruct": {
-    "S_minus": -2.41,
+    "S_minus": -3.03,
     "ci": [
-     -3.5,
-     -1.35
+     -4.12,
+     -1.98
     ],
     "images": 239,
-    "S_better_on": 89
+    "S_better_on": 78
+   }
+  },
+  "FT-50 (ResNet-34)": {
+   "cubicasa": {
+    "S_minus": -6.58,
+    "ci": [
+     -7.12,
+     -6.04
+    ],
+    "images": 400,
+    "S_better_on": 19
+   },
+   "cvc_ink": {
+    "S_minus": -4.6,
+    "ci": [
+     -5.24,
+     -4.0
+    ],
+    "images": 122,
+    "S_better_on": 4
+   },
+   "cvc_all": {
+    "S_minus": -2.42,
+    "ci": [
+     -3.82,
+     -1.22
+    ],
+    "images": 122,
+    "S_better_on": 23
+   },
+   "waffle": {
+    "S_minus": 2.56,
+    "ci": [
+     -0.73,
+     5.54
+    ],
+    "images": 110,
+    "S_better_on": 69
+   },
+   "cis": {
+    "S_minus": 0.84,
+    "ci": [
+     0.14,
+     1.56
+    ],
+    "images": 500,
+    "S_better_on": 215
+   },
+   "mlstruct": {
+    "S_minus": -3.84,
+    "ci": [
+     -5.14,
+     -2.6
+    ],
+    "images": 239,
+    "S_better_on": 83
    }
   },
   "M": {
@@ -5139,167 +6287,167 @@
   },
   "S, no clutter": {
    "cubicasa": {
-    "S_minus": 18.44,
+    "S_minus": 18.95,
     "ci": [
-     17.49,
-     19.52
+     17.94,
+     20.03
     ],
     "images": 400,
-    "S_better_on": 385
+    "S_better_on": 386
    },
    "cvc_ink": {
-    "S_minus": 21.04,
+    "S_minus": 21.14,
     "ci": [
-     19.63,
-     22.47
+     19.69,
+     22.6
     ],
     "images": 122,
     "S_better_on": 122
    },
    "cvc_all": {
-    "S_minus": 29.05,
+    "S_minus": 30.73,
     "ci": [
-     27.37,
-     30.58
+     29.05,
+     32.22
     ],
     "images": 122,
-    "S_better_on": 119
+    "S_better_on": 120
    },
    "waffle": {
-    "S_minus": 1.76,
+    "S_minus": 1.02,
     "ci": [
-     -3.62,
-     6.9
+     -4.39,
+     6.14
     ],
     "images": 110,
-    "S_better_on": 64
+    "S_better_on": 63
    },
    "cis": {
-    "S_minus": 12.14,
+    "S_minus": 11.77,
     "ci": [
-     10.57,
-     13.69
+     10.21,
+     13.29
     ],
     "images": 500,
-    "S_better_on": 355
+    "S_better_on": 350
    },
    "mlstruct": {
-    "S_minus": 16.18,
+    "S_minus": 16.61,
     "ci": [
-     14.5,
-     17.92
+     14.93,
+     18.34
     ],
     "images": 239,
-    "S_better_on": 213
+    "S_better_on": 216
    }
   },
   "S, no scan damage": {
    "cubicasa": {
-    "S_minus": 0.6,
+    "S_minus": 0.72,
     "ci": [
-     0.33,
-     0.93
+     0.47,
+     1.04
     ],
     "images": 400,
-    "S_better_on": 225
+    "S_better_on": 233
    },
    "cvc_ink": {
-    "S_minus": 0.68,
+    "S_minus": 0.03,
     "ci": [
-     0.53,
-     0.84
+     -0.11,
+     0.17
     ],
     "images": 122,
-    "S_better_on": 103
+    "S_better_on": 74
    },
    "cvc_all": {
-    "S_minus": 0.46,
+    "S_minus": 0.0,
     "ci": [
-     0.26,
-     0.64
+     -0.15,
+     0.16
     ],
     "images": 122,
-    "S_better_on": 91
+    "S_better_on": 70
    },
    "waffle": {
-    "S_minus": 0.79,
+    "S_minus": -0.57,
     "ci": [
-     -0.32,
-     1.96
+     -1.7,
+     0.44
     ],
     "images": 110,
-    "S_better_on": 53
+    "S_better_on": 41
    },
    "cis": {
-    "S_minus": 2.88,
+    "S_minus": 2.93,
     "ci": [
-     2.39,
-     3.38
+     2.4,
+     3.49
     ],
     "images": 500,
-    "S_better_on": 340
+    "S_better_on": 319
    },
    "mlstruct": {
-    "S_minus": -2.48,
+    "S_minus": -1.01,
     "ci": [
-     -2.89,
-     -2.07
+     -1.31,
+     -0.72
     ],
     "images": 239,
-    "S_better_on": 52
+    "S_better_on": 82
    }
   },
   "S, one wall style": {
    "cubicasa": {
-    "S_minus": 38.3,
+    "S_minus": 37.77,
     "ci": [
-     35.15,
-     41.46
+     34.62,
+     40.9
     ],
     "images": 400,
     "S_better_on": 329
    },
    "cvc_ink": {
-    "S_minus": 17.31,
+    "S_minus": 17.15,
     "ci": [
-     12.1,
-     23.24
+     11.95,
+     22.92
     ],
     "images": 122,
-    "S_better_on": 55
+    "S_better_on": 57
    },
    "cvc_all": {
-    "S_minus": 19.7,
+    "S_minus": 19.68,
     "ci": [
-     13.63,
-     25.82
+     13.67,
+     25.78
     ],
     "images": 122,
-    "S_better_on": 49
+    "S_better_on": 51
    },
    "waffle": {
-    "S_minus": 4.71,
+    "S_minus": 4.14,
     "ci": [
-     -0.14,
-     9.72
+     0.04,
+     8.46
     ],
     "images": 110,
-    "S_better_on": 52
+    "S_better_on": 53
    },
    "cis": {
-    "S_minus": 15.05,
+    "S_minus": 14.76,
     "ci": [
-     13.02,
-     17.08
+     12.8,
+     16.73
     ],
     "images": 500,
     "S_better_on": 296
    },
    "mlstruct": {
-    "S_minus": 46.92,
+    "S_minus": 46.89,
     "ci": [
-     44.16,
-     49.61
+     44.13,
+     49.57
     ],
     "images": 239,
     "S_better_on": 235
@@ -5309,112 +6457,224 @@
    "cubicasa": {
     "S_minus": -0.98,
     "ci": [
-     -1.48,
-     -0.46
+     -1.46,
+     -0.5
     ],
     "images": 400,
-    "S_better_on": 146
+    "S_better_on": 145
    },
    "cvc_ink": {
-    "S_minus": -1.76,
+    "S_minus": -2.03,
     "ci": [
-     -2.21,
-     -1.34
+     -2.44,
+     -1.63
     ],
     "images": 122,
-    "S_better_on": 22
+    "S_better_on": 20
    },
    "cvc_all": {
-    "S_minus": -0.22,
+    "S_minus": -0.76,
     "ci": [
-     -1.53,
-     1.12
+     -1.99,
+     0.48
     ],
     "images": 122,
-    "S_better_on": 28
+    "S_better_on": 24
    },
    "waffle": {
-    "S_minus": -4.25,
+    "S_minus": -4.41,
     "ci": [
-     -6.73,
-     -1.83
+     -6.87,
+     -2.06
     ],
     "images": 110,
-    "S_better_on": 31
+    "S_better_on": 27
    },
    "cis": {
-    "S_minus": -3.7,
+    "S_minus": -2.81,
     "ci": [
-     -4.37,
-     -3.04
+     -3.32,
+     -2.31
     ],
     "images": 500,
-    "S_better_on": 161
+    "S_better_on": 153
    },
    "mlstruct": {
-    "S_minus": -2.39,
+    "S_minus": -2.44,
     "ci": [
-     -3.83,
-     -1.02
+     -3.87,
+     -1.13
     ],
     "images": 239,
-    "S_better_on": 110
+    "S_better_on": 107
+   }
+  },
+  "S, first 10,000 sheets": {
+   "cubicasa": {
+    "S_minus": 0.16,
+    "ci": [
+     -0.03,
+     0.33
+    ],
+    "images": 400,
+    "S_better_on": 221
+   },
+   "cvc_ink": {
+    "S_minus": 0.48,
+    "ci": [
+     0.31,
+     0.67
+    ],
+    "images": 122,
+    "S_better_on": 90
+   },
+   "cvc_all": {
+    "S_minus": 0.41,
+    "ci": [
+     0.21,
+     0.62
+    ],
+    "images": 122,
+    "S_better_on": 83
+   },
+   "waffle": {
+    "S_minus": 0.64,
+    "ci": [
+     -0.23,
+     1.42
+    ],
+    "images": 110,
+    "S_better_on": 70
+   },
+   "cis": {
+    "S_minus": -0.73,
+    "ci": [
+     -1.04,
+     -0.42
+    ],
+    "images": 500,
+    "S_better_on": 253
+   },
+   "mlstruct": {
+    "S_minus": -0.79,
+    "ci": [
+     -1.1,
+     -0.5
+    ],
+    "images": 239,
+    "S_better_on": 93
+   }
+  },
+  "S, first 2,000 sheets": {
+   "cubicasa": {
+    "S_minus": 0.19,
+    "ci": [
+     -0.01,
+     0.39
+    ],
+    "images": 400,
+    "S_better_on": 231
+   },
+   "cvc_ink": {
+    "S_minus": 0.09,
+    "ci": [
+     -0.05,
+     0.23
+    ],
+    "images": 122,
+    "S_better_on": 60
+   },
+   "cvc_all": {
+    "S_minus": 0.35,
+    "ci": [
+     0.05,
+     0.74
+    ],
+    "images": 122,
+    "S_better_on": 56
+   },
+   "waffle": {
+    "S_minus": 0.59,
+    "ci": [
+     -0.53,
+     1.64
+    ],
+    "images": 110,
+    "S_better_on": 69
+   },
+   "cis": {
+    "S_minus": 1.73,
+    "ci": [
+     1.41,
+     2.03
+    ],
+    "images": 500,
+    "S_better_on": 341
+   },
+   "mlstruct": {
+    "S_minus": -1.24,
+    "ci": [
+     -1.62,
+     -0.89
+    ],
+    "images": 239,
+    "S_better_on": 67
    }
   },
   "S (ResNet-34)": {
    "cubicasa": {
-    "S_minus": -2.01,
+    "S_minus": -1.89,
     "ci": [
-     -2.39,
-     -1.68
+     -2.2,
+     -1.6
     ],
     "images": 400,
-    "S_better_on": 102
+    "S_better_on": 89
    },
    "cvc_ink": {
-    "S_minus": 0.32,
+    "S_minus": -0.59,
     "ci": [
-     0.08,
-     0.56
+     -0.82,
+     -0.37
     ],
     "images": 122,
-    "S_better_on": 77
+    "S_better_on": 45
    },
    "cvc_all": {
-    "S_minus": -0.03,
+    "S_minus": -0.78,
     "ci": [
-     -0.75,
-     0.55
+     -1.48,
+     -0.21
     ],
     "images": 122,
-    "S_better_on": 70
+    "S_better_on": 48
    },
    "waffle": {
-    "S_minus": -1.61,
+    "S_minus": -1.84,
     "ci": [
-     -4.34,
-     0.71
+     -4.29,
+     0.41
     ],
     "images": 110,
-    "S_better_on": 55
+    "S_better_on": 46
    },
    "cis": {
-    "S_minus": 0.74,
+    "S_minus": 0.39,
     "ci": [
-     0.23,
-     1.29
+     -0.04,
+     0.84
     ],
     "images": 500,
-    "S_better_on": 259
+    "S_better_on": 221
    },
    "mlstruct": {
-    "S_minus": -5.19,
+    "S_minus": -4.75,
     "ci": [
-     -5.88,
-     -4.57
+     -5.34,
+     -4.2
     ],
     "images": 239,
-    "S_better_on": 31
+    "S_better_on": 24
    }
   }
  },
@@ -5769,6 +7029,13 @@
     "above_line": 19.19
    },
    {
+    "arm": "FT-10",
+    "seed": 5,
+    "x": 74.18,
+    "y": 64.52,
+    "above_line": 14.79
+   },
+   {
     "arm": "FT-200",
     "seed": 1,
     "x": 79.1,
@@ -5797,6 +7064,13 @@
     "above_line": 5.9
    },
    {
+    "arm": "FT-200",
+    "seed": 5,
+    "x": 79.58,
+    "y": 63.9,
+    "above_line": 8.37
+   },
+   {
     "arm": "FT-50",
     "seed": 1,
     "x": 76.5,
@@ -5823,6 +7097,27 @@
     "x": 77.21,
     "y": 64.24,
     "above_line": 11.25
+   },
+   {
+    "arm": "FT-50",
+    "seed": 5,
+    "x": 78.13,
+    "y": 65.98,
+    "above_line": 12.01
+   },
+   {
+    "arm": "FT-50 (ResNet-34)",
+    "seed": 1,
+    "x": 77.97,
+    "y": 68.12,
+    "above_line": 14.33
+   },
+   {
+    "arm": "FT-50 (ResNet-34)",
+    "seed": 2,
+    "x": 78.85,
+    "y": 71.0,
+    "above_line": 16.26
    },
    {
     "arm": "M",
@@ -5923,11 +7218,25 @@
     "above_line": 36.37
    },
    {
+    "arm": "S, no clutter",
+    "seed": 2,
+    "x": 49.29,
+    "y": 61.44,
+    "above_line": 38.42
+   },
+   {
     "arm": "S, no scan damage",
     "seed": 1,
     "x": 70.48,
     "y": 68.31,
     "above_line": 22.56
+   },
+   {
+    "arm": "S, no scan damage",
+    "seed": 2,
+    "x": 70.05,
+    "y": 69.32,
+    "above_line": 24.03
    },
    {
     "arm": "S, one wall style",
@@ -5937,6 +7246,13 @@
     "above_line": 58.2
    },
    {
+    "arm": "S, one wall style",
+    "seed": 2,
+    "x": 34.53,
+    "y": 67.62,
+    "above_line": 60.44
+   },
+   {
     "arm": "S, plan sheets only",
     "seed": 1,
     "x": 72.26,
@@ -5944,11 +7260,53 @@
     "above_line": 22.37
    },
    {
+    "arm": "S, plan sheets only",
+    "seed": 2,
+    "x": 71.98,
+    "y": 70.42,
+    "above_line": 23.05
+   },
+   {
+    "arm": "S, first 10,000 sheets",
+    "seed": 1,
+    "x": 70.55,
+    "y": 65.73,
+    "above_line": 19.89
+   },
+   {
+    "arm": "S, first 10,000 sheets",
+    "seed": 2,
+    "x": 71.68,
+    "y": 67.84,
+    "above_line": 20.8
+   },
+   {
+    "arm": "S, first 2,000 sheets",
+    "seed": 1,
+    "x": 71.09,
+    "y": 70.56,
+    "above_line": 24.13
+   },
+   {
+    "arm": "S, first 2,000 sheets",
+    "seed": 2,
+    "x": 71.16,
+    "y": 67.55,
+    "above_line": 21.06
+   },
+   {
     "arm": "S (ResNet-34)",
     "seed": 1,
     "x": 73.92,
     "y": 71.77,
     "above_line": 22.32
+   },
+   {
+    "arm": "S (ResNet-34)",
+    "seed": 2,
+    "x": 73.56,
+    "y": 72.47,
+    "above_line": 23.4
    },
    {
     "arm": "S",
@@ -5962,76 +7320,76 @@
  "two_level_posthoc_rn34": {
   "R-200 (ResNet-34)": {
    "waffle": {
-    "diff": 11.54,
+    "diff": 11.89,
     "ci": [
-     1.16,
-     23.69
+     1.76,
+     24.59
     ],
     "images": 110,
     "seeds": [
-     1,
+     2,
      2
     ]
    },
    "cis": {
-    "diff": -1.02,
+    "diff": -0.91,
     "ci": [
-     -3.88,
-     1.99
+     -3.82,
+     2.26
     ],
     "images": 500,
     "seeds": [
-     1,
+     2,
      2
     ]
    },
    "mlstruct": {
-    "diff": 1.11,
+    "diff": 0.33,
     "ci": [
-     -0.82,
-     3.19
+     -1.99,
+     2.67
     ],
     "images": 239,
     "seeds": [
-     1,
+     2,
      2
     ]
    }
   },
   "R-all (ResNet-34)": {
    "waffle": {
-    "diff": 10.64,
+    "diff": 10.99,
     "ci": [
-     5.88,
-     15.22
+     5.58,
+     16.06
     ],
     "images": 110,
     "seeds": [
-     1,
+     2,
      2
     ]
    },
    "cis": {
-    "diff": -2.28,
+    "diff": -2.16,
     "ci": [
-     -4.04,
-     -0.76
+     -4.14,
+     -0.58
     ],
     "images": 500,
     "seeds": [
-     1,
+     2,
      2
     ]
    },
    "mlstruct": {
-    "diff": -1.63,
+    "diff": -2.41,
     "ci": [
-     -3.23,
-     0.01
+     -4.46,
+     -0.46
     ],
     "images": 239,
     "seeds": [
-     1,
+     2,
      2
     ]
    }
