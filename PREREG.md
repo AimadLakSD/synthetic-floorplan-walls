@@ -164,3 +164,15 @@ falsifier or test set above.
   variant, outside C1-C3 like the other variants. Nothing else in the analysis changed.
 - *Infrastructure:* the computer that watched the notebooks restarted while two runs were still training on
   Kaggle; both finished there and were downloaded afterwards. No training run was re-launched.
+
+**A5, 22 Dec 2026, closing the study.** This records an addition and an omission; it changes no claim, falsifier,
+test set or verdict above.
+- *Added, not pre-registered:* one run on a second generator (12,000 new sheets, ResNet-34 encoder, 8 hours, seed 1;
+  tag `Sv5rn34`), compared with the first generator on the same encoder. The README had said its claims would be
+  pre-registered before its final runs. They were not: this is a single exploratory run, and its test sets had been
+  scored, and some of their drawings viewed, before the second generator was finished. Its crop zoom range and one
+  damage step also differ. Difference in pooled wall IoU: CubiCasa5K +0.1, WAFFLE +0.5, Floor Plan CIS -8.9,
+  MLSTRUCT-FP -4.0. No further runs are planned.
+- *Not done:* the 200 held-out generated sheets (seeds 400000-400199) were built and never scored.
+- *Code:* `analysis/stats.py` reads the new tag and reports it beside the other variants, outside C1-C3, with a two-level
+  bootstrap against the first generator. No earlier number or interval moved.

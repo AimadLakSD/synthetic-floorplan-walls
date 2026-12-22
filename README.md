@@ -6,7 +6,8 @@ and a controlled comparison with the same network trained on real, hand-labelled
 
 The question behind it: how many labelled real plans is the generator worth? The controlled answer (same
 network, same training, only the data changed; 5 seeds of the generated-only model, 3 to 5 per real-data arm;
-claims fixed in advance in [`PREREG.md`](PREREG.md)), with every pre-registered training run in, as of 13 Dec 2026:
+claims fixed in advance in [`PREREG.md`](PREREG.md)). The study is closed as of 22 Dec 2026; the five-minute version is
+[`NOTE.md`](NOTE.md):
 
 - **At home, 50,000 generated sheets are worth about 19 real plans** (interval 14 to 23): on the CubiCasa5K
   test split, that is where the same network trained on real CubiCasa5K plans catches up.
@@ -29,6 +30,8 @@ claims fixed in advance in [`PREREG.md`](PREREG.md)), with every pre-registered 
   sheets it gains 1 to 3 points on every set (two seeds each, exploratory).
 - **More sheets do not help.** The first 2,000 generated sheets, the first 10,000 and all 50,000 score within
   1.2 points of each other on every test set, at the same 8-hour budget (two seeds each).
+- **A second, richer generator did not help.** Level on CubiCasa5K and WAFFLE, 8.9 points worse on Floor Plan CIS and 4.0
+  worse on MLSTRUCT-FP (one seed, not pre-registered; see "A second generator").
 
 ![A U.S. Army standard design floor plan with predicted walls tinted red and door and window openings tinted blue](examples/us_army_standard_design_walls.jpg)
 <sub>A U.S. Army Corps of Engineers standard design floor plan (US federal work, rendered at 300 dpi), read by the
@@ -61,9 +64,9 @@ often each is drawn, and not how well the model reads them.</sub>
 
 ## Results
 
-13 December 2026: every pre-registered training run is in. One pre-registered score is still to do: every model
+Every pre-registered training run is in (13 December 2026). One pre-registered score was not done: every model
 on 200 held-out generated sheets (see "What this does not check"). The claims were fixed in advance in
-[`PREREG.md`](PREREG.md) (tag `prereg-v1`, 5 Dec); amendments A3 and A4 record what came in since and what was
+[`PREREG.md`](PREREG.md) (tag `prereg-v1`, 5 Dec); amendments A3 to A5 record what came in since and what was
 added after reading it. Every number below is printed by
 `analysis/stats.py` into [`analysis/summary.md`](analysis/summary.md) from the files in `results/`.
 
@@ -228,6 +231,32 @@ Every difference is within 1.2 points, less than the 50,000-sheet model's own se
 (3.9 to 5.8 points). Past 2,000 sheets, adding more of the same does not move any score; what the sheets show
 matters more than how many there are.
 
+### A second generator
+
+After the runs above I rebuilt the generator from what real drawings show: over a thousand public drawings were read and
+tagged, and the new version adds sheet types (permit, marketing, evacuation, historic, wall-free pages), wall styles,
+lettering treatments, trade layers and many things that are not walls. One model (ResNet-34 encoder, 8 hours, seed 1)
+was trained on 12,000 of its sheets and scored like the others.
+
+| Generated sheets only, ResNet-34 | Seeds | CubiCasa5K test | CVC-FP all px | WAFFLE | Floor Plan CIS | MLSTRUCT-FP |
+|---|---|---|---|---|---|---|
+| First generator | 2 | 73.7 | 83.2 | 72.1 | 71.2 | 51.2 |
+| Second generator | 1 | 73.9 | 81.4 | 72.6 | 62.3 | 47.2 |
+| Difference (95% interval) | | +0.1 (-0.7 to +1.1) | -1.8 | +0.5 (-4.4 to +5.7) | -8.9 (-10.7 to -7.0) | -4.0 (-6.1 to -1.9) |
+
+- **It did not improve on the first one.** The losses are mostly missed walls: on Floor Plan CIS it finds 66% of the wall
+  area against 78%.
+- **Likely cause on Floor Plan CIS, not tested by a run:** 95% of the lost wall area is on the 222 plans with mid-grey
+  walls. In a sample of sheets on light paper, plain mid-grey areas were wall 99% of the time in the first generator and
+  15% in the second, where terraces, roads and neighbouring buildings are grey too. No cause was found for MLSTRUCT-FP.
+- **This is not a blind test.** The second generator was designed knowing the first one's scores here, after looking at
+  CubiCasa5K training and validation plans, the scored MLSTRUCT-FP floors and other drawings, some of them private; test
+  drawings had been viewed by then.
+- **It is not only the sheets that changed.** The crop zoom range was moved (0.12 to 1.2 instead of 0.3 to 2.5) because the
+  new sheets have thicker walls in pixels, and a damage step that could erase labelled walls was fixed.
+- The interval resamples images and the first generator's two seeds; it cannot include the second one's seed noise.
+  The second generator's code is not in this repository; its result files are (`results/arm_Sv5rn34_s1*.json`).
+
 ### The pre-registered claims
 
 | Claim | What it said | Status |
@@ -252,9 +281,9 @@ matters more than how many there are.
   differences (scan damage, sheet count) are within noise. Plan sheets only is ahead on both seeds on every set, but by
   less than that spread on WAFFLE.
 - **The volume runs reuse the first 2,000 or 10,000 sheets** of the same 50,000; they are not a fresh draw.
-- **The held-out generated sheets are not scored yet.** The pre-registration names 200 freshly generated sheets
-  (seeds 400000 to 400199, never trained on) as the generated-only model's own home test. They are built; no model
-  has been scored on them. They will be scored for every model alike and added here.
+- **The held-out generated sheets were not scored.** The pre-registration names 200 freshly generated sheets (seeds
+  400000 to 400199, never trained on) as the generated-only model's own home test. They were built, but no model was
+  scored on them before the study closed. No claim uses them.
 - **Significance is post hoc.** The intervals in "Is the WAFFLE lead larger than the noise?" were added after the
   results were read.
 - **Why WAFFLE differs.** "Least like CubiCasa" is a judgement by eye (churches, castles, houses and stations in
@@ -268,8 +297,8 @@ matters more than how many there are.
 - **The public model is a different network**, fed shrunken images where a page would not fit in memory (49 of
   the 400 CubiCasa test plans and 113 of the 122 CVC-FP plans, reduced to 4 megapixels). It is a reference, not
   part of the controlled comparison.
-- **The CubiCasa test split is scored by every arm**, and I have seen three of its pictures. No setting or weight
-  was chosen from a test score: every arm is scored on its final weights.
+- **The CubiCasa test split is scored by every arm**, and I had seen three of its pictures
+  when the first generator's runs were scored. No setting or weight was chosen from a test score: every arm is scored on its final weights.
 - **Construction-document sheets.** The six test sets are mostly marketing-style plans. The generator is aimed at
   denser production sheets, and I know of no public benchmark with wall labels for those. I checked a private set
   of production drawings; it cannot be shown and is not reported here.
@@ -367,7 +396,7 @@ pixels, and I add an all-pixel IoU. WAFFLE uses its wall masks, pooled over the 
   work. The three charts are drawn from `results/` by `scripts/make_figures.py`. No picture from CubiCasa5K, CVC-FP
   or WAFFLE is shown.
 
-## Limits and what is next
+## Limits
 
 - The model marks wall-like things on any drawing, including sections and details. It does not know whether a
   page is a floor plan.
@@ -381,12 +410,10 @@ openings. 3: several window panes split between wall and opening. One sheet read
 drawn by `scripts/make_prediction_zooms.py` from `predict.py`'s overlay. It does not show how often either
 mistake happens elsewhere.</sub>
 
-- **The controlled experiment is done** (`train/arm.py`, `kaggle/make_arm_kernel.py`, results above), apart
-  from the held-out generated sheets.
-- **Next: a second version of the generator.** The ablations and the volume curve point the same way: what the
-  generator draws matters, how many sheets it draws does not. The next version will be rebuilt from what public
-  drawings show; its claims will be pre-registered here before its final runs, and this version stays as the
-  baseline.
+- **The study is closed** (`train/arm.py`, `kaggle/make_arm_kernel.py`, results above). The first generator and its
+  weights stay as the released version.
+- **If someone picks this up:** balance how often each grey, hatch and line style means "wall" and "not wall" before
+  adding more kinds of clutter, and test on a labelled set nobody has looked at.
 
 ## Credits
 

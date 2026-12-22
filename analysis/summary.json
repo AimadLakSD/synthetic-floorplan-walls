@@ -4291,6 +4291,72 @@
    }
   },
   {
+   "arm": "Second generator (ResNet-34)",
+   "seed": 1,
+   "exploratory": false,
+   "file": "arm_Sv5rn34_s1.json",
+   "cubicasa": {
+    "headline": 73.88,
+    "mean_per_image": 72.91,
+    "ci_mean_per_image": [
+     71.85,
+     73.98
+    ]
+   },
+   "cvc_ink": {
+    "headline": 85.31,
+    "mean_per_image": 85.31,
+    "ci_mean_per_image": [
+     83.2,
+     87.5
+    ]
+   },
+   "cvc_all": {
+    "headline": 81.4,
+    "mean_per_image": 81.4,
+    "ci_mean_per_image": [
+     80.09,
+     82.79
+    ]
+   },
+   "waffle": {
+    "headline": 72.62,
+    "mean_per_image": 59.46,
+    "ci_mean_per_image": [
+     53.09,
+     65.65
+    ],
+    "ci_pooled": [
+     66.77,
+     77.28
+    ]
+   },
+   "cis": {
+    "headline": 62.29,
+    "mean_per_image": 57.1,
+    "ci_mean_per_image": [
+     54.97,
+     59.22
+    ],
+    "ci_pooled": [
+     59.99,
+     64.41
+    ]
+   },
+   "mlstruct": {
+    "headline": 47.2,
+    "mean_per_image": 50.08,
+    "ci_mean_per_image": [
+     47.86,
+     52.35
+    ],
+    "ci_pooled": [
+     44.99,
+     49.52
+    ]
+   }
+  },
+  {
    "arm": "S",
    "seed": 0,
    "exploratory": true,
@@ -5388,6 +5454,53 @@
     "max": 51.94,
     "range": 1.56,
     "n": 2
+   }
+  },
+  "Second generator (ResNet-34)": {
+   "seeds": [
+    1
+   ],
+   "cubicasa": {
+    "mean": 73.88,
+    "min": 73.88,
+    "max": 73.88,
+    "range": 0.0,
+    "n": 1
+   },
+   "cvc_ink": {
+    "mean": 85.31,
+    "min": 85.31,
+    "max": 85.31,
+    "range": 0.0,
+    "n": 1
+   },
+   "cvc_all": {
+    "mean": 81.4,
+    "min": 81.4,
+    "max": 81.4,
+    "range": 0.0,
+    "n": 1
+   },
+   "waffle": {
+    "mean": 72.62,
+    "min": 72.62,
+    "max": 72.62,
+    "range": 0.0,
+    "n": 1
+   },
+   "cis": {
+    "mean": 62.29,
+    "min": 62.29,
+    "max": 62.29,
+    "range": 0.0,
+    "n": 1
+   },
+   "mlstruct": {
+    "mean": 47.2,
+    "min": 47.2,
+    "max": 47.2,
+    "range": 0.0,
+    "n": 1
    }
   }
  },
@@ -6676,6 +6789,62 @@
     "images": 239,
     "S_better_on": 24
    }
+  },
+  "Second generator (ResNet-34)": {
+   "cubicasa": {
+    "S_minus": -1.31,
+    "ci": [
+     -1.98,
+     -0.62
+    ],
+    "images": 400,
+    "S_better_on": 158
+   },
+   "cvc_ink": {
+    "S_minus": 1.8,
+    "ci": [
+     0.41,
+     3.36
+    ],
+    "images": 122,
+    "S_better_on": 47
+   },
+   "cvc_all": {
+    "S_minus": 0.98,
+    "ci": [
+     -0.47,
+     2.5
+    ],
+    "images": 122,
+    "S_better_on": 49
+   },
+   "waffle": {
+    "S_minus": -0.39,
+    "ci": [
+     -4.86,
+     4.06
+    ],
+    "images": 110,
+    "S_better_on": 50
+   },
+   "cis": {
+    "S_minus": 8.5,
+    "ci": [
+     7.07,
+     9.85
+    ],
+    "images": 500,
+    "S_better_on": 330
+   },
+   "mlstruct": {
+    "S_minus": -1.25,
+    "ci": [
+     -2.67,
+     0.35
+    ],
+    "images": 239,
+    "S_better_on": 99
+   }
   }
  },
  "two_level_posthoc": {
@@ -7309,6 +7478,13 @@
     "above_line": 23.4
    },
    {
+    "arm": "Second generator (ResNet-34)",
+    "seed": 1,
+    "x": 73.88,
+    "y": 72.62,
+    "above_line": 23.21
+   },
+   {
     "arm": "S",
     "seed": 0,
     "x": 71.43,
@@ -7393,6 +7569,56 @@
      2
     ]
    }
+  }
+ },
+ "second_generator_minus_first_rn34": {
+  "cubicasa": {
+   "diff": 0.14,
+   "ci": [
+    -0.69,
+    1.13
+   ],
+   "images": 400,
+   "seeds": [
+    1,
+    2
+   ]
+  },
+  "waffle": {
+   "diff": 0.51,
+   "ci": [
+    -4.43,
+    5.68
+   ],
+   "images": 110,
+   "seeds": [
+    1,
+    2
+   ]
+  },
+  "cis": {
+   "diff": -8.87,
+   "ci": [
+    -10.68,
+    -7.05
+   ],
+   "images": 500,
+   "seeds": [
+    1,
+    2
+   ]
+  },
+  "mlstruct": {
+   "diff": -3.96,
+   "ci": [
+    -6.11,
+    -1.92
+   ],
+   "images": 239,
+   "seeds": [
+    1,
+    2
+   ]
   }
  }
 }

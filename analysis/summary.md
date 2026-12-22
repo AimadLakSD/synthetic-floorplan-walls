@@ -25,6 +25,7 @@ Wall IoU x 100 (CVC-FP: mean per plan, amendment A1; the other sets pooled). Per
 | FT-50 (ResNet-34) | 1, 2 | 78.4 [78.0, 78.8] | 91.7 [90.7, 92.7] | 84.8 [84.3, 85.3] | 69.6 [68.1, 71.0] | 70.2 [68.8, 71.5] | 50.2 [48.6, 51.7] |
 | FT-200 | 1, 2, 3, 4, 5 | 79.2 [78.8, 79.6] | 91.3 [90.1, 92.3] | 83.8 [82.7, 85.2] | 65.3 [60.9, 70.1] | 66.9 [62.1, 71.5] | 51.2 [49.6, 53.1] |
 | M | 1, 2, 3 | 79.3 [79.2, 79.3] | 91.0 [90.8, 91.2] | 84.9 [84.2, 85.4] | 69.9 [69.4, 70.6] | 71.6 [69.7, 73.0] | 50.6 [49.9, 51.4] |
+| Second generator (ResNet-34) | 1 | 73.9 [73.9, 73.9] | 85.3 [85.3, 85.3] | 81.4 [81.4, 81.4] | 72.6 [72.6, 72.6] | 62.3 [62.3, 62.3] | 47.2 [47.2, 47.2] |
 
 ## Claims (as written in PREREG.md)
 
@@ -58,6 +59,7 @@ Wall IoU x 100 (CVC-FP: mean per plan, amendment A1; the other sets pooled). Per
 | FT-50 (ResNet-34) | -6.6 [-7.1, -6.0] | -4.6 [-5.2, -4.0] | -2.4 [-3.8, -1.2] | +2.6 [-0.7, +5.5] | +0.8 [+0.1, +1.6] | -3.8 [-5.1, -2.6] |
 | FT-200 | -7.1 [-7.7, -6.5] | -4.2 [-4.9, -3.6] | -1.4 [-2.7, -0.2] | +7.5 [+4.5, +10.5] | +2.9 [+2.1, +3.7] | -4.0 [-5.2, -2.8] |
 | M | -7.0 [-7.6, -6.4] | -3.9 [-4.2, -3.5] | -2.5 [-3.4, -1.6] | -0.8 [-2.5, +0.8] | -0.9 [-1.3, -0.4] | -3.9 [-4.7, -3.1] |
+| Second generator (ResNet-34) | -1.3 [-2.0, -0.6] | +1.8 [+0.4, +3.4] | +1.0 [-0.5, +2.5] | -0.4 [-4.9, +4.1] | +8.5 [+7.1, +9.8] | -1.2 [-2.7, +0.3] |
 
 ## Not pre-registered (amendment A3): pooled IoU, S minus arm, images and seeds both resampled
 
@@ -77,6 +79,15 @@ Wall IoU x 100 (CVC-FP: mean per plan, amendment A1; the other sets pooled). Per
 |---|---|---|---|
 | R-200 (ResNet-34) | +11.9 [+1.8, +24.6] | -0.9 [-3.8, +2.3] | +0.3 [-2.0, +2.7] |
 | R-all (ResNet-34) | +11.0 [+5.6, +16.1] | -2.2 [-4.1, -0.6] | -2.4 [-4.5, -0.5] |
+
+## Not pre-registered (amendment A5): second generator minus the first, ResNet-34 encoder
+
+Images and the first generator's two seeds resampled; the second generator has one seed.
+
+- CubiCasa5K test: +0.1 [-0.7, +1.1]
+- WAFFLE: +0.5 [-4.4, +5.7]
+- Floor Plan CIS: -8.9 [-10.7, -7.0]
+- MLSTRUCT-FP: -4.0 [-6.1, -1.9]
 
 ## Exchange rate (real plans matched by S's mean; interval from resampling seeds)
 
@@ -135,4 +146,5 @@ Distance above the line (points), per run:
 - S, first 2,000 sheets seed 2: +21.1
 - S (ResNet-34) seed 1: +22.3
 - S (ResNet-34) seed 2: +23.4
+- Second generator (ResNet-34) seed 1: +23.2
 - S seed 0: +21.1

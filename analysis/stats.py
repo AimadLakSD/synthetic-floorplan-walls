@@ -7,7 +7,7 @@ files when present, plus the first generated-only run (seed 0, the run2_* files)
 TAG: S (generated only), R<k> (k real plans; R4200 = all 4,199), FT<k> (S then k real plans), M (half and half);
 variants: R200L (R-200 trained 8 h instead of 3 h), R<k>rn34 / Srn34 (ImageNet ResNet-34 encoder),
 Sabl-<x> (S on a generator with one ingredient switched off), Sn<N> (S trained on the first N generated sheets
-only: the volume curve). Only the plain arms enter C1-C3, the exchange rate
+only: the volume curve), Sv5rn34 (the second generator, ResNet-34 encoder). Only the plain arms enter C1-C3, the exchange rate
 and the robustness line; the variants are reported beside them.
 
 Per run and test set: the headline score as stored by the scorer (pooled wall IoU; CVC-FP mean per plan, see A1),
@@ -81,6 +81,8 @@ def count_block(d):
 
 
 def parse_tag(tag):
+    if tag == "Sv5rn34":                                     # second generator (amendment A5), ResNet-34 encoder
+        return "V5", 0, "v5"
     m = re.match(r"^Sn(\d+)$", tag)                          # volume curve: S on the first N generated sheets
     if m:
         return "S", 0, "n" + m.group(1)
@@ -94,6 +96,8 @@ def parse_tag(tag):
 
 
 def label(fam, k, var=""):
+    if fam == "V5":
+        return "Second generator (ResNet-34)"
     base = "S" if fam == "S" else ("M" if fam == "M" else f"{fam}-{'all' if k > 4000 else k}")
     if var == "8h":
         return base + " (8 h)"
@@ -108,7 +112,9 @@ def label(fam, k, var=""):
 
 def home_blocks(w):
     cc, cv = w["cubicasa_test"], w["cvc_fp"]
-    return {"cubicasa": {"pooled": cc["scaled_grid"]["iou"], "names": [n for n, _ in cc["per_plan"]],
+    wc = [[x["scaled_grid"][k] * x["weight"] for k in ("tp", "fp", "fn")] for x in cc.get("per_plan_counts", [])]
+    return {"cubicasa_w": {"names": [x["plan"] for x in cc.get("per_plan_counts", [])], "counts": np.array(wc)},
+            "cubicasa": {"pooled": cc["scaled_grid"]["iou"], "names": [n for n, _ in cc["per_plan"]],
                          "per": np.array([x for _, x in cc["per_plan"]])},
             "cvc_ink": {"pooled": cv["mean_per_image"]["ink_wall"]["iou"], "names": [x["plan"] for x in cv["per_plan"]],
                         "per": np.array([x["ink_wall"]["iou"] for x in cv["per_plan"]])},
@@ -311,6 +317,11 @@ def main():
             if sa and sb:
                 report["two_level_posthoc_rn34"][name][s] = two_level(sa, sb, s, ("two_level_rn34", name, s))
 
+    # amendment A5: second generator minus the first, same encoder (one seed against two; its seed noise is NOT in it)
+    V5 = groups.get("Second generator (ResNet-34)", [])
+    report["second_generator_minus_first_rn34"] = {} if not V5 or not Sr else {
+        s: two_level(V5, Sr, k, ("v5_v4", s)) for s, k in [("cubicasa", "cubicasa_w")] + [(s, s) for s in AWAY]}
+
     # ---- exchange rate (plain R arms) ----
     Rp = [r for r in R if r["fam"] == "R" and r["plain"]]
     Rk = sorted({r["k"] for r in Rp})
@@ -408,6 +419,11 @@ def write_md(report):
         for n, p in report["two_level_posthoc_rn34"].items():
             md.append(f"| {n} | " + " | ".join(f"{p[s]['diff']:+.1f} [{p[s]['ci'][0]:+.1f}, {p[s]['ci'][1]:+.1f}]"
                                                 if p.get(s) else "-" for s in AWAY) + " |")
+    if report.get("second_generator_minus_first_rn34"):
+        md += ["", "## Not pre-registered (amendment A5): second generator minus the first, ResNet-34 encoder", "",
+               "Images and the first generator's two seeds resampled; the second generator has one seed.", ""]
+        md += [f"- {NAMES[s]}: {d['diff']:+.1f} [{d['ci'][0]:+.1f}, {d['ci'][1]:+.1f}]"
+               for s, d in report["second_generator_minus_first_rn34"].items()]
     md += ["", "## Exchange rate (real plans matched by S's mean; interval from resampling seeds)", ""]
     for s, e in report["exchange"].items():
         md.append(f"- {NAMES[s]}: {e['real_plans_matched']} real plans, interval {e['ci']}, no crossing in "
